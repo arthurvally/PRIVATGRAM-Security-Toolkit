@@ -1,0 +1,14 @@
+# Contributing
+
+Contributions should improve the portability, correctness or usability of the
+fixture suite. Small reproducible examples are preferred.
+
+1. Discuss larger changes in an issue.
+2. Use synthetic data and explain the independent source of expected outputs.
+3. Add a positive or negative regression test when changing behavior.
+4. Run both fixture verifiers and `python -m unittest discover -s tests -v`.
+5. Open a pull request describing changes, test results and limitations.
+
+Do not submit anything copied from private systems, working keys, account data,
+customer information, production identifiers or proprietary protocols. Only
+contribute content you have the rights to distribute. Contributions are governed by the MIT license in [LICENSE](LICENSE).
