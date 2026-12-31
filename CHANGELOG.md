@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — mobile runtime interoperability
+
+- Android JCA and iOS CryptoKit standalone companion apps run all 292 existing vectors.
+- Deterministic mobile fixture bundle, per-case JSON reports and fail-closed reference comparison.
+- Required Android API 29/35 emulator and iPhone simulator jobs, release APK with checksum, physical-device guide.
+- No physical-device or signed iOS distribution claim.
+
+See [release notes](release-notes/v0.4.0.md).
+
 ## 0.3.0 — independent references and CI hardening
 
 - Add 148 pinned Wycheproof cases (292 total), source files, Apache-2.0 attribution, integrity checks and exclusion manifest.
