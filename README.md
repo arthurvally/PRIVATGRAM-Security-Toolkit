@@ -15,10 +15,11 @@ differences in byte encoding, authentication tags, AAD or key derivation.
 | Python | cryptography | Python 3.11+ |
 | Node.js | native crypto | Node 22+ |
 | Java | JCA AES-GCM / HmacSHA256 | JDK 17+ (CI uses 21) |
-| Swift | Apple CryptoKit | macOS with Swift compiler |
+| Swift (experimental preview) | Apple CryptoKit | macOS with Swift compiler; verification pending |
 
 Java and Swift adapters perform their own primitive computations; they share
 the Python strict JSON gateway. Python and Node parse JSON independently.
+Swift support is experimental until the separate macOS CI workflow passes.
 Native adapters are reference tools; Android and iOS device integration is
 not yet established. Some runners can use the same underlying crypto provider.
 
@@ -104,8 +105,9 @@ PST_TEST_NATIVE=java python -m unittest discover -s tests -v
 ```
 
 The v0.2.0 release workflow requires all six Python/Node configurations,
-the JDK and macOS CryptoKit jobs, and the integration example to pass before
-publishing. Check the [Actions tab](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions)
+the JDK job, and the integration example to pass before publishing. Swift
+preview has a [separate macOS workflow](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/workflows/swift-preview.yml);
+its status is not a release gate until verified. Check the [Actions tab](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions)
 for actual run status and downloadable comparison reports.
 
 ## Scope and roadmap

@@ -12,6 +12,7 @@
 4. Use [FIXTURE_FORMAT.md](../FIXTURE_FORMAT.md) to generate expected outputs
    from your own independent reference. These checks are not a security audit.
 
-The native adapters are reference runners for the JDK and macOS CryptoKit.
+The native adapters are reference runners for the JDK and experimental
+macOS CryptoKit (separate CI verification pending).
 A real Android or iOS application can compare its own synthetic outputs using
 the same JSON format; this does not mean those device environments are tested.

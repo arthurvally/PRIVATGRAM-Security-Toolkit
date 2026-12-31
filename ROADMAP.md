@@ -5,13 +5,15 @@ of cryptographic primitives or claims of security certification.
 
 ## v0.2.0 — reproducible reference runners
 
-- Strict parser behavior, broader synthetic fixtures, Java and macOS Swift adapters.
+- Strict parser behavior, broader synthetic fixtures, Java and experimental macOS Swift adapters.
 - Structured report comparison and a reusable composite Action.
-- Release only after all documented CI checks pass.
+- Release only after required verified-runtime and Action CI checks pass;
+  Swift preview is tracked separately until validated.
 
 ## Next — independent application integrations
 
-- Validate real Android runtime/providers and iOS simulator/device CryptoKit.
+- Complete Swift preview CI validation on macOS, then validate real Android
+  runtime/providers and iOS simulator/device CryptoKit.
 - Obtain reproducible feedback from application developers; publish only with
   permission and without any production keys, user data, or private protocols.
 - Explore licensed public corpus import (e.g. Wycheproof); keep test vector
