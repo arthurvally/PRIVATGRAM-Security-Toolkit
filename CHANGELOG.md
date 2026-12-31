@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 — cross-runtime interoperability
+
+- Strict duplicate-member handling in both existing JSON parsers.
+- 132 new reproducible edge-case vectors (144 including the baseline).
+- Java JCA and macOS Swift CryptoKit reference adapters through a strict gateway.
+- Cross-runtime comparison command and machine-readable report.
+- Reusable GitHub Action, example fixture, expanded regression tests, multi-OS CI
+  and release gating.
+- Document test provenance, limits and next steps for real mobile integration.
+
+See [release notes](release-notes/v0.2.0.md).
+
 ## 0.1.0 — initial public version
 
 - Initial portable JSON fixture format and 12 test vectors.

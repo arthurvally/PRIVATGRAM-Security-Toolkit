@@ -2,7 +2,8 @@
 
 UTF-8 JSON object with exactly two fields: `schema` (literal
 `pst-fixtures-v1`) and `cases` (array of 1–1000 unique cases).
-The file cannot exceed 1 MiB. Each ID is a unique string of 1–80 lowercase
+The file cannot exceed 1 MiB. JSON object member names must be unique after
+JSON escape decoding (including at the document root and inside cases). Each ID is a unique string of 1–80 lowercase
 ASCII letters/digits, underscores or hyphens, starting with a letter or digit.
 Hex fields represent raw bytes: even length, upper or lower case accepted,
 no prefix or whitespace; an empty string denotes zero bytes.
@@ -47,3 +48,15 @@ JSON report shape:
 Compare reports by case ID and status. Each fixture is test material only.
 The spec doesn't describe a network envelope, a complete encryption protocol,
 safe nonce generation or key management for production.
+
+
+## Comparing runtimes
+
+`compare.py` validates each runner's `pst-report-v1` report against the fixture
+IDs in order, checks aggregate counts and the exit status, and reports
+disagreements by case ID. `--output path.json` writes a `pst-comparison-v1`
+object with keys `schema`, `pass` (boolean), `differences` (array of objects
+with `id` and runner boolean `results`), and `runners` (name to full report).
+Agreement on a failed case is still a failed comparison. The Java and Swift
+adapters receive a bounded, validated hex-and-tab line protocol from the Python
+gateway and emit ID/status frames; these are internal, not public fixture formats.

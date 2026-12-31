@@ -1,0 +1,26 @@
+{
+  "schema": "pst-fixtures-v1",
+  "cases": [
+    {
+      "id": "aes-unicode-message",
+      "algorithm": "aes-256-gcm",
+      "operation": "roundtrip",
+      "key": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "nonce": "0c0d0e0f1011121314151617",
+      "aad": "666978747572652d6865616465722d7631",
+      "plaintext": "48656c6c6f20c2b720d09fd180d0b8d0b2d0b5d18220c2b720f09fa7aa",
+      "ciphertext": "aa5f22595b1dc208fe857b2572055b171c469e66498c5bf3872820bb81",
+      "tag": "2ce710094a923dc7d77bf4cec1af109f"
+    },
+    {
+      "id": "aes-reject-modified-tag",
+      "algorithm": "aes-256-gcm",
+      "operation": "reject",
+      "key": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "nonce": "0c0d0e0f1011121314151617",
+      "aad": "666978747572652d6865616465722d7631",
+      "ciphertext": "aa5f22595b1dc208fe857b2572055b171c469e66498c5bf3872820bb81",
+      "tag": "2de710094a923dc7d77bf4cec1af109f"
+    }
+  ]
+}

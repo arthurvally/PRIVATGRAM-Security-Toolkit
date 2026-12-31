@@ -6,7 +6,9 @@ fixture suite. Small reproducible examples are preferred.
 1. Discuss larger changes in an issue.
 2. Use synthetic data and explain the independent source of expected outputs.
 3. Add a positive or negative regression test when changing behavior.
-4. Run both fixture verifiers and `python -m unittest discover -s tests -v`.
+4. Run `python tools/generate_fixtures.py --check`, both fixture comparisons
+   and `python -m unittest discover -s tests -v`. If changing a native adapter,
+   also run the corresponding `PST_TEST_NATIVE` regression tests.
 5. Open a pull request describing changes, test results and limitations.
 
 Do not submit anything copied from private systems, working keys, account data,
