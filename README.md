@@ -10,6 +10,8 @@ applications. Run the same synthetic AES-256-GCM and HKDF-SHA-256 vectors across
 different runtime APIs and compare structured results. Useful for catching
 differences in byte encoding, authentication tags, AAD or key derivation.
 
+[Download v0.2.0](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/releases/tag/v0.2.0) · [Try it and share independent test results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4) · [Integration example](examples/ci-workflow.yml)
+
 | Runner | Crypto API | Environment |
 |---|---|---|
 | Python | cryptography | Python 3.11+ |
@@ -27,9 +29,12 @@ not yet established. Some runners can use the same underlying crypto provider.
 ## Quick start
 
 Install Python's dependency in a virtual environment. Node has no external
-npm dependencies. Run from the repository root:
+npm dependencies. These commands reproducibly check the released version:
 
 ```sh
+git clone https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit.git
+cd PRIVATGRAM-Security-Toolkit
+git checkout v0.2.0
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
@@ -121,7 +126,9 @@ library, security audit or comprehensive test suite. It does not establish real
 mobile device compatibility, external adoption or production security.
 
 Our next goal is to validate Android and iOS application-level adapters with
-independent developers. See [ROADMAP.md](ROADMAP.md) and
+independent developers. If you reproduce the current suite on your environment,
+please share pass/fail results or setup blockers in [community testing #4](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4).
+See [ROADMAP.md](ROADMAP.md) and
 [CONTRIBUTING.md](CONTRIBUTING.md). Feedback and reproducible use cases are welcome.
 
 ## References and license
