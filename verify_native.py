@@ -27,7 +27,10 @@ def frames(cases):
 
 
 def native_report(path, backend):
-    cases = load_suite(path)
+    return run_backend(load_suite(path), backend)
+
+
+def run_backend(cases, backend):
     with tempfile.TemporaryDirectory(prefix="pst-native-") as tmp:
         if backend == "java":
             # Java 17+ source-file mode, no additional libraries.
@@ -66,10 +69,14 @@ def main():
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
-        report = native_report(args.fixture, args.backend)
-    except (OSError, ValueError, TypeError, RecursionError, RuntimeError,
-            subprocess.SubprocessError) as error:
-        print(f"Invalid fixture or backend error: {error}", file=sys.stderr)
+        cases = load_suite(args.fixture)
+    except (OSError, ValueError, TypeError, RecursionError) as error:
+        print(f"Invalid fixture: {error}", file=sys.stderr)
+        return 2
+    try:
+        report = run_backend(cases, args.backend)
+    except (OSError, ValueError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
+        print(f"Backend error: {error}", file=sys.stderr)
         return 2
     if args.json:
         print(json.dumps(report, separators=(",", ":")))

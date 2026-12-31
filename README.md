@@ -12,20 +12,17 @@ applications. Run the same synthetic AES-256-GCM and HKDF-SHA-256 vectors across
 different runtime APIs and compare structured results. Useful for catching
 differences in byte encoding, authentication tags, AAD or key derivation.
 
-[Download v0.2.1](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/releases/tag/v0.2.1) · [Try it and share independent test results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4) · [Integration example](examples/ci-workflow.yml)
+[Download v0.3.0](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/releases/tag/v0.3.0) · [Try it and share independent test results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4) · [Integration example](examples/ci-workflow.yml)
 
 | Runner | Crypto API | Environment |
 |---|---|---|
 | Python | cryptography | Python 3.11+ |
 | Node.js | native crypto | Node 22+ |
 | Java | JCA AES-GCM / HmacSHA256 | JDK 17+ (CI uses 21) |
-| Swift | Apple CryptoKit | macOS with Swift compiler (v0.2.0 verified) |
+| Swift | Apple CryptoKit | macOS with Swift compiler |
 
 Java and Swift adapters perform their own primitive computations; they share
 the Python strict JSON gateway. Python and Node parse JSON independently.
-Swift's macOS reference runner passed all 144 vectors and 32 regression tests
-on the exact v0.2.0 release commit. The v0.2.1 patch passed all 144 vectors
-and 36 regression tests in [macOS CI before merge](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53012842044).
 Native adapters are reference tools; Android and iOS device integration is
 not yet established. Some runners can use the same underlying crypto provider.
 
@@ -37,16 +34,19 @@ npm dependencies. These commands reproducibly check the released version:
 ```sh
 git clone https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit.git
 cd PRIVATGRAM-Security-Toolkit
-git checkout v0.2.1
+git checkout v0.3.0
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python compare.py fixtures/v1.json
 python compare.py fixtures/edge-cases.json --output reports/edge.json
+python compare.py fixtures/reference/wycheproof-aes-gcm.json
+python compare.py fixtures/reference/wycheproof-hkdf-sha256.json
 ```
 
-Expected results: 12 baseline cases and 132 generated edge cases pass per runner.
+Expected results: 12 baseline, 132 generated edge, 66 independent AES-GCM and
+82 independent HKDF cases pass per runner (292 total).
 The comparison returns failure if any case fails or runtimes disagree.
 Add other installed runtime backends:
 
@@ -83,6 +83,13 @@ symlink. Output reports are replaced atomically.
   committed corpus with Python cryptography and compare bytes. Generated
   expectations are cross-checked with Node and the native adapters; they are
   not an exhaustive third-party cryptographic test corpus.
+- `fixtures/reference/wycheproof-aes-gcm.json`: 66 independent AES-GCM cases
+  (39 known-answer roundtrips, 27 expected rejections).
+- `fixtures/reference/wycheproof-hkdf-sha256.json`: 82 independent HKDF known-answer
+  cases. One duplicate and three unsupported invalid-output cases excluded.
+- `python tools/import_wycheproof.py --check`: verify pinned upstream bytes and
+  deterministic adaptation. The [manifest](fixtures/reference/manifest.json)
+  accounts for every upstream case and includes source URLs, revision and hashes.
 - All fixture parsers reject duplicate JSON object members, unknown fields,
   invalid lengths, malformed hex, duplicate IDs and oversized files.
 
@@ -100,7 +107,7 @@ Copy the [example workflow](examples/ci-workflow.yml) to your repository,
 point it at a custom synthetic fixture and use the composite Action:
 
 ```yaml
-- uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.2.1
+- uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.3.0
   with:
     fixture: tests/crypto-fixtures.json
 ```
@@ -117,11 +124,15 @@ PST_TEST_NATIVE=java python -m unittest discover -s tests -v
 # On macOS: PST_TEST_NATIVE=swift python -m unittest discover -s tests -v
 ```
 
-The v0.2.0 release workflow requires all six Python/Node configurations,
-the JDK job, and the integration example to pass before publishing. Swift
-preview has a [separate macOS workflow](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/workflows/swift-preview.yml);
-it passed on the v0.2.0 release commit, after the release was published.
-The current release gate does not require macOS; device validation is still pending.
+The release workflow requires six Python/Node configurations, JDK, macOS
+Swift/CryptoKit, composite Action integration and a dependency audit. All
+external Actions are pinned to commit SHAs. A separate Windows smoke job
+checks Python/Node and input integrity. The direct runtime dependency is
+version-pinned; dependency resolution is not a full platform-specific hash
+lock. The audit checks resolved Python runtime packages against the advisory
+service (with no ignored findings); it does not scan every OS, bundled
+OpenSSL, JDK, Swift or Node runtime component. Reports include resolved
+dependency versions and audit JSON. Dependabot opens weekly update PRs.
 Check the [Actions tab](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions)
 for actual run status and downloadable comparison reports.
 
@@ -132,8 +143,7 @@ application, implementation of a proprietary protocol, production encryption
 library, security audit or comprehensive test suite. It does not establish real
 mobile device compatibility, external adoption or production security.
 
-The next milestone is independent reference fixtures and CI hardening, followed
-by Android and iOS integrations and package distribution. If you reproduce the current suite on your environment,
+The next milestone is Android and iOS integrations, followed by package distribution. If you reproduce the current suite on your environment,
 please share pass/fail results or setup blockers in [community testing #4](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4).
 See [ROADMAP.md](ROADMAP.md) and
 [CONTRIBUTING.md](CONTRIBUTING.md). Feedback and reproducible use cases are welcome.
@@ -142,8 +152,9 @@ See [ROADMAP.md](ROADMAP.md) and
 
 - [RFC 5869: HKDF](https://www.rfc-editor.org/rfc/rfc5869)
 - [NIST SP 800-38D: GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final)
-- [Project Wycheproof](https://github.com/C2SP/wycheproof) — complementary
-  comprehensive cryptographic library test vectors; no Wycheproof data bundled.
+- [Project Wycheproof](https://github.com/C2SP/wycheproof) — independently sourced subset
+  bundled under Apache-2.0; see [provenance and scope](third_party/wycheproof/README.md).
 
-MIT — see [LICENSE](LICENSE). The license applies to this public toolkit only,
-not to any separately maintained software.
+Original toolkit code: MIT — see [LICENSE](LICENSE). Wycheproof upstream
+data and adapted fixtures: Apache-2.0 — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+These licenses do not apply to any separately maintained software.

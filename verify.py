@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-from cryptography.exceptions import InvalidTag
+from cryptography.exceptions import InvalidTag, UnsupportedAlgorithm
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
@@ -127,7 +127,10 @@ def verify_case(c):
 
 
 def verify(path):
-    cases = load_suite(path)
+    return verify_cases(load_suite(path))
+
+
+def verify_cases(cases):
     results = [{"id": c["id"], "pass": verify_case(c)} for c in cases]
     failed = sum(not r["pass"] for r in results)
     return {"schema": "pst-report-v1", "total": len(results),
@@ -140,9 +143,14 @@ def main():
     parser.add_argument("--json", action="store_true", help="machine-readable report")
     args = parser.parse_args()
     try:
-        report = verify(args.fixture)
+        cases = load_suite(args.fixture)
     except (OSError, ValueError, TypeError, RecursionError) as error:
         print(f"Invalid fixture: {error}", file=sys.stderr)
+        return 2
+    try:
+        report = verify_cases(cases)
+    except (UnsupportedAlgorithm, OSError, RuntimeError, ValueError, TypeError) as error:
+        print(f"Backend error: {error}", file=sys.stderr)
         return 2
     if args.json:
         print(json.dumps(report, separators=(",", ":")))

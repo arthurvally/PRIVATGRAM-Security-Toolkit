@@ -6,7 +6,7 @@
    from this repository to see the format of an interoperability check.
 3. Copy [ci-workflow.yml](ci-workflow.yml) to your project's
    `.github/workflows/crypto-fixtures.yml` and change the fixture path.
-   This example requires the published v0.2.1 tag, a Linux runner and network
+   This example requires the published v0.3.0 tag, a Linux runner and network
    access for the Python dependency. The Action sets up Python and Node, then
    outputs a JSON report; no production data should ever be provided.
 4. Use [FIXTURE_FORMAT.md](../FIXTURE_FORMAT.md) to generate expected outputs

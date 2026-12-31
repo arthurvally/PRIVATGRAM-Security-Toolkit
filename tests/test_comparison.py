@@ -6,12 +6,17 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+from contextlib import redirect_stderr
+import io
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from compare import check_report
-from verify_native import native_report
+from verify_native import native_report, main as native_main
+from verify import main as python_main
+from cryptography.exceptions import UnsupportedAlgorithm
 
 BASE = json.loads((ROOT / "fixtures/v1.json").read_text())
 
@@ -108,6 +113,30 @@ class ReportTests(unittest.TestCase):
             self.assertTrue(json.loads(output.read_text())["pass"])
             self.assertEqual(fixture.read_bytes(), before)
             self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), ["fixture.json", "report.json"])
+
+    def test_python_unsupported_provider_diagnostic(self):
+        with patch.object(sys, "argv", ["verify.py", str(ROOT / "fixtures/v1.json")]), \
+                patch("verify.verify_cases", side_effect=UnsupportedAlgorithm("unavailable")), \
+                redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(python_main(), 2)
+            self.assertIn("Backend error:", err.getvalue())
+
+    def test_native_invalid_fixture_diagnostic(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "invalid.json"
+            fixture.write_text("{}")
+            with patch.object(sys, "argv", ["verify_native.py", "java", str(fixture)]), \
+                    patch("verify_native.run_backend") as backend, redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(native_main(), 2)
+                self.assertIn("Invalid fixture:", err.getvalue())
+                backend.assert_not_called()
+
+    def test_missing_native_backend_diagnostic(self):
+        with patch.object(sys, "argv", ["verify_native.py", "java", str(ROOT / "fixtures/v1.json")]), \
+                patch("verify_native.subprocess.run", side_effect=FileNotFoundError("java")), \
+                redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(native_main(), 2)
+            self.assertIn("Backend error:", err.getvalue())
 
     def test_backend_reject_cases(self):
         # Native jobs opt in with a real backend; Python/Node matrix need neither.

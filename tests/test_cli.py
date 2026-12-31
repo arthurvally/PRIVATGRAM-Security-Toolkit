@@ -121,6 +121,29 @@ class FixtureTest(unittest.TestCase):
         report = self.run_dual(doc, 0)
         self.assertEqual(report["total"], 132)
 
+    def test_reference_aes(self):
+        doc = json.loads((ROOT / "fixtures/reference/wycheproof-aes-gcm.json").read_text())
+        self.assertEqual(self.run_dual(doc, 0)["total"], 66)
+
+    def test_reference_hkdf(self):
+        doc = json.loads((ROOT / "fixtures/reference/wycheproof-hkdf-sha256.json").read_text())
+        self.assertEqual(self.run_dual(doc, 0)["total"], 82)
+
+    def test_hkdf_zero_length(self):
+        self.mutated(lambda d: d["cases"][4].update(length=0, okm=""), 2)
+
+    def test_hkdf_over_limit(self):
+        self.mutated(lambda d: d["cases"][4].update(length=8161, okm="00"*8161), 2)
+
+    def test_short_key(self):
+        self.mutated(lambda d: d["cases"][0].update(key="00"*31), 2)
+
+    def test_short_tag(self):
+        self.mutated(lambda d: d["cases"][0].update(tag="00"*15), 2)
+
+    def test_empty_cases(self):
+        self.mutated(lambda d: d.update(cases=[]), 2)
+
     def test_size_limit(self):
         self.run_dual(b" "*(1024*1024+1), 2, raw=True)
 

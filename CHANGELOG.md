@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — independent references and CI hardening
+
+- Add 148 pinned Wycheproof cases (292 total), source files, Apache-2.0 attribution, integrity checks and exclusion manifest.
+- Extend regression tests and separate invalid-fixture diagnostics from backend failures.
+- Pin direct Python dependencies and external Actions; add advisory audit, Dependabot, required Swift CI and Windows smoke checks.
+
+See [release notes](release-notes/v0.3.0.md).
+
 ## 0.2.1 — safe report output
 
 - Reject input/output path collisions, including symbolic and hard links.
