@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — safe report output
+
+- Reject input/output path collisions, including symbolic and hard links.
+- Write reports to a temporary file and atomically replace the output only after writing succeeds.
+- Add four regression tests covering collisions and valid report replacement.
+- Preserve all fixture schemas, vectors and native adapters.
+
 ## 0.2.0 — cross-runtime interoperability
 
 - Strict duplicate-member handling in both existing JSON parsers.

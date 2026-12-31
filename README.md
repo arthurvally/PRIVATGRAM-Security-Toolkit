@@ -12,7 +12,7 @@ applications. Run the same synthetic AES-256-GCM and HKDF-SHA-256 vectors across
 different runtime APIs and compare structured results. Useful for catching
 differences in byte encoding, authentication tags, AAD or key derivation.
 
-[Download v0.2.0](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/releases/tag/v0.2.0) · [Try it and share independent test results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4) · [Integration example](examples/ci-workflow.yml)
+[Download v0.2.1](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/releases/tag/v0.2.1) · [Try it and share independent test results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4) · [Integration example](examples/ci-workflow.yml)
 
 | Runner | Crypto API | Environment |
 |---|---|---|
@@ -36,7 +36,7 @@ npm dependencies. These commands reproducibly check the released version:
 ```sh
 git clone https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit.git
 cd PRIVATGRAM-Security-Toolkit
-git checkout v0.2.0
+git checkout v0.2.1
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
@@ -66,6 +66,8 @@ python verify_native.py swift fixtures/v1.json --json
 
 Exit codes: **0** all cases pass; **1** mismatch, unexpected authentication
 success or report disagreement; **2** invalid fixture, usage or backend error.
+Reports cannot overwrite the input fixture, including through a hard link or
+symlink. Output reports are replaced atomically.
 
 ## Fixtures and reproducibility
 
@@ -97,7 +99,7 @@ Copy the [example workflow](examples/ci-workflow.yml) to your repository,
 point it at a custom synthetic fixture and use the composite Action:
 
 ```yaml
-- uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.2.0
+- uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.2.1
   with:
     fixture: tests/crypto-fixtures.json
 ```
