@@ -1,5 +1,7 @@
 # PRIVATGRAM Security Toolkit
 
+![Illustration of four runtime test inputs feeding a shared verifier and result reports](docs/assets/community-testing-banner.jpg)
+
 [![Interoperability CI](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
