@@ -12,7 +12,7 @@ applications. Run the same synthetic AES-256-GCM and HKDF-SHA-256 vectors across
 different runtime APIs and compare structured results. Useful for catching
 differences in byte encoding, authentication tags, AAD or key derivation.
 
-[Download v0.3.0](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/releases/tag/v0.3.0) · [Try it and share independent test results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4) · [Integration example](examples/ci-workflow.yml)
+[Download v0.4.0](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/releases/tag/v0.4.0) · [Try it and share independent test results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4) · [Integration example](examples/ci-workflow.yml)
 
 | Runner | Crypto API | Environment |
 |---|---|---|
@@ -26,6 +26,17 @@ the Python strict JSON gateway. Python and Node parse JSON independently.
 Native adapters are reference tools; Android and iOS device integration is
 not yet established. Some runners can use the same underlying crypto provider.
 
+## Mobile companion apps
+
+Run all 292 public fixtures **inside** Android (JCA) and iOS (CryptoKit).
+The standalone apps run offline and export portable per-case JSON with
+platform/provider metadata. The release gate includes Android API 29 and
+35 emulators and an iPhone simulator. Download the tested Android debug APK
+from the release; iOS requires building the Xcode project with your own team
+for a physical iPhone. See [mobile setup, report validation and physical-device
+testing](mobile/README.md). Physical-device results remain independently
+reported; emulators/simulators do not prove real-phone compatibility.
+
 ## Quick start
 
 Install Python's dependency in a virtual environment. Node has no external
@@ -34,7 +45,7 @@ npm dependencies. These commands reproducibly check the released version:
 ```sh
 git clone https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit.git
 cd PRIVATGRAM-Security-Toolkit
-git checkout v0.3.0
+git checkout v0.4.0
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
@@ -107,7 +118,7 @@ Copy the [example workflow](examples/ci-workflow.yml) to your repository,
 point it at a custom synthetic fixture and use the composite Action:
 
 ```yaml
-- uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.3.0
+- uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.4.0
   with:
     fixture: tests/crypto-fixtures.json
 ```
@@ -125,7 +136,8 @@ PST_TEST_NATIVE=java python -m unittest discover -s tests -v
 ```
 
 The release workflow requires six Python/Node configurations, JDK, macOS
-Swift/CryptoKit, composite Action integration and a dependency audit. All
+Swift/CryptoKit, composite Action integration, a dependency audit, Android
+API 29 and 35 emulator jobs and an iPhone simulator job. All
 external Actions are pinned to commit SHAs. A separate Windows smoke job
 checks Python/Node and input integrity. The direct runtime dependency is
 version-pinned; dependency resolution is not a full platform-specific hash
@@ -140,10 +152,9 @@ for actual run status and downloadable comparison reports.
 
 This is an early-stage interoperability testing tool, **not** a messaging
 application, implementation of a proprietary protocol, production encryption
-library, security audit or comprehensive test suite. It does not establish real
-mobile device compatibility, external adoption or production security.
+library, security audit or comprehensive test suite. It does not establish physical mobile device compatibility, external adoption or production security.
 
-The next milestone is Android and iOS integrations, followed by package distribution. If you reproduce the current suite on your environment,
+The next milestone is package distribution and one-command installation. If you reproduce the current suite on your environment,
 please share pass/fail results or setup blockers in [community testing #4](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4).
 See [ROADMAP.md](ROADMAP.md) and
 [CONTRIBUTING.md](CONTRIBUTING.md). Feedback and reproducible use cases are welcome.

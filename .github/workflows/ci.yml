@@ -106,11 +106,13 @@ jobs:
           path: reports/
   native-swift:
     uses: ./.github/workflows/swift-preview.yml
+  mobile:
+    uses: ./.github/workflows/mobile.yml
   release:
     # A release is created only for a new explicit VERSION on the owner's main
     # branch, after all test jobs pass. PRs and forks have read-only permissions.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'arthurvally/PRIVATGRAM-Security-Toolkit'
-    needs: [verify, native-java, integration, dependency-audit, native-swift]
+    needs: [verify, native-java, integration, dependency-audit, native-swift, mobile]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -122,6 +124,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: android-debug-apk
+          path: release-assets
       - name: Publish tested version
         env:
           GH_TOKEN: ${{ github.token }}
@@ -133,6 +139,9 @@ jobs:
           tag="v$version"
           notes="release-notes/$tag.md"
           test -f "$notes"
+          apk="PST-Mobile-Android-$tag-debug.apk"
+          (cd release-assets && sha256sum -c "$apk.sha256")
+          assets=("release-assets/$apk" "release-assets/$apk.sha256")
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "$tag already released"
             exit 0
@@ -143,8 +152,8 @@ jobs:
             target="$(printf '%s\n' "$remote" | tail -1 | cut -f1)"
             test "$target" = "$GITHUB_SHA"
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag \
-              --title "PRIVATGRAM Security Toolkit $tag" --notes-file "$notes"
+              --title "PRIVATGRAM Security Toolkit $tag" --notes-file "$notes" "${assets[@]}"
           else
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "PRIVATGRAM Security Toolkit $tag" --notes-file "$notes"
+              --title "PRIVATGRAM Security Toolkit $tag" --notes-file "$notes" "${assets[@]}"
           fi

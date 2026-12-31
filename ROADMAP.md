@@ -19,14 +19,14 @@ Implementation: 148 new compatible cases (292 total), pinned source manifest, re
 
 **Acceptance:** independently sourced fixture provenance is explicit; the old and new supported cases and regression suite pass on the supported reference runtimes; CI checks yield inspectable evidence. Document limitations and unresolved findings.
 
-## Milestone 2 — real mobile runtime integrations (target v0.4.0)
+## Milestone 2 — mobile runtime integrations (v0.4.0)
 
 - Android: minimal standalone app/instrumented test with Android JCA provider, Android API-level metadata and exported reports ([issue #2](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/2)).
 - iOS: minimal standalone Swift/CryptoKit test target, iOS simulator/device metadata and exported reports ([issue #3](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/3)).
-- Compare mobile reports to reference results; document actual platform/provider discrepancies, unsupported cases and reproduction commands. Attempt reproducible simulator/emulator CI first.
+- Compare mobile reports to reference results; document actual platform/provider discrepancies, unsupported cases and reproduction commands. Implement required emulator/simulator release checks.
 - Seek independent physical Android and iPhone device results through [community testing #4](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4). Do not label emulator, simulator or host-JDK/macOS runs as actual device results.
 
-**Acceptance:** runnable mobile projects, reproducible execution on documented environments and comparable reports; physical device verification is recorded separately and cannot be claimed without evidence from those devices.
+Implementation: Android and iOS companion projects, shared corpus generation, versioned reports, strict host comparison, API 29/35 emulator and iPhone simulator CI; physical-device guide in [mobile/README.md](mobile/README.md). See actual release checks for verified execution. Physical device verification is recorded separately and cannot be claimed without evidence from those devices.
 
 ## Milestone 3 — one-command installation and distribution (target v0.5.0)
 
