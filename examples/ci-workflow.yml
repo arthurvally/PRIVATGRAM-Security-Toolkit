@@ -1,0 +1,22 @@
+# Copy to .github/workflows/crypto-fixtures.yml in your OWN repository.
+# Place synthetic fixtures in tests/crypto-fixtures.json (see custom-fixture.json).
+name: Crypto interoperability
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: pst
+        uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.2.0
+        with:
+          fixture: tests/crypto-fixtures.json
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.pst.outputs.report != ''
+        with:
+          name: crypto-fixture-report
+          path: ${{ steps.pst.outputs.report }}

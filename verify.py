@@ -67,12 +67,26 @@ def validate_case(case):
         raise ValueError("unsupported algorithm")
 
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON object member")
+        obj[key] = value
+    return obj
+
+
+def reject_constant(value):
+    raise ValueError("non-JSON numeric constant")
+
+
 def load_suite(path):
     with Path(path).open("rb") as handle:
         raw = handle.read(MAX_FILE + 1)
     if len(raw) > MAX_FILE:
         raise ValueError("fixture exceeds 1 MiB")
-    doc = json.loads(raw.decode("utf-8"))
+    doc = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object,
+                     parse_constant=reject_constant)
     require_fields(doc, {"schema", "cases"})
     if doc["schema"] != "pst-fixtures-v1":
         raise ValueError("unsupported schema")
@@ -127,7 +141,7 @@ def main():
     args = parser.parse_args()
     try:
         report = verify(args.fixture)
-    except (OSError, ValueError, TypeError) as error:
+    except (OSError, ValueError, TypeError, RecursionError) as error:
         print(f"Invalid fixture: {error}", file=sys.stderr)
         return 2
     if args.json:

@@ -41,6 +41,29 @@ function validateCase(c) {
     hexBytes(c.okm,'okm',c.length);
   } else throw new Error('unsupported algorithm');
 }
+// JSON.parse validates syntax but silently accepts repeated object members.
+// Scan valid JSON tokens, decoding keys so escaped spellings compare equally.
+function parseUniqueJSON(text) {
+  const doc = JSON.parse(text);
+  const frames = [];
+  for (const match of text.matchAll(/"(?:[^"\\]|\\.)*"|[{}\[\]:]/gs)) {
+    const token = match[0];
+    if (token === '{') frames.push(new Set());
+    else if (token === '[') frames.push(null);
+    else if (token === '}' || token === ']') frames.pop();
+    else if (token.startsWith('"') && frames.at(-1) instanceof Set) {
+      let end = match.index + token.length;
+      while (/[ \t\r\n]/.test(text[end] ?? '')) end++;
+      if (text[end] === ':') {
+        const key = JSON.parse(token);
+        const seen = frames.at(-1);
+        if (seen.has(key)) throw new Error('duplicate JSON object member');
+        seen.add(key);
+      }
+    }
+  }
+  return doc;
+}
 function loadSuite(path) {
   const fd = openSync(path, 'r');
   const buffer = Buffer.alloc(MAX_FILE + 1);
@@ -53,7 +76,7 @@ function loadSuite(path) {
     }
   } finally { closeSync(fd); }
   if (count > MAX_FILE) throw new Error('fixture exceeds 1 MiB');
-  const doc = JSON.parse(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(buffer.subarray(0,count)));
+  const doc = parseUniqueJSON(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(buffer.subarray(0,count)));
   requireFields(doc, ['schema','cases']);
   if (doc.schema !== 'pst-fixtures-v1') throw new Error('unsupported schema');
   if (!Array.isArray(doc.cases) || doc.cases.length < 1 || doc.cases.length > 1000)

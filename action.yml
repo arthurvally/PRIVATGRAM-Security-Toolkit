@@ -1,0 +1,39 @@
+name: PRIVATGRAM Security Toolkit
+description: Verify synthetic crypto fixtures using Python and Node.js and compare results.
+inputs:
+  fixture:
+    description: Path to a synthetic pst-fixtures-v1 JSON file in the caller workspace.
+    required: true
+outputs:
+  report:
+    description: Absolute path to the generated comparison report.
+    value: ${{ steps.compare.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - id: compare
+      shell: bash
+      env:
+        PST_ROOT: ${{ github.action_path }}
+        PST_FIXTURE: ${{ inputs.fixture }}
+      run: |
+        set -euo pipefail
+        work="$(mktemp -d "$RUNNER_TEMP/pst.XXXXXX")"
+        python -m venv "$work/venv"
+        "$work/venv/bin/python" -m pip install -r "$PST_ROOT/requirements.txt"
+        status=0
+        "$work/venv/bin/python" "$PST_ROOT/compare.py" "$PST_FIXTURE" \
+          --runners python node --output "$work/report.json" || status=$?
+        if [ -f "$work/report.json" ]; then
+          echo "report=$work/report.json" >> "$GITHUB_OUTPUT"
+        fi
+        exit "$status"
+branding:
+  icon: shield
+  color: blue

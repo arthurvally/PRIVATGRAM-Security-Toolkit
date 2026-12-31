@@ -15,6 +15,8 @@ jobs:
         node: ["22", "24"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -22,6 +24,92 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: python -m pip install -r requirements.txt
-      - run: python verify.py fixtures/v1.json --json
-      - run: node verify.mjs fixtures/v1.json --json
+      - run: python tools/generate_fixtures.py --check
+      - run: python compare.py fixtures/v1.json --output reports/baseline.json
+      - run: python compare.py fixtures/edge-cases.json --output reports/edge.json
       - run: python -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-python-${{ matrix.python }}-node-${{ matrix.node }}
+          path: reports/
+  native-java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: python -m pip install -r requirements.txt
+      - run: python compare.py fixtures/v1.json --runners python node java --output reports/baseline.json
+      - run: python compare.py fixtures/edge-cases.json --runners python node java --output reports/edge.json
+      - run: python -m unittest discover -s tests -v
+        env:
+          PST_TEST_NATIVE: java
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-java
+          path: reports/
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: toolkit
+        uses: ./
+        with:
+          fixture: examples/custom-fixture.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-action-example
+          path: ${{ steps.toolkit.outputs.report }}
+  release:
+    # A release is created only for a new explicit VERSION on the owner's main
+    # branch, after all test jobs pass. PRs and forks have read-only permissions.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'arthurvally/PRIVATGRAM-Security-Toolkit'
+    needs: [verify, native-java, integration]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: toolkit-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish tested version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(cat VERSION)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          notes="release-notes/$tag.md"
+          test -f "$notes"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$tag already released"
+            exit 0
+          fi
+          # Reject an existing tag that does not refer to the tested commit.
+          remote="$(git ls-remote --tags origin "refs/tags/$tag" "refs/tags/$tag^{}")"
+          if [ -n "$remote" ]; then
+            target="$(printf '%s\n' "$remote" | tail -1 | cut -f1)"
+            test "$target" = "$GITHUB_SHA"
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "PRIVATGRAM Security Toolkit $tag" --notes-file "$notes"
+          else
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "PRIVATGRAM Security Toolkit $tag" --notes-file "$notes"
+          fi

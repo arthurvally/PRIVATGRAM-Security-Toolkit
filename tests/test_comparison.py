@@ -1,0 +1,80 @@
+"""Contract checks for the report comparator and native adapter."""
+import copy
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from compare import check_report
+from verify_native import native_report
+
+BASE = json.loads((ROOT / "fixtures/v1.json").read_text())
+
+
+class ReportTests(unittest.TestCase):
+    def setUp(self):
+        self.report = {"schema": "pst-report-v1", "total": 1, "passed": 1,
+                       "failed": 0, "results": [{"id": "case", "pass": True}]}
+
+    def test_good_report(self):
+        self.assertEqual(check_report(self.report, ["case"], 0), self.report)
+
+    def test_wrong_count(self):
+        self.report["passed"] = 0
+        with self.assertRaises(ValueError):
+            check_report(self.report, ["case"], 0)
+
+    def test_wrong_id(self):
+        with self.assertRaises(ValueError):
+            check_report(self.report, ["other"], 0)
+
+    def test_wrong_exit(self):
+        with self.assertRaises(ValueError):
+            check_report(self.report, ["case"], 1)
+
+    def test_wrong_boolean(self):
+        self.report["results"][0]["pass"] = 1
+        with self.assertRaises(ValueError):
+            check_report(self.report, ["case"], 0)
+
+    def test_comparison_reports_failure(self):
+        doc = copy.deepcopy(BASE)
+        doc["cases"][0]["tag"] = "00" * 16
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "fixture.json"
+            output = Path(tmp) / "report.json"
+            fixture.write_text(json.dumps(doc))
+            proc = subprocess.run([sys.executable, str(ROOT / "compare.py"),
+                                   str(fixture), "--output", str(output)],
+                                  capture_output=True, text=True, timeout=30)
+            self.assertEqual(proc.returncode, 1, proc.stderr)
+            self.assertFalse(json.loads(output.read_text())["pass"])
+
+    def test_backend_reject_cases(self):
+        # Native jobs opt in with a real backend; Python/Node matrix need neither.
+        backend = os.getenv("PST_TEST_NATIVE")
+        if not backend:
+            self.skipTest("set PST_TEST_NATIVE=java or swift")
+        doc = copy.deepcopy(BASE)
+        doc["cases"][0]["tag"] = "00" * 16
+        case = {k: v for k, v in BASE["cases"][2].items() if k != "plaintext"}
+        case.update(operation="reject", id="valid-message-must-not-reject")
+        doc["cases"].append(case)
+        doc["cases"][4]["okm"] = "00" * 42
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "fixture.json"
+            fixture.write_text(json.dumps(doc))
+            actual = native_report(fixture, backend)
+            self.assertEqual(actual["failed"], 3)
+            self.assertEqual([r["id"] for r in actual["results"] if not r["pass"]],
+                             [doc["cases"][0]["id"], doc["cases"][4]["id"], case["id"]])
+            # The gateway must reject ambiguity before invoking the backend.
+            fixture.write_text(json.dumps(BASE).replace('"schema":',
+                               '"schema": "wrong", "schema":', 1))
+            with self.assertRaises(ValueError):
+                native_report(fixture, backend)

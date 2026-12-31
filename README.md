@@ -1,97 +1,132 @@
 # PRIVATGRAM Security Toolkit
 
-An independent, lightweight cryptographic interoperability fixture runner for
-developers building secure messaging and cross-platform applications.
+[![Interoperability CI](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Why this exists
+**Find cryptographic interoperability regressions before they reach your app.**
 
-Different runtimes can serialize keys, nonces, associated data and authentication
-tags differently. A small, portable fixture suite helps catch those differences
-before integrating application protocols. The same synthetic JSON fixtures are
-checked independently with Python's cryptography package and Node's native
-cryptography API. Both produce identical machine-readable reports.
+A small, portable fixture suite for developers building secure cross-platform
+applications. Run the same synthetic AES-256-GCM and HKDF-SHA-256 vectors across
+different runtime APIs and compare structured results. Useful for catching
+differences in byte encoding, authentication tags, AAD or key derivation.
 
-This project is an early-stage developer utility, not a messaging application,
-encryption product, implementation of any proprietary protocol, security audit,
-or assurance of production security. The initial suite validates only the
-specified primitive operations.
+| Runner | Crypto API | Environment |
+|---|---|---|
+| Python | cryptography | Python 3.11+ |
+| Node.js | native crypto | Node 22+ |
+| Java | JCA AES-GCM / HmacSHA256 | JDK 17+ (CI uses 21) |
+| Swift (experimental preview) | Apple CryptoKit | macOS with Swift compiler; verification pending |
 
-## Features
-
-- AES-256-GCM positive fixtures: empty plaintext, binary payloads, UTF-8 text,
-  associated data and separate 16-byte authentication tags.
-- Negative authentication fixtures: modified tag, ciphertext, nonce, AAD and key.
-- HKDF-SHA-256 expected-output checks, including an RFC 5869 test vector.
-- Strict field, byte-length and fixture-schema validation.
-- Identical JSON status reports and nonzero exit codes on failures.
-- Command-line regression tests and a CI matrix for Python and Node.
+Java and Swift adapters perform their own primitive computations; they share
+the Python strict JSON gateway. Python and Node parse JSON independently.
+Swift support is experimental until the separate macOS CI workflow passes.
+Native adapters are reference tools; Android and iOS device integration is
+not yet established. Some runners can use the same underlying crypto provider.
 
 ## Quick start
 
-Requires Python 3.11+ and Node.js 22+; Node has no external dependencies.
-Install Python's runtime dependency in a virtual environment.
+Install Python's dependency in a virtual environment. Node has no external
+npm dependencies. Run from the repository root:
 
 ```sh
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python verify.py fixtures/v1.json
-node verify.mjs fixtures/v1.json
-python -m unittest discover -s tests -v
+python compare.py fixtures/v1.json
+python compare.py fixtures/edge-cases.json --output reports/edge.json
 ```
 
-Each baseline verifier should print **12/12 cases passed**.
+Expected results: 12 baseline cases and 132 generated edge cases pass per runner.
+The comparison returns failure if any case fails or runtimes disagree.
+Add other installed runtime backends:
 
-For CI integrations:
+```sh
+python compare.py fixtures/edge-cases.json --runners python node java
+# macOS with Xcode command line tools / Swift:
+python compare.py fixtures/edge-cases.json --runners python node swift
+```
+
+Individual machine-readable reports use the original CLI contract:
 
 ```sh
 python verify.py fixtures/v1.json --json
 node verify.mjs fixtures/v1.json --json
+python verify_native.py java fixtures/v1.json --json
+python verify_native.py swift fixtures/v1.json --json
 ```
 
-Exit codes: **0** all cases passed, **1** at least one computed mismatch or
-unexpected authentication success, **2** invalid fixture or usage error.
+Exit codes: **0** all cases pass; **1** mismatch, unexpected authentication
+success or report disagreement; **2** invalid fixture, usage or backend error.
 
-## Use your own synthetic fixtures
+## Fixtures and reproducibility
 
-See [FIXTURE_FORMAT.md](FIXTURE_FORMAT.md). Write expected outputs from an
-independent known-good implementation, then compare results across runtimes.
-A future Android/iOS adapter can emit or consume the same format; native
-mobile adapters are not included in this initial release.
+- `fixtures/v1.json`: 12 original known-output and tampering examples,
+  including RFC 5869 Appendix A.1.
+- `fixtures/edge-cases.json`: 132 reproducible synthetic examples:
+  24 AES-GCM positives (payload lengths 0, 1, 15, 16, 17, 31, 32, 257;
+  AAD lengths 0, 1, 33), 96 single-field authentication mutations and 12 HKDF
+  cases covering empty inputs, output/block boundaries, long HMAC salt
+  and maximum 8160-byte output.
+- `python tools/generate_fixtures.py --check`: independently regenerate the
+  committed corpus with Python cryptography and compare bytes. Generated
+  expectations are cross-checked with Node and the native adapters; they are
+  not an exhaustive third-party cryptographic test corpus.
+- All fixture parsers reject duplicate JSON object members, unknown fields,
+  invalid lengths, malformed hex, duplicate IDs and oversized files.
 
-**Never supply production keys, real user messages, customer data or live
-service details.** All included keys are deterministic, deliberately public
-test values, not suitable for any live encryption. Do not reuse these
-keys or nonces outside isolated tests.
+See [fixture format](FIXTURE_FORMAT.md) for custom fixtures and report schema.
 
-## References
+**Never supply production keys, customer data, live user messages or real
+service details.** Included keys and nonces are deterministic public values for
+isolated tests only. Do not reuse them for live encryption.
 
-- [RFC 5869: HKDF](https://www.rfc-editor.org/rfc/rfc5869), Appendix A.1.
-- [NIST SP 800-38D: GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final).
+## Add to your CI
 
-## Validation status
+Copy the [example workflow](examples/ci-workflow.yml) to your repository,
+point it at a custom synthetic fixture and use the composite Action:
 
-The initial fixture suite passed 12/12 cases in both Python 3.12.16
-(cryptography 50.0.0) and Node.js 24.24.0, and all 18 dual-runner regression
-tests passed locally. These checks are limited to synthetic fixtures and are
-not evidence of protocol security, external adoption, or production readiness.
+```yaml
+- uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.2.0
+  with:
+    fixture: tests/crypto-fixtures.json
+```
 
-## Contributing
+This version reference requires the published release tag. The Action supports
+Linux/macOS with GitHub-hosted Python/Node setup; the repository tests its
+integration on Linux. See [integration examples](examples/README.md).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
-The first release focuses on a reproducible minimum. No claim is made about
-external adoption or production deployment. Feedback from independent
-developers and actual integrations are welcome.
+## Validation
 
-## Roadmap
+```sh
+python -m unittest discover -s tests -v
+PST_TEST_NATIVE=java python -m unittest discover -s tests -v
+# On macOS: PST_TEST_NATIVE=swift python -m unittest discover -s tests -v
+```
 
-1. Add Swift CryptoKit and Android/JCA fixture runners and compare outputs.
-2. Add generated edge-case fixtures and deterministic report diffing.
-3. Collect reproducible integration examples and community feedback.
-4. Document interoperability limitations and maintain release notes.
+The v0.2.0 release workflow requires all six Python/Node configurations,
+the JDK job, and the integration example to pass before publishing. Swift
+preview has a [separate macOS workflow](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/workflows/swift-preview.yml);
+its status is not a release gate until verified. Check the [Actions tab](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions)
+for actual run status and downloadable comparison reports.
 
-## License
+## Scope and roadmap
 
-This toolkit is released under the [MIT License](LICENSE). The license applies
-only to the files in this repository, not to any separately maintained software.
+This is an early-stage interoperability testing tool, **not** a messaging
+application, implementation of a proprietary protocol, production encryption
+library, security audit or comprehensive test suite. It does not establish real
+mobile device compatibility, external adoption or production security.
+
+Our next goal is to validate Android and iOS application-level adapters with
+independent developers. See [ROADMAP.md](ROADMAP.md) and
+[CONTRIBUTING.md](CONTRIBUTING.md). Feedback and reproducible use cases are welcome.
+
+## References and license
+
+- [RFC 5869: HKDF](https://www.rfc-editor.org/rfc/rfc5869)
+- [NIST SP 800-38D: GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final)
+- [Project Wycheproof](https://github.com/C2SP/wycheproof) — complementary
+  comprehensive cryptographic library test vectors; no Wycheproof data bundled.
+
+MIT — see [LICENSE](LICENSE). The license applies to this public toolkit only,
+not to any separately maintained software.

@@ -27,7 +27,7 @@ class FixtureTest(unittest.TestCase):
                 else:
                     self.assertIn("Invalid fixture:", result.stderr)
             if reports:
-                self.assertEqual(*reports)
+                self.assertTrue(all(report == reports[0] for report in reports))
                 return reports[0]
 
     def mutated(self, fn, code):
@@ -92,6 +92,34 @@ class FixtureTest(unittest.TestCase):
 
     def test_invalid_id(self):
         self.mutated(lambda d: d["cases"][0].update(id="test\n"), 2)
+
+    def test_duplicate_root_member(self):
+        raw = json.dumps(BASE).replace('"schema": "pst-fixtures-v1"', '"schema": "wrong", "schema": "pst-fixtures-v1"')
+        self.run_dual(raw.encode(), 2, raw=True)
+
+    def test_duplicate_escaped_member(self):
+        raw = json.dumps(BASE).replace('"schema":', r'"sch\u0065ma": "wrong", "schema":', 1)
+        self.run_dual(raw.encode(), 2, raw=True)
+
+    def test_duplicate_case_member(self):
+        raw = json.dumps(BASE).replace('"id": "aes-zero-block"', '"id": "wrong", "id": "aes-zero-block"')
+        self.run_dual(raw.encode(), 2, raw=True)
+
+    def test_valid_escaped_member(self):
+        raw = json.dumps(BASE).replace('"schema":', r'"sch\u0065ma":', 1)
+        self.run_dual(raw.encode(), 0, raw=True)
+
+    def test_non_json_constant(self):
+        raw = json.dumps(BASE).replace('"length": 42', '"length": NaN', 1)
+        self.run_dual(raw.encode(), 2, raw=True)
+
+    def test_deep_input(self):
+        self.run_dual(b"[" * 3000 + b"0" + b"]" * 3000, 2, raw=True)
+
+    def test_edge_suite(self):
+        doc = json.loads((ROOT / "fixtures/edge-cases.json").read_text())
+        report = self.run_dual(doc, 0)
+        self.assertEqual(report["total"], 132)
 
     def test_size_limit(self):
         self.run_dual(b" "*(1024*1024+1), 2, raw=True)
