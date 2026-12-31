@@ -121,13 +121,19 @@ function main(args) {
     console.error('Usage: node verify.mjs <fixture.json> [--json]');
     return 2;
   }
-  let report;
+  let cases, report;
   try {
-    const results = loadSuite(paths[0]).map(c => ({id:c.id,pass:verifyCase(c)}));
+    cases = loadSuite(paths[0]);
+  } catch(error) {
+    console.error('Invalid fixture: ' + error.message);
+    return 2;
+  }
+  try {
+    const results = cases.map(c => ({id:c.id,pass:verifyCase(c)}));
     const passed = results.filter(r=>r.pass).length;
     report = {schema:'pst-report-v1',total:results.length,passed,failed:results.length-passed,results};
   } catch(error) {
-    console.error('Invalid fixture: ' + error.message);
+    console.error('Backend error: ' + error.message);
     return 2;
   }
   if (json) console.log(JSON.stringify(report));

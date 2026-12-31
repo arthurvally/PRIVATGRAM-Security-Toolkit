@@ -8,12 +8,14 @@ PRIVATGRAM Security Toolkit is a portable interoperability testing utility, not 
 - Reusable CI Action, structured reports and published releases.
 - [v0.2.1 release](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/releases/tag/v0.2.1) and [release CI](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53014627230). The v0.2.1 patch also passed [macOS CI before merge](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53012842044).
 
-## Milestone 1 — reference corpus and CI hardening (target v0.3.0)
+## Milestone 1 — reference corpus and CI hardening (v0.3.0)
 
-- Import independently sourced known-answer and negative vectors compatible with the existing AES-256-GCM and HKDF-SHA-256 schema. Start with RFC 5869; evaluate NIST and C2SP Wycheproof. Record source URLs, revision, hashes, licensing/attribution and any excluded or unsupported cases.
+- Import independently sourced known-answer and negative vectors compatible with the existing AES-256-GCM and HKDF-SHA-256 schema. RFC 5869 remains in the baseline; the new independent subset comes from C2SP Wycheproof. Record source URLs, revision, hashes, licensing/attribution and any excluded or unsupported cases.
 - Distinguish cryptographic mismatch, invalid fixture and unsupported/provider failure. Retain the existing corpus and verify every supported new case on all four reference runners.
 - Add dependency vulnerability checks, review and pin third-party Actions to verified commit SHAs, least-privilege CI permissions, dependency updates and reproducible test reports. Inspect scan findings rather than promise absence of vulnerabilities.
-- Add a minimal Windows smoke check where runner support permits; review making macOS testing a required release check.
+- Add a separate Windows smoke workflow and make macOS testing a required release check.
+
+Implementation: 148 new compatible cases (292 total), pinned source manifest, regression expansion, pinned Actions and runtime dependency, advisory scan and required macOS CI. Check the v0.3.0 release and its Actions runs for actual acceptance evidence.
 
 **Acceptance:** independently sourced fixture provenance is explicit; the old and new supported cases and regression suite pass on the supported reference runtimes; CI checks yield inspectable evidence. Document limitations and unresolved findings.
 

@@ -1,0 +1,1061 @@
+{
+  "schema": "pst-reference-provenance-v1",
+  "upstream": "https://github.com/C2SP/wycheproof",
+  "revision": "cb2308fa39a7451e03405ef4796d62dc9924d82d",
+  "license": "Apache-2.0",
+  "license_path": "third_party/wycheproof/LICENSE",
+  "sources": [
+    {
+      "source": "https://github.com/C2SP/wycheproof/blob/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/aes_gcm_test.json",
+      "sha256": "985e5ecc172e181eaf49e89508b9470dcf478002eb7e8559c707eb42dc97dfe7",
+      "git_blob": "223f53cad33d78013ed635d94889836c036e1d58",
+      "size": 213177,
+      "fixture": "wycheproof-aes-gcm.json",
+      "upstream_cases": 316,
+      "included": 66,
+      "included_by_operation": {
+        "roundtrip": 39,
+        "reject": 27
+      },
+      "excluded_by_reason": {
+        "out-of-scope-key-nonce-or-tag-size": 250
+      },
+      "excluded": [
+        {
+          "tcId": 1,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 2,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 3,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 4,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 5,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 6,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 7,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 8,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 9,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 10,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 11,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 12,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 13,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 14,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 15,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 16,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 17,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 18,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 19,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 20,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 21,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 22,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 23,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 24,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 25,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 26,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 27,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 28,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 29,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 30,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 31,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 32,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 33,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 34,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 35,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 36,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 37,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 38,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 39,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 40,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 41,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 42,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 43,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 44,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 45,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 46,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 47,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 48,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 49,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 50,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 51,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 52,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 53,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 54,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 55,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 56,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 57,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 58,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 59,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 60,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 61,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 62,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 63,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 64,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 65,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 66,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 67,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 68,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 69,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 70,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 71,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 72,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 73,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 74,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 75,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 76,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 77,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 78,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 79,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 80,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 81,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 82,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 83,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 84,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 85,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 86,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 87,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 88,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 89,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 90,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 157,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 158,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 159,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 160,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 161,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 162,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 163,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 164,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 165,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 166,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 167,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 168,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 169,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 170,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 171,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 172,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 173,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 174,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 175,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 176,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 177,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 178,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 179,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 180,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 181,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 182,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 183,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 184,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 185,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 186,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 187,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 188,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 189,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 190,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 191,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 192,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 193,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 194,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 195,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 196,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 197,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 198,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 199,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 200,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 201,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 202,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 203,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 204,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 205,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 206,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 207,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 208,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 209,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 210,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 211,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 212,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 213,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 214,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 215,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 216,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 217,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 218,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 219,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 220,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 221,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 222,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 223,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 224,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 225,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 226,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 227,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 228,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 229,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 230,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 231,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 232,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 233,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 234,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 235,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 236,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 237,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 238,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 239,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 240,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 241,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 242,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 243,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 244,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 245,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 246,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 247,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 248,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 249,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 250,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 251,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 252,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 253,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 254,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 255,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 256,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 257,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 258,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 259,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 260,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 261,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 262,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 263,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 264,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 265,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 266,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 267,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 268,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 269,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 270,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 271,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 272,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 273,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 274,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 275,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 276,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 277,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 278,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 279,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 280,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 281,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 282,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 283,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 284,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 285,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 286,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 287,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 288,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 289,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 290,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 291,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 292,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 293,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 294,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 295,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 296,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 297,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 298,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 299,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 300,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 301,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 302,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 303,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 304,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 305,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 306,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 307,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 308,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 309,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 310,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 311,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 312,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 313,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 314,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 315,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        },
+        {
+          "tcId": 316,
+          "reason": "out-of-scope-key-nonce-or-tag-size"
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/C2SP/wycheproof/blob/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/hkdf_sha256_test.json",
+      "sha256": "bb2b462a38b251cb52a2aede706d6d4b62b26864f4e80c95497507ddb07c5f1e",
+      "git_blob": "5486a4d9d12c0b6f08c2dcc9edf10266a5ca806d",
+      "size": 92505,
+      "fixture": "wycheproof-hkdf-sha256.json",
+      "upstream_cases": 86,
+      "included": 82,
+      "included_by_operation": {
+        "derive": 82
+      },
+      "excluded_by_reason": {
+        "duplicate-case-content": 1,
+        "invalid-hkdf-not-expressible-in-v1": 3
+      },
+      "excluded": [
+        {
+          "tcId": 1,
+          "reason": "duplicate-case-content"
+        },
+        {
+          "tcId": 25,
+          "reason": "invalid-hkdf-not-expressible-in-v1"
+        },
+        {
+          "tcId": 48,
+          "reason": "invalid-hkdf-not-expressible-in-v1"
+        },
+        {
+          "tcId": 74,
+          "reason": "invalid-hkdf-not-expressible-in-v1"
+        }
+      ]
+    }
+  ]
+}
