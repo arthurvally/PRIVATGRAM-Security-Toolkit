@@ -55,6 +55,60 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 1, proc.stderr)
             self.assertFalse(json.loads(output.read_text())["pass"])
 
+    def assert_fixture_preserved(self, fixture, output):
+        before = fixture.read_bytes()
+        proc = subprocess.run([sys.executable, str(ROOT / "compare.py"),
+                               str(fixture), "--output", str(output)],
+                              capture_output=True, text=True, timeout=30)
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        self.assertIn("report output must not refer to the input fixture", proc.stderr)
+        self.assertEqual(fixture.read_bytes(), before)
+
+    def test_same_output_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "fixture.json"
+            fixture.write_text(json.dumps(BASE))
+            self.assert_fixture_preserved(fixture, fixture)
+
+    def test_output_symlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "fixture.json"
+            fixture.write_text(json.dumps(BASE))
+            alias = Path(tmp) / "report.json"
+            try:
+                alias.symlink_to(fixture)
+            except OSError as error:
+                self.skipTest(f"symlink unavailable: {error}")
+            self.assert_fixture_preserved(fixture, alias)
+            self.assertTrue(alias.is_symlink())
+
+    def test_output_hardlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "fixture.json"
+            fixture.write_text(json.dumps(BASE))
+            alias = Path(tmp) / "report.json"
+            try:
+                os.link(fixture, alias)
+            except OSError as error:
+                self.skipTest(f"hardlink unavailable: {error}")
+            self.assert_fixture_preserved(fixture, alias)
+            self.assertTrue(fixture.samefile(alias))
+
+    def test_existing_report_replaced(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "fixture.json"
+            fixture.write_text(json.dumps(BASE))
+            output = Path(tmp) / "report.json"
+            output.write_text("old report")
+            before = fixture.read_bytes()
+            proc = subprocess.run([sys.executable, str(ROOT / "compare.py"),
+                                   str(fixture), "--output", str(output)],
+                                  capture_output=True, text=True, timeout=30)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertTrue(json.loads(output.read_text())["pass"])
+            self.assertEqual(fixture.read_bytes(), before)
+            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), ["fixture.json", "report.json"])
+
     def test_backend_reject_cases(self):
         # Native jobs opt in with a real backend; Python/Node matrix need neither.
         backend = os.getenv("PST_TEST_NATIVE")

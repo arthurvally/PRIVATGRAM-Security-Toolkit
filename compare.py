@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from verify import load_suite
@@ -38,6 +39,31 @@ def check_report(report, ids, exit_code):
     return report
 
 
+def safe_output_path(output, fixture):
+    """Do not allow a report destination to replace the source fixture."""
+    target, source = output.resolve(), fixture.resolve()
+    if target == source or (target.exists() and source.exists() and target.samefile(source)):
+        raise ValueError("report output must not refer to the input fixture")
+    return target
+
+
+def write_report(path, report):
+    """Write in the destination directory, then atomically replace the report."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=path.parent,
+                prefix=".pst-report-", suffix=".tmp", delete=False) as handle:
+            temporary = Path(handle.name)
+            json.dump(report, handle, indent=2)
+            handle.write("\n")
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("fixture", type=Path)
@@ -47,6 +73,7 @@ def main():
     if len(set(args.runners)) != len(args.runners) or len(args.runners) < 2:
         parser.error("choose at least two distinct runners")
     try:
+        output = safe_output_path(args.output, args.fixture) if args.output else None
         cases = load_suite(args.fixture)
         ids = [c["id"] for c in cases]
         reports = {}
@@ -66,11 +93,11 @@ def main():
         for diff in differences:
             print(f"DIFF {diff['id']}: {diff['results']}")
         passed = not differences and all(report["failed"] == 0 for report in reports.values())
-        if args.output:
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps({"schema": "pst-comparison-v1",
-                "pass": passed, "differences": differences, "runners": reports},
-                indent=2) + "\n", encoding="utf-8")
+        if output is not None:
+            # Recheck after running backends; fail rather than replace source data.
+            output = safe_output_path(output, args.fixture)
+            write_report(output, {"schema": "pst-comparison-v1",
+                "pass": passed, "differences": differences, "runners": reports})
         print("All reports agree and pass." if passed else "Comparison failed.")
         return int(not passed)
     except (OSError, ValueError, TypeError, RuntimeError, RecursionError,

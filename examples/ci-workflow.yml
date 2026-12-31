@@ -12,7 +12,7 @@ jobs:
         with:
           persist-credentials: false
       - id: pst
-        uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.2.0
+        uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.2.1
         with:
           fixture: tests/crypto-fixtures.json
       - uses: actions/upload-artifact@v4

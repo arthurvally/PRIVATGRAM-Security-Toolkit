@@ -60,3 +60,5 @@ with `id` and runner boolean `results`), and `runners` (name to full report).
 Agreement on a failed case is still a failed comparison. The Java and Swift
 adapters receive a bounded, validated hex-and-tab line protocol from the Python
 gateway and emit ID/status frames; these are internal, not public fixture formats.
+
+Report output must not resolve to the input fixture, including via a symbolic or hard link. Output is written to a temporary file in the destination directory and atomically replaces the report after a successful write. A collision is a usage error (exit 2); the input is unchanged.
