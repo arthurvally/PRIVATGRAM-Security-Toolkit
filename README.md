@@ -82,6 +82,8 @@ success or report disagreement; **2** invalid fixture, usage or backend error.
   invalid lengths, malformed hex, duplicate IDs and oversized files.
 
 See [fixture format](FIXTURE_FORMAT.md) for custom fixtures and report schema.
+Follow the [reproducible walkthrough](docs/INTEROPERABILITY_WALKTHROUGH.md)
+to see an intentional mismatch fail and integrate the checks into CI.
 
 **Never supply production keys, customer data, live user messages or real
 service details.** Included keys and nonces are deterministic public values for
