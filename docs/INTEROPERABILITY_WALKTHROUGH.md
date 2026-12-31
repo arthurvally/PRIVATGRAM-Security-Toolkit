@@ -1,6 +1,6 @@
 # Reproduce a cryptographic interoperability check
 
-This walkthrough demonstrates how to verify **synthetic** byte-level fixtures, how an actual mismatch is reported, and how to run the same check in CI. It uses the published v0.2.0 release, not a private protocol or production key.
+This walkthrough demonstrates how to verify **synthetic** byte-level fixtures, how an actual mismatch is reported, and how to run the same check in CI. It uses the published v0.2.1 release, not a private protocol or production key.
 
 ## 1. Run the reference fixture suites
 
@@ -9,7 +9,7 @@ With Python 3.11+ and Node.js 22+ installed, run:
 ```sh
 git clone https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit.git
 cd PRIVATGRAM-Security-Toolkit
-git checkout v0.2.0
+git checkout v0.2.1
 python -m venv .venv
 # Linux/macOS:
 source .venv/bin/activate
@@ -26,7 +26,7 @@ node: 132/132 cases passed
 All reports agree and pass.
 ```
 
-The baseline contains 12 vectors; the edge suite contains 132. Both are tested on the [published release's Linux CI](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53002442212). The additional Java/JCA and Swift/CryptoKit runners perform independent crypto operations via a shared Python JSON gateway. The [macOS CI](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53002442232) validates the Swift reference runner.
+The baseline contains 12 vectors; the edge suite contains 132. Both are tested on the [published release's Linux CI](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53014627230). The additional Java/JCA and Swift/CryptoKit runners perform independent crypto operations via a shared Python JSON gateway. The [macOS patch CI](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53012842044) passed before the v0.2.1 merge.
 
 ## 2. Prove the comparison detects a mismatch
 
@@ -65,7 +65,7 @@ Use the versioned composite Action in your repository. For a complete workflow s
 
 ```yaml
 - id: crypto-tests
-  uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.2.0
+  uses: arthurvally/PRIVATGRAM-Security-Toolkit@v0.2.1
   with:
     fixture: tests/crypto-fixtures.json
 ```

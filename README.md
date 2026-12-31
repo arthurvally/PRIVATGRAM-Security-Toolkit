@@ -24,7 +24,8 @@ differences in byte encoding, authentication tags, AAD or key derivation.
 Java and Swift adapters perform their own primitive computations; they share
 the Python strict JSON gateway. Python and Node parse JSON independently.
 Swift's macOS reference runner passed all 144 vectors and 32 regression tests
-on the exact v0.2.0 release commit. [View the macOS CI results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53002442232).
+on the exact v0.2.0 release commit. The v0.2.1 patch passed all 144 vectors
+and 36 regression tests in [macOS CI before merge](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53012842044).
 Native adapters are reference tools; Android and iOS device integration is
 not yet established. Some runners can use the same underlying crypto provider.
 
@@ -131,8 +132,8 @@ application, implementation of a proprietary protocol, production encryption
 library, security audit or comprehensive test suite. It does not establish real
 mobile device compatibility, external adoption or production security.
 
-Our next goal is to validate Android and iOS application-level adapters with
-independent developers. If you reproduce the current suite on your environment,
+The next milestone is independent reference fixtures and CI hardening, followed
+by Android and iOS integrations and package distribution. If you reproduce the current suite on your environment,
 please share pass/fail results or setup blockers in [community testing #4](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4).
 See [ROADMAP.md](ROADMAP.md) and
 [CONTRIBUTING.md](CONTRIBUTING.md). Feedback and reproducible use cases are welcome.
