@@ -50,6 +50,7 @@ public final class MainActivity extends Activity {
         share.setEnabled(false);
         report = null;
         status.setText("Running tests…");
+        android.util.Log.i("PSTMobile", "Starting public mobile corpus");
         new Thread(() -> {
             File target = new File(getFilesDir(), "pst-mobile-report.json");
             File temporary = new File(getFilesDir(), "pst-mobile-report.tmp");
@@ -61,6 +62,7 @@ public final class MainActivity extends Activity {
                     out.write(json.getBytes(StandardCharsets.UTF_8));
                 }
                 if (!temporary.renameTo(target)) throw new IllegalStateException("cannot publish report");
+                android.util.Log.i("PSTMobile", "Report written: " + result.optInt("passed") + "/" + result.optInt("total"));
                 runOnUiThread(() -> {
                     report = json;
                     status.setText(result.optInt("passed") + "/" + result.optInt("total")
