@@ -15,11 +15,12 @@ differences in byte encoding, authentication tags, AAD or key derivation.
 | Python | cryptography | Python 3.11+ |
 | Node.js | native crypto | Node 22+ |
 | Java | JCA AES-GCM / HmacSHA256 | JDK 17+ (CI uses 21) |
-| Swift (experimental preview) | Apple CryptoKit | macOS with Swift compiler; verification pending |
+| Swift | Apple CryptoKit | macOS with Swift compiler (v0.2.0 verified) |
 
 Java and Swift adapters perform their own primitive computations; they share
 the Python strict JSON gateway. Python and Node parse JSON independently.
-Swift support is experimental until the separate macOS CI workflow passes.
+Swift's macOS reference runner passed all 144 vectors and 32 regression tests
+on the exact v0.2.0 release commit. [View the macOS CI results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53002442232).
 Native adapters are reference tools; Android and iOS device integration is
 not yet established. Some runners can use the same underlying crypto provider.
 
@@ -107,7 +108,9 @@ PST_TEST_NATIVE=java python -m unittest discover -s tests -v
 The v0.2.0 release workflow requires all six Python/Node configurations,
 the JDK job, and the integration example to pass before publishing. Swift
 preview has a [separate macOS workflow](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/workflows/swift-preview.yml);
-its status is not a release gate until verified. Check the [Actions tab](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions)
+it passed on the v0.2.0 release commit, after the release was published.
+The current release gate does not require macOS; device validation is still pending.
+Check the [Actions tab](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions)
 for actual run status and downloadable comparison reports.
 
 ## Scope and roadmap

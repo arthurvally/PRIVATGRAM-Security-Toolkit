@@ -5,15 +5,15 @@ of cryptographic primitives or claims of security certification.
 
 ## v0.2.0 — reproducible reference runners
 
-- Strict parser behavior, broader synthetic fixtures, Java and experimental macOS Swift adapters.
+- Strict parser behavior, broader synthetic fixtures, Java and macOS Swift reference adapters.
 - Structured report comparison and a reusable composite Action.
 - Release only after required verified-runtime and Action CI checks pass;
-  Swift preview is tracked separately until validated.
+  Swift CI passed separately on the v0.2.0 release commit ([results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/runs/53002442232)).
 
 ## Next — independent application integrations
 
-- Complete Swift preview CI validation on macOS, then validate real Android
-  runtime/providers and iOS simulator/device CryptoKit.
+- Validate real Android runtime/providers and iOS simulator/device CryptoKit.
+- Review macOS CI availability and require Swift checks for a future release.
 - Obtain reproducible feedback from application developers; publish only with
   permission and without any production keys, user data, or private protocols.
 - Explore licensed public corpus import (e.g. Wycheproof); keep test vector
