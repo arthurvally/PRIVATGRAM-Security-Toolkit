@@ -71,6 +71,7 @@ public final class MainActivity extends Activity {
                     share.setEnabled(true);
                 });
             } catch (Exception error) {
+                android.util.Log.e("PSTMobile", "Test execution error", error);
                 temporary.delete();
                 runOnUiThread(() -> { status.setText("Test execution error: " + error.getClass().getSimpleName()); run.setEnabled(true); });
             }
