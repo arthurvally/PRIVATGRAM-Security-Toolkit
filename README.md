@@ -5,14 +5,14 @@
 [![Interoperability CI](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Find cryptographic interoperability regressions before they reach your app.**
+**Find cryptographic interoperability regressions and review Android privacy declarations.**
 
 A small, portable fixture suite for developers building secure cross-platform
 applications. Run the same synthetic AES-256-GCM and HKDF-SHA-256 vectors across
 different runtime APIs and compare structured results. Useful for catching
 differences in byte encoding, authentication tags, AAD or key derivation.
 
-[Download v0.4.0](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/releases/tag/v0.4.0) · [Try it and share independent test results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4) · [Integration example](examples/ci-workflow.yml)
+[Download latest stable release](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/releases/latest) · [Try it and share independent test results](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4) · [Integration example](examples/ci-workflow.yml)
 
 | Runner | Crypto API | Environment |
 |---|---|---|
@@ -23,8 +23,8 @@ differences in byte encoding, authentication tags, AAD or key derivation.
 
 Java and Swift adapters perform their own primitive computations; they share
 the Python strict JSON gateway. Python and Node parse JSON independently.
-Native adapters are reference tools; Android and iOS device integration is
-not yet established. Some runners can use the same underlying crypto provider.
+Native desktop adapters are reference tools; mobile companion apps exercise platform APIs.
+Some runners can use the same underlying crypto provider.
 
 ## Mobile companion apps
 
@@ -37,6 +37,14 @@ for a physical iPhone. See [mobile setup, report validation and physical-device
 testing](mobile/README.md). Physical-device results remain independently
 reported; emulators/simulators do not prove real-phone compatibility.
 
+## Android Mobile App Inspector (v0.5.0)
+
+A separate local static APK inventory: verified signer fingerprints, declared permissions,
+limited SDK indicators and offline HTML/JSON review reports. No app execution,
+store download, behavioral verdict, publisher identity verification or certification.
+Use trusted Android SDK tools on Linux/macOS; see [Inspector usage and limits](docs/MOBILE_INSPECTOR.md).
+The Android debug APK release asset remains the crypto test companion, not an Inspector app.
+
 ## Quick start
 
 Install Python's dependency in a virtual environment. Node has no external
@@ -45,7 +53,7 @@ npm dependencies. These commands reproducibly check the released version:
 ```sh
 git clone https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit.git
 cd PRIVATGRAM-Security-Toolkit
-git checkout v0.4.0
+git checkout v0.5.0
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
@@ -139,7 +147,7 @@ The release workflow requires six Python/Node configurations, JDK, macOS
 Swift/CryptoKit, composite Action integration, a dependency audit, Android
 API 29 and 35 emulator jobs and an iPhone simulator job. All
 external Actions are pinned to commit SHAs. A separate Windows smoke job
-checks Python/Node and input integrity. The direct runtime dependency is
+checks Python/Node and input integrity. A separate required Inspector job examines the exact tested Android APK using the genuine SDK and rejects a tampered copy. The direct runtime dependency is
 version-pinned; dependency resolution is not a full platform-specific hash
 lock. The audit checks resolved Python runtime packages against the advisory
 service (with no ignored findings); it does not scan every OS, bundled
@@ -154,7 +162,7 @@ This is an early-stage interoperability testing tool, **not** a messaging
 application, implementation of a proprietary protocol, production encryption
 library, security audit or comprehensive test suite. It does not establish physical mobile device compatibility, external adoption or production security.
 
-The next milestone is package distribution and one-command installation. If you reproduce the current suite on your environment,
+Package distribution and one-command installation remain planned; the new Inspector roadmap also covers iOS privacy report import and local reports. If you reproduce the current suite on your environment,
 please share pass/fail results or setup blockers in [community testing #4](https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/issues/4).
 See [ROADMAP.md](ROADMAP.md) and
 [CONTRIBUTING.md](CONTRIBUTING.md). Feedback and reproducible use cases are welcome.

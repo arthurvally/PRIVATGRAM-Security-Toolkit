@@ -28,7 +28,13 @@ Implementation: 148 new compatible cases (292 total), pinned source manifest, re
 
 Implementation: Android and iOS companion projects, shared corpus generation, versioned reports, strict host comparison, API 29/35 emulator and iPhone simulator CI; physical-device guide in [mobile/README.md](mobile/README.md). See actual release checks for verified execution. Physical device verification is recorded separately and cannot be claimed without evidence from those devices.
 
-## Milestone 3 — one-command installation and distribution (target v0.5.0)
+## Milestone 3 — Mobile App Inspector (v0.5.0–v0.7.0)
+
+- v0.5.0: local Android APK signature and manifest inventory, limited SDK indicators, OWASP-informed review rules, JSON/HTML and genuine SDK CI gate.
+- v0.6.0 (proposed): iOS App Privacy Report and Android observation import, disclosure comparison and physical-device evidence.
+- v0.7.0 (proposed): local user interface and packaging. No arbitrary app downloads, jailbreak/root requirements, or security certification.
+
+## Separate milestone — one-command installation and distribution (pending)
 
 - Package installable Python and Node CLI entry points without requiring a repository clone; bundle compatible fixtures and test installation/uninstallation in fresh environments.
 - Prepare versioned Python wheel/sdist and npm package, verify names and ownership, smoke-test package contents and check licenses.
