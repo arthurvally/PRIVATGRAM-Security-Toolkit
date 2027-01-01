@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.0 — Post-Quantum Interoperability
+
+- Add an attributed, pinned subset of 10 NIST ACVP decapsulation and pure
+  signature-verification cases for ML-KEM, ML-DSA and SLH-DSA.
+- Add 7 generated Node.js roundtrip/negative checks and 5 bidirectional
+  Python/Node interoperability checks for supported parameter sets.
+- Add separate required PQC CI jobs on Linux, macOS and Windows, retaining
+  existing mobile, Windows, Inspector and dependency gates.
+- No independent implementation, hybrid protocol, physical-device or
+  certification claim; reports omit ephemeral keys and secrets.
+
+See [release notes](release-notes/v0.7.0.md).
+
 ## 0.6.0 — Crypto Intelligence
 
 - Add bounded Android DEX identifier inventory: algorithm names, JCA method
