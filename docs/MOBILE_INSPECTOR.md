@@ -9,14 +9,25 @@ The existing mobile interoperability companion remains a different tool.
 
 Python 3.11+ plus a trusted Android SDK installation with command-line tools
 (`apkanalyzer`) and build tools (`apksigner`); use the SDK's supported JDK.
-The real SDK adapter currently supports Linux/macOS; parser and report unit
-tests also run on Windows. No additional Python packages are required.
+The SDK adapter supports Linux, macOS and Windows. On Windows set JAVA_HOME
+to the absolute path of the trusted JDK; the adapter launches the SDK Java
+entry points directly, without executing batch scripts. No additional Python
+packages are required.
 
 ```sh
 python -m inspector ./my-authorized-app.apk \
   --apkanalyzer "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" \
   --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner" \
   --output-dir ./my-local-report
+```
+
+Windows PowerShell (adjust the SDK and JDK paths if needed):
+
+```powershell
+python -m inspector .\my-authorized-app.apk `
+  --apkanalyzer "$env:ANDROID_HOME\cmdline-tools\latest\bin\apkanalyzer.bat" `
+  --apksigner "$env:ANDROID_HOME\build-tools\35.0.0\apksigner.bat" `
+  --output-dir .\my-local-report
 ```
 
 Choose a new output directory. Open `report.html` locally or process
@@ -30,7 +41,8 @@ For safe operation use a disposable, unprivileged, offline VM or container
 with a trusted SDK, no credentials or shared sensitive folders. The scanner
 creates a private snapshot, bounds archive size (256 MiB input, 512 MiB
 declared expanded size, 20k entries, 16 MiB central directory), rejects unsafe
-ZIP paths, refuses split manifests, limits SDK CPU time/output and uses
+ZIP paths, refuses split manifests, limits SDK wall time and output (plus OS CPU/file limits on Linux/macOS;
+Windows uses a bounded Java heap and direct process termination) and uses
 a separate working directory. These are defense-in-depth, **not a sandbox**;
 SDK vulnerabilities or resource exhaustion remain possible. No automatic app
 fetching, installation, decompilation, network scan or certificate bypass.
@@ -82,7 +94,7 @@ python -m unittest discover -s tests -p test_inspector.py -v
 Synthetic unit tests exercise malformed archives, signature and tool errors,
 manifest/DEX parsers, rule inference, HTML escaping and no-clobber output.
 Mocked SDK boundary tests are not real SDK execution. The reusable
-`inspector-ci.yml` runs the genuine SDK on the exact SHA-256-checked APK from
+`inspector-ci.yml` runs the genuine SDK on Linux, macOS and Windows on the exact SHA-256-checked APK from
 the Android API 35 build, verifies expected fields, then rejects a modified
 copy; release depends on that job and the main-branch Windows smoke job. It does not analyze random third-party
 apps on public CI. Reports from the repository's own public APK may be

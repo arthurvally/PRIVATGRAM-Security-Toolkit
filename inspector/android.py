@@ -1,4 +1,4 @@
-"""Bounded APK inventory using trusted Android SDK tools (Linux/macOS)."""
+"""Bounded APK inventory using trusted Android SDK tools."""
 from __future__ import annotations
 
 import hashlib
@@ -10,6 +10,7 @@ import stat
 import struct
 import subprocess
 import tempfile
+import threading
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -149,12 +150,107 @@ def parse_signers(text: str) -> list[str]:
     return hashes
 
 
+def windows_command(tool: Path, args: list[str], java_home: str) -> list[str]:
+    """Launch SDK Java entry points directly, never through cmd.exe/.bat.
+
+    The user selects the trusted SDK installation via its original launcher.
+    Missing or incompatible SDK layouts fail closed.
+    """
+    java = Path(java_home) / "bin" / "java.exe"
+    if not java.is_absolute() or not java.is_file():
+        raise ScanError("Windows requires an absolute trusted JAVA_HOME with bin/java.exe")
+    if not tool.is_absolute() or not tool.is_file():
+        raise ScanError("trusted Windows SDK launcher must be an absolute file path")
+    cmd = [str(java), "-Xmx512m", "-Dfile.encoding=UTF-8"]
+    if tool.name.lower() == "apksigner.bat":
+        jar = tool.parent / "lib" / "apksigner.jar"
+        entry = ["-jar", str(jar)]
+    elif tool.name.lower() == "apkanalyzer.bat":
+        home = tool.parent.parent
+        jar = home / "lib" / "apkanalyzer-classpath.jar"
+        if ";" in str(jar):
+            raise ScanError("unsupported semicolon in SDK classpath")
+        entry = [f"-Dcom.android.sdklib.toolsdir={home}", "-cp", str(jar),
+                 "com.android.tools.apk.analyzer.ApkAnalyzerCli"]
+    else:
+        raise ScanError("expected apksigner.bat or apkanalyzer.bat")
+    if not jar.is_file():
+        raise ScanError("trusted SDK Java archive missing")
+    return cmd + entry + args
+
+
+def bounded_process(command: list[str], work: Path, env: dict, timeout=65) -> tuple[int, str]:
+    """Direct trusted Java process; bound both pipes and wall-clock time.
+
+    No batch shell or APK-controlled command line. Not an OS sandbox.
+    """
+    with subprocess.Popen(command, cwd=work, env=env, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
+        exceeded = threading.Event()
+        read_failed = threading.Event()
+        output = bytearray()
+
+        def stop():
+            try:
+                proc.kill()
+            except ProcessLookupError:
+                pass
+
+        def drain(pipe, capture):
+            count = 0
+            try:
+                while block := pipe.read1(65536):
+                    count += len(block)
+                    if count >= MAX_OUTPUT:
+                        exceeded.set()
+                        stop()
+                        return
+                    if capture:
+                        output.extend(block)
+            except OSError:
+                read_failed.set()
+                stop()
+
+        threads = [threading.Thread(target=drain, args=(proc.stdout, True)),
+                   threading.Thread(target=drain, args=(proc.stderr, False))]
+        for thread in threads:
+            thread.start()
+        timed_out = False
+        try:
+            code = proc.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            stop()
+            proc.wait()
+        finally:
+            for thread in threads:
+                thread.join()
+        if timed_out:
+            raise ScanError("SDK tool exceeded time limit")
+        if exceeded.is_set():
+            raise ScanError("SDK tool exceeded output limit")
+        if read_failed.is_set():
+            raise ScanError("SDK tool output could not be read")
+        try:
+            return code, output.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise ScanError("SDK returned invalid text") from exc
+
+
 def sdk_call(tool: Path, args: list[str], work: Path) -> tuple[int, str]:
     """Execute only an explicitly selected trusted SDK tool on a private snapshot.
     Process/time/output limits are not a hostile-code sandbox.
     """
+    if os.name == "nt":
+        command = windows_command(tool, args, os.environ.get("JAVA_HOME", ""))
+        system_root = os.environ.get("SystemRoot", "")
+        if not Path(system_root).is_absolute():
+            raise ScanError("Windows SystemRoot is missing")
+        env = {"SystemRoot": system_root, "PATH": str(Path(system_root) / "System32"),
+               "USERPROFILE": str(work), "HOME": str(work), "TEMP": str(work), "TMP": str(work)}
+        return bounded_process(command, work, env)
     if os.name != "posix":
-        raise ScanError("SDK adapter currently supports Linux/macOS only")
+        raise ScanError("unsupported SDK host platform")
     import resource
     if not tool.is_absolute() or not tool.is_file() or not os.access(tool, os.X_OK):
         raise ScanError("trusted SDK executable must be an absolute executable path")

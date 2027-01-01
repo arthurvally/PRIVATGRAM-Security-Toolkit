@@ -5,7 +5,11 @@ permissions:
   contents: read
 jobs:
   sdk-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -27,31 +31,9 @@ jobs:
       - name: Run inspector unit tests
         run: python -m unittest discover -s tests -p test_inspector.py -v
       - name: Inspect the exact emulator-tested APK with genuine SDK tools
-        shell: bash
-        run: |
-          set -euo pipefail
-          version="$(cat VERSION)"
-          apk="PST-Mobile-Android-v${version}-debug.apk"
-          (cd tested-apk && sha256sum -c "$apk.sha256")
-          analyzer="$(dirname "$(command -v sdkmanager)")/apkanalyzer"
-          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-          python -m inspector "tested-apk/$apk" --apkanalyzer "$analyzer" --apksigner "$signer" --output-dir inspector-ci-report
-          python tools/check_inspector_smoke.py "tested-apk/$apk" inspector-ci-report
-          python - "tested-apk/$apk" <<'PY'
-          import shutil, sys, zipfile
-          shutil.copyfile(sys.argv[1], "tampered.apk")
-          with zipfile.ZipFile("tampered.apk", "a") as apk:
-              apk.writestr("assets/pst-tampered.txt", b"synthetic tampering")
-          PY
-          set +e
-          python -m inspector tampered.apk --apkanalyzer "$analyzer" --apksigner "$signer" --output-dir tampered-report 2> inspector-ci-report/tamper-check.txt
-          status=$?
-          set -e
-          test "$status" = 2
-          test ! -e tampered-report
-          grep -F 'APK signature verification failed' inspector-ci-report/tamper-check.txt
+        run: python tools/run_inspector_smoke.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: inspector-sdk-report
+          name: inspector-sdk-report-${{ runner.os }}
           path: inspector-ci-report/
           if-no-files-found: error

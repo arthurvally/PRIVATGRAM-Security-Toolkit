@@ -3,13 +3,15 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 import warnings
 import zipfile
 
-from inspector.android import ScanError, inventory, inspect, parse_manifest, parse_signers, snapshot
+from inspector.android import (ScanError, bounded_process, inventory, inspect,
+                               parse_manifest, parse_signers, snapshot, windows_command)
 from inspector.cli import html_text, main, write_reports
 from inspector.rules import sdk_indicators, evaluate
 
@@ -194,6 +196,55 @@ class InspectorTests(unittest.TestCase):
         self.make_apk()
         with patch("inspector.android.MAX_APK", 1), self.assertRaises(ScanError):
             snapshot(self.apk, self.root / "copy")
+
+    def test_windows_sdk_launch_is_direct_java(self):
+        java_home = self.root / "JDK with spaces & punctuation"
+        java = java_home / "bin" / "java.exe"
+        java.parent.mkdir(parents=True)
+        java.touch()
+        sdk = self.root / "SDK with spaces & punctuation"
+        analyzer = sdk / "bin" / "apkanalyzer.bat"
+        analyzer.parent.mkdir(parents=True)
+        analyzer.touch()
+        jar = sdk / "lib" / "apkanalyzer-classpath.jar"
+        jar.parent.mkdir()
+        jar.touch()
+        args = ["manifest", "print", "target.apk"]
+        command = windows_command(analyzer, args, str(java_home))
+        self.assertEqual(command[0], str(java))
+        self.assertEqual(command[command.index("-cp") + 1], str(jar))
+        self.assertEqual(command[-3:], args)
+        signer = sdk / "apksigner.bat"
+        signer.touch()
+        (sdk / "lib" / "apksigner.jar").touch()
+        self.assertEqual(windows_command(signer, ["verify", "target.apk"], str(java_home))[-4:],
+                         ["-jar", str(sdk / "lib" / "apksigner.jar"), "verify", "target.apk"])
+        jar.unlink()
+        with self.assertRaises(ScanError):
+            windows_command(analyzer, args, str(java_home))
+        with self.assertRaises(ScanError):
+            windows_command(signer, args, "")
+
+    def test_bounded_process_output(self):
+        command = [sys.executable, "-c", "import sys; sys.stdout.buffer.write(b'ok'); sys.exit(7)"]
+        self.assertEqual(bounded_process(command, self.root, os.environ.copy()), (7, "ok"))
+
+    def test_bounded_process_rejects_both_output_streams(self):
+        for stream in ("stdout", "stderr"):
+            with self.subTest(stream=stream), patch("inspector.android.MAX_OUTPUT", 1024):
+                command = [sys.executable, "-c", f"import sys; sys.{stream}.buffer.write(b'x'*2048)"]
+                with self.assertRaisesRegex(ScanError, "output limit"):
+                    bounded_process(command, self.root, os.environ.copy())
+
+    def test_bounded_process_timeout(self):
+        with self.assertRaisesRegex(ScanError, "time limit"):
+            bounded_process([sys.executable, "-c", "import time; time.sleep(30)"],
+                            self.root, os.environ.copy(), timeout=0.1)
+
+    def test_bounded_process_invalid_utf8(self):
+        with self.assertRaisesRegex(ScanError, "invalid text"):
+            bounded_process([sys.executable, "-c", "import sys; sys.stdout.buffer.write(bytes([255]))"],
+                            self.root, os.environ.copy())
 
     @unittest.skipUnless(os.name == "posix", "POSIX symlink")
     def test_input_symlink(self):

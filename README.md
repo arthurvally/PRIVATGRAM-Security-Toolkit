@@ -42,7 +42,7 @@ reported; emulators/simulators do not prove real-phone compatibility.
 A separate local static APK inventory: verified signer fingerprints, declared permissions,
 limited SDK indicators and offline HTML/JSON review reports. No app execution,
 store download, behavioral verdict, publisher identity verification or certification.
-Use trusted Android SDK tools on Linux/macOS; see [Inspector usage and limits](docs/MOBILE_INSPECTOR.md).
+Use trusted Android SDK tools on Linux, macOS and Windows; see [Inspector usage and limits](docs/MOBILE_INSPECTOR.md).
 The Android debug APK release asset remains the crypto test companion, not an Inspector app.
 
 ## Quick start
@@ -146,7 +146,7 @@ PST_TEST_NATIVE=java python -m unittest discover -s tests -v
 The release workflow requires six Python/Node configurations, JDK, macOS
 Swift/CryptoKit, composite Action integration, a dependency audit, Android
 API 29 and 35 emulator jobs and an iPhone simulator job. All
-external Actions are pinned to commit SHAs. A standalone Windows smoke workflow checks Python/Node and input integrity on PRs; publication on main requires the same reusable Windows job. A separate required Inspector job examines the exact tested Android APK using the genuine SDK and rejects a tampered copy. The direct runtime dependency is
+external Actions are pinned to commit SHAs. A standalone Windows smoke workflow checks Python/Node and input integrity on PRs; publication on main requires the same reusable Windows job. Separate required Inspector jobs on Linux, macOS and Windows examine the exact tested Android APK using the genuine SDK and reject a tampered copy. The direct runtime dependency is
 version-pinned; dependency resolution is not a full platform-specific hash
 lock. The audit checks resolved Python runtime packages against the advisory
 service (with no ignored findings); it does not scan every OS, bundled

@@ -4,7 +4,8 @@
 
 - Local APK SHA-256, verified signatures, manifest declarations and limited SDK indicators using trusted Android SDK tools.
 - Versioned review rules, offline JSON/HTML reports, bounded input and no-clobber output.
-- Synthetic unit tests and genuine SDK smoke with tamper rejection required by release CI.
+- Windows SDK adapter uses direct Java invocation, bounded output and timeout.
+- Synthetic unit tests and genuine SDK smoke with tamper rejection on Linux, macOS and Windows required by release CI.
 - No behavioral analysis, iOS Inspector, app-store download, publisher verification or security certification.
 
 See [release notes](release-notes/v0.5.0.md).
