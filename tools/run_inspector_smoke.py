@@ -38,6 +38,8 @@ def main():
     if (failed.returncode != 2 or Path("tampered-report").exists()
             or "APK signature verification failed" not in failed.stderr):
         raise SystemExit("tampered APK was not rejected as expected")
+    subprocess.run([sys.executable, "tools/check_crypto_fixture.py", str(apk), str(sdk),
+                    str(analyzer), str(signer), str(report)], check=True)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# PRIVATGRAM Mobile App Inspector — Android (v0.5.0)
+# PRIVATGRAM Mobile App Inspector — Android (v0.6.0)
 
 A local static inventory for a lawfully obtained, standalone Android APK.
 It **does not execute** the APK, download apps from stores, read private
@@ -85,10 +85,52 @@ Sources: [OWASP MASVS Privacy](https://mas.owasp.org/MASVS/12-MASVS-PRIVACY/),
 [Android apksigner](https://developer.android.com/tools/apksigner).
 These are references, not an endorsement or full MASTG implementation.
 
+## Crypto Intelligence (v0.6.0)
+
+The same local signature-verified APK snapshot is scanned for a limited
+catalog of cryptographic identifiers. JSON schema `pst-android-inspection-v2`
+retains all v1 fields and adds `crypto_inventory`. Consumers that only accept
+v1 must explicitly update their schema handling. The HTML report presents a
+separate cryptographic identifier table.
+
+| Evidence kind | Interpretation |
+|---|---|
+| `algorithm_string_id` | Exact allowlisted ASCII DEX string, not proof of use |
+| `crypto_method_id` | JCA method identifier, not a verified invocation |
+| `provider_string_id` | Provider name string, not the active provider |
+| `library_type_id` | Selected library type descriptor, not proof of implementation or use |
+| `native_library_name_indicators` | Known filename only; native contents not analyzed |
+
+Each DEX finding records its entry and table index. Algorithm strings are not
+linked to a particular method; a name alone cannot establish key length, mode
+configuration, running crypto, or protocol negotiation. Legacy/ECB indicators
+are review prompts requiring context, not automatic vulnerability verdicts.
+The catalog is intentionally incomplete. PQC identifiers include ML-KEM,
+ML-DSA, SLH-DSA and separate pre-standard names (Kyber, Dilithium, SPHINCS+).
+`pqc_status=static_indicators_found` is not proof of post-quantum protection;
+`not_established` is not proof of absence. There are no PQC interoperability
+tests in this version.
+
+The identifier parser reads standard little-endian DEX 035/037–040 only,
+not instructions, full DEX validity or native binary content. It bounds reads
+to 32 MiB per DEX, 64 MiB total, 16 DEX entries and 200,000 string IDs per
+DEX. Unsupported or malformed identifier tables and limit exclusions are
+reported as `partial_or_unavailable`; omitted entries are counted. Dynamic
+code, obfuscation, custom implementations, split APKs and server behavior
+remain limitations. Only allowlisted names are exported; arbitrary strings
+and embedded key material are not included by this module.
+
+References: [AOSP DEX format](https://source.android.com/docs/core/runtime/dex-format),
+[OWASP Android cryptographic APIs](https://mas.owasp.org/MASTG/0x05e-Testing-Cryptography/),
+[NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final),
+[FIPS 204](https://csrc.nist.gov/pubs/fips/204/final),
+[FIPS 205](https://csrc.nist.gov/pubs/fips/205/final).
+
 ## CI and test boundaries
 
 ```sh
 python -m unittest discover -s tests -p test_inspector.py -v
+python -m unittest discover -s tests -p test_crypto_inventory.py -v
 ```
 
 Synthetic unit tests exercise malformed archives, signature and tool errors,
@@ -96,7 +138,10 @@ manifest/DEX parsers, rule inference, HTML escaping and no-clobber output.
 Mocked SDK boundary tests are not real SDK execution. The reusable
 `inspector-ci.yml` runs the genuine SDK on Linux, macOS and Windows on the exact SHA-256-checked APK from
 the Android API 35 build, verifies expected fields, then rejects a modified
-copy; release depends on that job and the main-branch Windows smoke job. It does not analyze random third-party
+copy. It also compiles an unused Java class with synthetic PQC and legacy identifiers,
+adds the DEX to a disposable APK and signs it with a temporary test key. The
+fixture implements no PQC primitive and neither it nor its key is a release asset.
+Release depends on that job and the main-branch Windows smoke job. It does not analyze random third-party
 apps on public CI. Reports from the repository's own public APK may be
 uploaded as CI artifacts. No physical-device or iOS Inspector claim.
 

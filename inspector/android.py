@@ -288,6 +288,7 @@ def sdk_call(tool: Path, args: list[str], work: Path) -> tuple[int, str]:
 
 def inspect(source: Path, apkanalyzer: Path, apksigner: Path, runner=sdk_call) -> dict:
     from .rules import evaluate, sdk_indicators, RULESET_VERSION
+    from .crypto import inventory_crypto
     with tempfile.TemporaryDirectory(prefix="pst-inspector-") as folder:
         work = Path(folder)
         target = work / "target.apk"
@@ -309,10 +310,12 @@ def inspect(source: Path, apkanalyzer: Path, apksigner: Path, runner=sdk_call) -
             coverage = "limited_prefix_inventory"
         else:
             indicators, coverage = [], "no_dex_entries"
-        return {"schema": "pst-android-inspection-v1", "ruleset": RULESET_VERSION,
+        crypto = inventory_crypto(target)
+        return {"schema": "pst-android-inspection-v2", "ruleset": RULESET_VERSION,
                 "mode": "static_local", "sha256": sha, "size_bytes": size, "archive": archive,
                 "signature": {"status": "verified", "signer_sha256": certs, "publisher_identity": "not_verified"},
                 "manifest": manifest, "sdk_indicators": indicators, "sdk_coverage": coverage,
+                "crypto_inventory": crypto,
                 "observations": evaluate(manifest, indicators),
                 "not_assessed": ["permission_grants_or_use", "actual_data_collection", "network_behavior",
                                  "server_behavior", "store_declarations", "publisher_identity", "complete_sdk_inventory",

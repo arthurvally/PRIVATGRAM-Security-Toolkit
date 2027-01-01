@@ -70,6 +70,8 @@ class InspectorTests(unittest.TestCase):
         self.assertEqual(r["signature"]["publisher_identity"], "not_verified")
         self.assertEqual(len(r["sdk_indicators"]), 2)
         self.assertEqual(len(r["observations"]), 6)
+        self.assertEqual(r["schema"], "pst-android-inspection-v2")
+        self.assertEqual(r["crypto_inventory"]["coverage"], "partial_or_unavailable")
         self.assertIn("actual_data_collection", r["not_assessed"])
         self.assertEqual(r, self.scan())
 
@@ -123,6 +125,7 @@ class InspectorTests(unittest.TestCase):
         r = self.scan()
         self.assertEqual(r["sdk_coverage"], "no_dex_entries")
         self.assertEqual(r["sdk_indicators"], [])
+        self.assertEqual(r["crypto_inventory"]["coverage"], "no_dex_entries")
 
     def test_report_writes_and_no_clobber(self):
         self.make_apk()
@@ -143,6 +146,8 @@ class InspectorTests(unittest.TestCase):
         self.assertNotIn("<script>", result)
         self.assertIn("&lt;script&gt;", result)
         self.assertIn("default-src 'none'", result)
+        self.assertIn("Cryptographic identifiers", result)
+        self.assertIn("PQC: not_established", result)
 
     def test_empty_findings_not_verdict(self):
         m = parse_manifest(MANIFEST.replace("android.permission.CAMERA", "android.permission.UNKNOWN").replace("android.permission.RECORD_AUDIO", "android.permission.UNKNOWN2").replace('="true"', '="false"'))
