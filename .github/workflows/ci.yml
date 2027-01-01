@@ -111,6 +111,37 @@ jobs:
   inspector:
     needs: [mobile]
     uses: ./.github/workflows/inspector-ci.yml
+  pqc:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
+      - run: python tools/check_pqc_sources.py
+      - run: python -m unittest discover -s tests -p test_pqc_corpus.py -v
+      - run: python -c "from pathlib import Path; Path('pqc-reports').mkdir()"
+      - run: node tools/pqc_vectors.mjs | tee pqc-reports/acvp.json
+        shell: bash
+      - run: python tools/pqc_interop.py | tee pqc-reports/interop.json
+        shell: bash
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: pqc-results-${{ matrix.os }}
+          path: pqc-reports/
   windows:
     # PRs run the standalone Windows smoke workflow; main executes it as a
     # required dependency of the publication job rather than a parallel race.
@@ -120,7 +151,7 @@ jobs:
     # A release is created only for a new explicit VERSION on the owner's main
     # branch, after all test jobs pass. PRs and forks have read-only permissions.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'arthurvally/PRIVATGRAM-Security-Toolkit'
-    needs: [verify, native-java, integration, dependency-audit, native-swift, mobile, inspector, windows]
+    needs: [verify, native-java, integration, dependency-audit, native-swift, mobile, inspector, pqc, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

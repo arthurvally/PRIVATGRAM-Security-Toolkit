@@ -1,0 +1,72 @@
+{
+  "schema": "pst-pqc-source-manifest-v1",
+  "repository": "https://github.com/usnistgov/ACVP-Server",
+  "revision": "3adf0837732eab0f801b387692b2db2166687208",
+  "sourceDirectory": "gen-val/json-files",
+  "sourceGitBlobSha1": {
+    "ML-KEM-encapDecap-FIPS203": {
+      "prompt": "2e6814300bb3b9130a2e3463a26ccab65c1b84e1",
+      "expectedResults": "59638619edc66321fac4c3aca324c1d670052f8b"
+    },
+    "ML-DSA-sigVer-FIPS204": {
+      "prompt": "1422a45a43c956461c7a7284ac0d97407c757846",
+      "expectedResults": "9feb76ef191f386e4dc9b255219e5db2cf389159"
+    },
+    "SLH-DSA-sigVer-FIPS205": {
+      "prompt": "185b8cba519cabe418998124bc3b1f18dfb6e839",
+      "expectedResults": "b076938898379fb81a2ffcd218f681ee6a9f5419"
+    }
+  },
+  "files": [
+    {
+      "name": "ml-dsa-44.json",
+      "source": "ML-DSA-sigVer-FIPS204",
+      "tgId": 1,
+      "tcIds": [
+        1,
+        2
+      ],
+      "sha256": "99978c2597b814d30996e3a0bba8b792de3fd5d2f18fabc15dd66695f58da4b5"
+    },
+    {
+      "name": "ml-kem-1024.json",
+      "source": "ML-KEM-encapDecap-FIPS203",
+      "tgId": 6,
+      "tcIds": [
+        96,
+        97
+      ],
+      "sha256": "ac6fd6d4c7a0cfdd94f788bfda672dc99b169ff601adccc8b4a419b39bed82f1"
+    },
+    {
+      "name": "ml-kem-512.json",
+      "source": "ML-KEM-encapDecap-FIPS203",
+      "tgId": 4,
+      "tcIds": [
+        76,
+        77
+      ],
+      "sha256": "b19757625b26b343c37c455c6b4a883b63386a0a3204753feb544eab0cdd6b89"
+    },
+    {
+      "name": "ml-kem-768.json",
+      "source": "ML-KEM-encapDecap-FIPS203",
+      "tgId": 5,
+      "tcIds": [
+        86,
+        87
+      ],
+      "sha256": "1b0b4779f05e6f5ec2ddf13bdbd8a887c56dc39a3ca6b8aaa253e320be9ae7af"
+    },
+    {
+      "name": "slh-dsa-sha2-128f.json",
+      "source": "SLH-DSA-sigVer-FIPS205",
+      "tgId": 1,
+      "tcIds": [
+        1,
+        2
+      ],
+      "sha256": "657eaf01bcf1c96290c2823450f5861e1381a336ed17687e30acef5e59310f66"
+    }
+  ]
+}
