@@ -162,6 +162,21 @@ jobs:
         with:
           name: desktop-reports-${{ matrix.os }}
           path: desktop-reports/
+  behavioral:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_behavioral_inspector
   windows:
     # PRs run the standalone Windows smoke workflow; main executes it as a
     # required dependency of the publication job rather than a parallel race.
@@ -171,7 +186,7 @@ jobs:
     # A release is created only for a new explicit VERSION on the owner's main
     # branch, after all test jobs pass. PRs and forks have read-only permissions.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'arthurvally/PRIVATGRAM-Security-Toolkit'
-    needs: [verify, native-java, integration, dependency-audit, native-swift, mobile, inspector, pqc, desktop, windows]
+    needs: [verify, native-java, integration, dependency-audit, native-swift, mobile, inspector, pqc, desktop, behavioral, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
