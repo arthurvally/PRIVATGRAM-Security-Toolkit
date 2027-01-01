@@ -49,11 +49,11 @@ def html_text(report: dict) -> str:
             + rows + '</tbody></table>' + crypto_section + '<h2>Complete report</h2><pre>' + escape(json_text(report)) + '</pre></html>\n')
 
 
-def write_reports(folder: Path, report: dict) -> None:
+def write_reports(folder: Path, report: dict, renderer=html_text) -> None:
     # Exclusive directory creation prevents clobbering APKs or existing reports.
     folder.mkdir(mode=0o700, parents=False, exist_ok=False)
     try:
-        for name, content in (("report.json", json_text(report)), ("report.html", html_text(report))):
+        for name, content in (("report.json", json_text(report)), ("report.html", renderer(report))):
             with (folder / name).open("x", encoding="utf-8", newline="\n") as out:
                 out.write(content)
     except BaseException:

@@ -37,7 +37,7 @@ Implementation: Android and iOS companion projects, shared corpus generation, ve
 
 - v0.6.0: bounded static Android DEX cryptographic identifier inventory; separate algorithm, API, provider, library and preliminary PQC indicators; no runtime or security verdict. Acceptance: synthetic positive/negative/invalid input tests and real SDK evidence on Linux, macOS and Windows.
 - v0.7.0: first independent NIST ACVP subset and generated post-quantum checks (ML-KEM, ML-DSA, SLH-DSA); Python/Node interoperability for supported ML-KEM and ML-DSA profiles, mandatory three-OS CI. Hybrid protocol cases remain pending where the tested APIs do not support them; independent provider implementations and broader parameter/mode coverage remain follow-up work. No certification claim.
-- v0.8.0 (proposed): static desktop file inspector, Windows first, then macOS and Linux with format-specific tests.
+- v0.8.0: static desktop file inspector for Windows PE, Linux ELF and macOS Mach-O; bounded format-specific dependency/API evidence, digest and HTML/JSON, genuine host file smoke on three operating systems. Runtime behavior, full signature verification, installers and directory scans remain follow-up work.
 - v0.9.0 (proposed): authorized isolated behavior observations, iOS App Privacy Report and Android observation import, disclosure comparison and independent physical-device evidence.
 - v0.10.0 (proposed): local UI, unified evidence reports, packaging and SARIF. No arbitrary app download, jailbreak/root requirements, or security certification.
 
