@@ -108,11 +108,19 @@ jobs:
     uses: ./.github/workflows/swift-preview.yml
   mobile:
     uses: ./.github/workflows/mobile.yml
+  inspector:
+    needs: [mobile]
+    uses: ./.github/workflows/inspector-ci.yml
+  windows:
+    # PRs run the standalone Windows smoke workflow; main executes it as a
+    # required dependency of the publication job rather than a parallel race.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/windows-smoke.yml
   release:
     # A release is created only for a new explicit VERSION on the owner's main
     # branch, after all test jobs pass. PRs and forks have read-only permissions.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'arthurvally/PRIVATGRAM-Security-Toolkit'
-    needs: [verify, native-java, integration, dependency-audit, native-swift, mobile]
+    needs: [verify, native-java, integration, dependency-audit, native-swift, mobile, inspector, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
