@@ -157,11 +157,23 @@ class InspectorTests(unittest.TestCase):
             inventory(self.apk)
 
     def test_path_traversal_and_duplicate(self):
-        for name in ("../bad", "/abs", "a/../b", "a\\b", "AndroidManifest.xml", "a:stream"):
+        for name in ("../bad", "/abs", "a/../b", "AndroidManifest.xml", "a:stream"):
             with self.subTest(name=name):
                 self.make_apk(extra=[(name, b"x")])
                 with self.assertRaises(ScanError):
                     inventory(self.apk)
+
+    def test_raw_backslash_entry(self):
+        # zipfile normalizes backslashes when creating archives on Windows.
+        # Construct the invalid local/central ZIP names identically on all OSes.
+        self.make_apk(extra=[("a/b", b"x")])
+        data = self.apk.read_bytes()
+        self.assertEqual(data.count(b"a/b"), 2)
+        self.apk.write_bytes(data.replace(b"a/b", b"a\\b"))
+        with zipfile.ZipFile(self.apk) as archive:
+            self.assertIn("a\\b", [entry.orig_filename for entry in archive.infolist()])
+        with self.assertRaises(ScanError):
+            inventory(self.apk)
 
     def test_symlink_entry(self):
         info = zipfile.ZipInfo("link")

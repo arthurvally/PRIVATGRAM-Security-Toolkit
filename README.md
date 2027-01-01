@@ -146,8 +146,7 @@ PST_TEST_NATIVE=java python -m unittest discover -s tests -v
 The release workflow requires six Python/Node configurations, JDK, macOS
 Swift/CryptoKit, composite Action integration, a dependency audit, Android
 API 29 and 35 emulator jobs and an iPhone simulator job. All
-external Actions are pinned to commit SHAs. A separate Windows smoke job
-checks Python/Node and input integrity. A separate required Inspector job examines the exact tested Android APK using the genuine SDK and rejects a tampered copy. The direct runtime dependency is
+external Actions are pinned to commit SHAs. A standalone Windows smoke workflow checks Python/Node and input integrity on PRs; publication on main requires the same reusable Windows job. A separate required Inspector job examines the exact tested Android APK using the genuine SDK and rejects a tampered copy. The direct runtime dependency is
 version-pinned; dependency resolution is not a full platform-specific hash
 lock. The audit checks resolved Python runtime packages against the advisory
 service (with no ignored findings); it does not scan every OS, bundled

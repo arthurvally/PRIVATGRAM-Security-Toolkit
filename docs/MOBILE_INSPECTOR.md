@@ -84,7 +84,7 @@ manifest/DEX parsers, rule inference, HTML escaping and no-clobber output.
 Mocked SDK boundary tests are not real SDK execution. The reusable
 `inspector-ci.yml` runs the genuine SDK on the exact SHA-256-checked APK from
 the Android API 35 build, verifies expected fields, then rejects a modified
-copy; release depends on that job. It does not analyze random third-party
+copy; release depends on that job and the main-branch Windows smoke job. It does not analyze random third-party
 apps on public CI. Reports from the repository's own public APK may be
 uploaded as CI artifacts. No physical-device or iOS Inspector claim.
 
