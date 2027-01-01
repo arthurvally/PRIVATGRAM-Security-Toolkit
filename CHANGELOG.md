@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.0 — Desktop App Inspector
+
+- Offline, bounded inspection of local PE32/PE32+ (Windows), ELF32/64
+  (Linux), and thin/universal Mach-O (macOS) files; SHA-256 and JSON/HTML.
+- Identify selected normal PE library/symbol imports, ELF dynamic dependencies,
+  and Mach-O dylib declarations, grouped into crypto, network, identity,
+  potential telemetry/diagnostic library names and PQC library-name indicators.
+- No execution, publisher/signature verification, behavioral tracking verdict,
+  arbitrary string export, or installer/package expansion.
+- Add three mandatory desktop CI jobs with synthetic fixtures and genuine
+  host binary smoke; retain previous Android, mobile, PQC and Windows gates.
+
+See [release notes](release-notes/v0.8.0.md).
+
 ## 0.7.0 — Post-Quantum Interoperability
 
 - Add an attributed, pinned subset of 10 NIST ACVP decapsulation and pure
