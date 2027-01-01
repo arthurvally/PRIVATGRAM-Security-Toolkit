@@ -30,6 +30,8 @@ jobs:
           path: tested-apk
       - name: Run inspector unit tests
         run: python -m unittest discover -s tests -p test_inspector.py -v
+      - name: Run crypto inventory unit tests
+        run: python -m unittest discover -s tests -p test_crypto_inventory.py -v
       - name: Inspect the exact emulator-tested APK with genuine SDK tools
         run: python tools/run_inspector_smoke.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

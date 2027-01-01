@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 — Crypto Intelligence
+
+- Add bounded Android DEX identifier inventory: algorithm names, JCA method
+  IDs, provider names, selected library type IDs and native library filenames.
+- Distinguish classical algorithms, PQC and pre-standard PQC names; no claim of
+  actual usage, parameter safety, negotiated algorithms or PQC correctness.
+- Version the Inspector JSON schema to v2; retain prior fields and include
+  identifier evidence, table indexes, DEX coverage and limitations in JSON/HTML.
+- Add synthetic regression tests and real SDK smoke expectations for AES-GCM,
+  HMAC and JCA API references on all three desktop hosts, retaining prior gates.
+
+See [release notes](release-notes/v0.6.0.md).
+
 ## 0.5.0 — Android Mobile App Inspector
 
 - Local APK SHA-256, verified signatures, manifest declarations and limited SDK indicators using trusted Android SDK tools.

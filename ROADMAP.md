@@ -28,11 +28,18 @@ Implementation: 148 new compatible cases (292 total), pinned source manifest, re
 
 Implementation: Android and iOS companion projects, shared corpus generation, versioned reports, strict host comparison, API 29/35 emulator and iPhone simulator CI; physical-device guide in [mobile/README.md](mobile/README.md). See actual release checks for verified execution. Physical device verification is recorded separately and cannot be claimed without evidence from those devices.
 
-## Milestone 3 — Mobile App Inspector (v0.5.0–v0.7.0)
+## Milestone 3 — Mobile App Inspector (v0.5.0)
 
 - v0.5.0: local Android APK signature and manifest inventory, limited SDK indicators, OWASP-informed review rules, JSON/HTML and genuine SDK CI gate.
-- v0.6.0 (proposed): iOS App Privacy Report and Android observation import, disclosure comparison and physical-device evidence.
-- v0.7.0 (proposed): local user interface and packaging. No arbitrary app downloads, jailbreak/root requirements, or security certification.
+- Prior proposed iOS App Privacy Report, Android observation import, disclosure comparison, physical-device evidence, local UI and packaging are retained in the following roadmap.
+
+## Milestone 4 — Crypto Intelligence and application analysis
+
+- v0.6.0: bounded static Android DEX cryptographic identifier inventory; separate algorithm, API, provider, library and preliminary PQC indicators; no runtime or security verdict. Acceptance: synthetic positive/negative/invalid input tests and real SDK evidence on Linux, macOS and Windows.
+- v0.7.0 (proposed): independent post-quantum fixture corpus and interoperability for ML-KEM, ML-DSA, SLH-DSA; standardized hybrid cases where supported. No certification claim.
+- v0.8.0 (proposed): static desktop file inspector, Windows first, then macOS and Linux with format-specific tests.
+- v0.9.0 (proposed): authorized isolated behavior observations, iOS App Privacy Report and Android observation import, disclosure comparison and independent physical-device evidence.
+- v0.10.0 (proposed): local UI, unified evidence reports, packaging and SARIF. No arbitrary app download, jailbreak/root requirements, or security certification.
 
 ## Separate milestone — one-command installation and distribution (pending)
 

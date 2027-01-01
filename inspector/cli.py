@@ -21,6 +21,19 @@ def html_text(report: dict) -> str:
                    for o in report["observations"])
     if not rows:
         rows = '<tr><td colspan="4">No matching review rules; this is not evidence of safety.</td></tr>'
+    crypto = report.get("crypto_inventory")
+    crypto_section = ""
+    if crypto is not None:
+        crypto_rows = "".join("<tr><td>" + escape(f["identifier"]) + "</td><td>" + escape(f["kind"])
+                              + "</td><td>" + escape(f["entry"]) + "</td><td>" + escape(f["review"]) + "</td></tr>"
+                              for f in crypto["findings"])
+        if not crypto_rows:
+            crypto_rows = '<tr><td colspan="4">No catalog matches. This does not establish absence of cryptography.</td></tr>'
+        crypto_section = ('<h2>Cryptographic identifiers</h2><p>Coverage: ' + escape(crypto["coverage"])
+                          + '; PQC: ' + escape(crypto["pqc_status"]) + '; runtime use: not assessed.</p>'
+                          '<p>Native library name indicators: ' + escape(", ".join(crypto["native_library_name_indicators"]) or "none matched")
+                          + '</p><table><thead><tr><th>Identifier</th><th>Evidence type</th><th>DEX entry</th>'
+                          '<th>Review</th></tr></thead><tbody>' + crypto_rows + '</tbody></table>')
     return ('<!doctype html><html lang="en"><meta charset="utf-8">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
             '<meta name="viewport" content="width=device-width, initial-scale=1"><title>PRIVATGRAM Android inspection</title>'
@@ -30,9 +43,10 @@ def html_text(report: dict) -> str:
             '<h1>PRIVATGRAM Android inspection</h1><p>Package: <strong>' + escape(report["manifest"]["package"])
             + '</strong></p><p>APK SHA-256: <code>' + escape(report["sha256"]) + '</code></p>'
             '<aside>Static observations only. Signature verification is not publisher verification. '
-            'Declarations do not establish actual collection or tracking. No security certification.</aside>'
+            'Declarations do not establish actual collection or tracking. Crypto identifiers do not establish '
+            'algorithm execution, parameter safety or post-quantum protection. No security certification.</aside>'
             '<h2>Review observations</h2><table><thead><tr><th>Rule</th><th>Evidence type</th><th>Interpretation</th><th>Evidence</th></tr></thead><tbody>'
-            + rows + '</tbody></table><h2>Complete report</h2><pre>' + escape(json_text(report)) + '</pre></html>\n')
+            + rows + '</tbody></table>' + crypto_section + '<h2>Complete report</h2><pre>' + escape(json_text(report)) + '</pre></html>\n')
 
 
 def write_reports(folder: Path, report: dict) -> None:
