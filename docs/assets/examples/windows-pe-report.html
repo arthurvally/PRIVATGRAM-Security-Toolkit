@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PRIVATGRAM desktop inspection</title><style>body{font:16px system-ui,sans-serif;margin:2rem auto;max-width:72rem;padding:0 1rem;color:#172033}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd4df;padding:.6rem;text-align:left}code,pre{overflow-wrap:anywhere;white-space:pre-wrap}aside{background:#fff5d8;padding:1rem}</style><h1>PRIVATGRAM desktop inspection</h1><p>Format: <strong>PE</strong></p><p>SHA-256: <code>8bf75de8ac038b392ee13800a0243a1caacbcf496f84490a79523740aa523132</code></p><p>Coverage: limited_normal_import_inventory</p><aside>Static declarations and reference indicators only. No signature or publisher verification, runtime tracking, data collection, malware or post-quantum security verdict. The file was not executed.</aside><h2>Catalog indicators</h2><table><thead><tr><th>Identifier</th><th>Evidence</th><th>Family</th><th>File offset</th></tr></thead><tbody><tr><td>bcrypt.dll</td><td>pe_import_library</td><td>crypto</td><td>608</td></tr><tr><td>BCryptGenRandom</td><td>pe_import_symbol</td><td>crypto</td><td>802</td></tr><tr><td>winhttp.dll</td><td>pe_import_library</td><td>network</td><td>656</td></tr><tr><td>WinHttpOpen</td><td>pe_import_symbol</td><td>network</td><td>866</td></tr></tbody></table><h2>Complete report</h2><pre>{
+  &quot;binary&quot;: {
+    &quot;bits&quot;: 64,
+    &quot;coverage&quot;: &quot;limited_normal_import_inventory&quot;,
+    &quot;declared_flags&quot;: {
+      &quot;dynamic_base&quot;: true,
+      &quot;guard_cf&quot;: true,
+      &quot;nx_compatible&quot;: true
+    },
+    &quot;delay_import_directory_declared&quot;: false,
+    &quot;file_kind&quot;: &quot;image&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;family&quot;: &quot;crypto&quot;,
+        &quot;file_offset&quot;: 608,
+        &quot;identifier&quot;: &quot;bcrypt.dll&quot;,
+        &quot;kind&quot;: &quot;pe_import_library&quot;
+      },
+      {
+        &quot;family&quot;: &quot;crypto&quot;,
+        &quot;file_offset&quot;: 802,
+        &quot;identifier&quot;: &quot;BCryptGenRandom&quot;,
+        &quot;kind&quot;: &quot;pe_import_symbol&quot;,
+        &quot;library&quot;: &quot;bcrypt.dll&quot;
+      },
+      {
+        &quot;family&quot;: &quot;network&quot;,
+        &quot;file_offset&quot;: 656,
+        &quot;identifier&quot;: &quot;winhttp.dll&quot;,
+        &quot;kind&quot;: &quot;pe_import_library&quot;
+      },
+      {
+        &quot;family&quot;: &quot;network&quot;,
+        &quot;file_offset&quot;: 866,
+        &quot;identifier&quot;: &quot;WinHttpOpen&quot;,
+        &quot;kind&quot;: &quot;pe_import_symbol&quot;,
+        &quot;library&quot;: &quot;winhttp.dll&quot;
+      }
+    ],
+    &quot;format&quot;: &quot;PE&quot;,
+    &quot;import_entries_count&quot;: 3,
+    &quot;libraries_count&quot;: 2,
+    &quot;machine&quot;: 34404,
+    &quot;ordinal_import_count&quot;: 1,
+    &quot;sections&quot;: 1,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;no_certificate_table_declared&quot;,
+      &quot;verified&quot;: false
+    }
+  },
+  &quot;catalog_version&quot;: &quot;2027.01-desktop-1&quot;,
+  &quot;mode&quot;: &quot;static_local&quot;,
+  &quot;not_assessed&quot;: [
+    &quot;publisher_identity&quot;,
+    &quot;signature_validity&quot;,
+    &quot;runtime_use&quot;,
+    &quot;actual_tracking&quot;,
+    &quot;network_destinations&quot;,
+    &quot;data_collection&quot;,
+    &quot;delay_imports&quot;,
+    &quot;dynamic_loading&quot;,
+    &quot;embedded_or_obfuscated_code&quot;,
+    &quot;crypto_parameters&quot;,
+    &quot;pqc_protection&quot;,
+    &quot;malware_verdict&quot;
+  ],
+  &quot;schema&quot;: &quot;pst-desktop-inspection-v1&quot;,
+  &quot;sha256&quot;: &quot;8bf75de8ac038b392ee13800a0243a1caacbcf496f84490a79523740aa523132&quot;,
+  &quot;size_bytes&quot;: 1536
+}
+</pre></html>
