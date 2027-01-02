@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PRIVATGRAM desktop inspection</title><style>body{font:16px system-ui,sans-serif;margin:2rem auto;max-width:72rem;padding:0 1rem;color:#172033}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd4df;padding:.6rem;text-align:left}code,pre{overflow-wrap:anywhere;white-space:pre-wrap}aside{background:#fff5d8;padding:1rem}</style><h1>PRIVATGRAM desktop inspection</h1><p>Format: <strong>ELF</strong></p><p>SHA-256: <code>918b66cd3b5610b557a13e11ee899c07300838a2b3e90f5f5e17231d6e59fd0f</code></p><p>Coverage: limited_dynamic_dependencies</p><aside>Static declarations and reference indicators only. No signature or publisher verification, runtime tracking, data collection, malware or post-quantum security verdict. The file was not executed.</aside><h2>Catalog indicators</h2><table><thead><tr><th>Identifier</th><th>Evidence</th><th>Family</th><th>File offset</th></tr></thead><tbody><tr><td>libcrypto</td><td>elf_dt_needed</td><td>crypto</td><td>513</td></tr></tbody></table><h2>Complete report</h2><pre>{
+  &quot;binary&quot;: {
+    &quot;bits&quot;: 64,
+    &quot;coverage&quot;: &quot;limited_dynamic_dependencies&quot;,
+    &quot;file_kind&quot;: &quot;shared_or_pie&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;family&quot;: &quot;crypto&quot;,
+        &quot;file_offset&quot;: 513,
+        &quot;identifier&quot;: &quot;libcrypto&quot;,
+        &quot;kind&quot;: &quot;elf_dt_needed&quot;
+      }
+    ],
+    &quot;format&quot;: &quot;ELF&quot;,
+    &quot;libraries_count&quot;: 1,
+    &quot;machine&quot;: 62,
+    &quot;signature&quot;: {
+      &quot;status&quot;: &quot;not_assessed&quot;,
+      &quot;verified&quot;: false
+    }
+  },
+  &quot;catalog_version&quot;: &quot;2027.01-desktop-1&quot;,
+  &quot;mode&quot;: &quot;static_local&quot;,
+  &quot;not_assessed&quot;: [
+    &quot;publisher_identity&quot;,
+    &quot;signature_validity&quot;,
+    &quot;runtime_use&quot;,
+    &quot;actual_tracking&quot;,
+    &quot;network_destinations&quot;,
+    &quot;data_collection&quot;,
+    &quot;delay_imports&quot;,
+    &quot;dynamic_loading&quot;,
+    &quot;embedded_or_obfuscated_code&quot;,
+    &quot;crypto_parameters&quot;,
+    &quot;pqc_protection&quot;,
+    &quot;malware_verdict&quot;
+  ],
+  &quot;schema&quot;: &quot;pst-desktop-inspection-v1&quot;,
+  &quot;sha256&quot;: &quot;918b66cd3b5610b557a13e11ee899c07300838a2b3e90f5f5e17231d6e59fd0f&quot;,
+  &quot;size_bytes&quot;: 768
+}
+</pre></html>
