@@ -32,7 +32,7 @@ def analyze(events):
             if domain is not None:
                 if not isinstance(domain, str) or len(domain) > 253 or not re.fullmatch(r"[A-Za-z0-9.-]+", domain):
                     raise ValueError("Invalid DNS name")
-                labels = domain.lower().rstrip(".").split(".")
+                labels = domain.lower().removesuffix(".").split(".")
                 if any(not label or len(label) > 63 or label.startswith("-") or label.endswith("-") for label in labels):
                     raise ValueError("Invalid DNS label")
                 if set(labels) & {"telemetry", "analytics", "metrics", "crashlytics"}:

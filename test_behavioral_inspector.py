@@ -1,5 +1,10 @@
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
-from behavioral_inspector import analyze, MAX_EVENTS, render_html
+from pathlib import Path
+from behavioral_inspector import analyze, MAX_BYTES, MAX_EVENTS, render_html, load_report
 
 class BehavioralTests(unittest.TestCase):
     def test_empty(self):
@@ -28,7 +33,7 @@ class BehavioralTests(unittest.TestCase):
         self.assertEqual(result["telemetry_hints"], {"dns_label_hint":1})
         self.assertNotIn("example", str(result))
     def test_dns_invalid(self):
-        for domain in ["a..b", "-a.example", "<script>", "a"*64+".example"]:
+        for domain in ["a..b", "-a.example", "<script>", "a"*64+".example", "a.example..", "."]:
             with self.assertRaises(ValueError):
                 analyze([{"kind":"dns","domain":domain}])
     def test_ports(self):
@@ -39,6 +44,28 @@ class BehavioralTests(unittest.TestCase):
     def test_invalid_background(self):
         with self.assertRaises(ValueError):
             analyze([{"kind":"process_start","background":1}])
+    def test_report_cli_and_file_limit(self):
+        script = Path(__file__).with_name("behavioral_inspector.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "events.json"
+            source.write_text(json.dumps([{"kind": "dns", "domain": "analytics.example"}]), encoding="utf-8")
+            report = load_report(source)
+            self.assertEqual(report["schema_version"], 2)
+            self.assertEqual(report["telemetry_hints"], {"dns_label_hint": 1})
+            for fmt in ("json", "html"):
+                result = subprocess.run([sys.executable, str(script), str(source), "--format", fmt], capture_output=True, text=True, check=True)
+                self.assertNotIn("analytics.example", result.stdout)
+                if fmt == "json":
+                    self.assertEqual(json.loads(result.stdout), report)
+                else:
+                    self.assertIn("<!doctype html>", result.stdout)
+            source.write_bytes(b" " * (MAX_BYTES + 1))
+            with self.assertRaises(ValueError):
+                load_report(source)
+            result = subprocess.run([sys.executable, str(script), str(source)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+
     def test_html_escape(self):
         self.assertNotIn("<script>", render_html({"value":"<script>"}))
         self.assertIn("&lt;script&gt;", render_html({"value":"<script>"}))
