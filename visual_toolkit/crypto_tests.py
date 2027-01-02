@@ -88,7 +88,7 @@ def version_metadata(runtimes):
             versions[key] = data
         else:
             _, output = run_tool([path, "--version"], 15)
-            versions[key] = {"runtime": output.strip()[:512]}
+            versions[key] = {"runtime": "\n".join(output.splitlines()).strip()[:512]}
     return versions
 
 

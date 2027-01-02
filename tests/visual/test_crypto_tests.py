@@ -79,6 +79,15 @@ class CryptoAdapterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_pqc(malformed)
 
+    def test_multiline_windows_runtime_metadata(self):
+        from visual_toolkit.crypto_tests import version_metadata, _versions
+        java_version = "openjdk 17.0.21\r\nOpenJDK Runtime Environment\r\nOpenJDK 64-Bit Server VM\r\n"
+        with patch("visual_toolkit.crypto_tests.run_tool", return_value=(0, java_version)):
+            versions = version_metadata({"java": "java"})
+        self.assertNotIn("\r", versions["java"]["runtime"])
+        self.assertIn("\n", versions["java"]["runtime"])
+        _versions(versions, ("python", "java"))
+
     def test_modified_bundled_fixture_rejected(self):
         from visual_toolkit.crypto_tests import classical, ROOT
         with tempfile.TemporaryDirectory() as folder:
