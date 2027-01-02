@@ -1,13 +1,13 @@
 name: behavioral-preview
 on:
-  pull_request:
-  push:
-    branches: ['main', 'feature/behavioral-inspector-v0.9.0-completion']
+  # Automatic PR/main checks and release gating live in ci.yml.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   behavioral:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}

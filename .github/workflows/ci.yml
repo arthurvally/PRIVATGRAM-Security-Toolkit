@@ -1,6 +1,9 @@
 name: interoperability
 on:
+  # PR updates use the merge-ref check; only main and tags need push CI.
   push:
+    branches: [main]
+    tags: ['**']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -109,9 +112,14 @@ jobs:
   mobile:
     uses: ./.github/workflows/mobile.yml
   inspector:
-    needs: [mobile]
+    # Lane 2: mobile -> desktop -> inspector. The APK must still be tested.
+    needs: [mobile, desktop]
+    if: ${{ !cancelled() && needs.mobile.result == 'success' }}
     uses: ./.github/workflows/inspector-ci.yml
   pqc:
+    # Lane 1: Swift -> PQC -> behavioral. Order only, not a success gate.
+    needs: [native-swift]
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -143,6 +151,8 @@ jobs:
           name: pqc-results-${{ matrix.os }}
           path: pqc-reports/
   desktop:
+    needs: [mobile]
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -163,6 +173,8 @@ jobs:
           name: desktop-reports-${{ matrix.os }}
           path: desktop-reports/
   behavioral:
+    needs: [pqc]
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
