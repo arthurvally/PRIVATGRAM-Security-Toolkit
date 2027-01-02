@@ -30,15 +30,15 @@ def native_report(path, backend):
     return run_backend(load_suite(path), backend)
 
 
-def run_backend(cases, backend):
+def run_backend(cases, backend, executable=None):
     with tempfile.TemporaryDirectory(prefix="pst-native-") as tmp:
         if backend == "java":
             # Java 17+ source-file mode, no additional libraries.
-            cmd = ["java", str(ROOT / "native/Verify.java")]
+            cmd = [str(executable or "java"), str(ROOT / "native/Verify.java")]
         elif backend == "swift":
             cmd = [str(Path(tmp) / "verify-swift")]
             compile_result = subprocess.run(
-                ["swiftc", str(ROOT / "native/Verify.swift"), "-o", cmd[0]],
+                [str(executable or "swiftc"), str(ROOT / "native/Verify.swift"), "-o", cmd[0]],
                 capture_output=True, text=True, timeout=120)
             if compile_result.returncode:
                 raise RuntimeError("Swift compiler failed: " + compile_result.stderr[:2000])

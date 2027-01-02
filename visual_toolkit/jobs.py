@@ -1,6 +1,7 @@
 """One supervised private worker per explicit local analysis; not an OS sandbox."""
 from pathlib import Path
 import os
+import json
 import stat
 import subprocess
 import sys
@@ -10,8 +11,11 @@ import time
 from .reports import Report
 from .android_sdk import SDK
 from .process_tree import ProcessTree
+from .crypto_tests import checked_options
 
 MODULES = {"desktop": 64 * 1024 * 1024, "behavior": 2_000_000, "android": 256 * 1024 * 1024}
+TEST_MODULES = {"crypto", "pqc"}
+TREE_MODULES = TEST_MODULES | {"android"}
 ACTIVE = {"running", "stopping"}
 WORKER = Path(__file__).resolve().with_name("worker.py")
 
@@ -41,8 +45,8 @@ def worker_env(folder):
 
 class Job:
     def __init__(self, module, *, timeout=None):
-        timeout = (240 if module == "android" else 60) if timeout is None else timeout
-        if module not in MODULES or not 0 < timeout <= 600:
+        timeout = (480 if module in TEST_MODULES else 240 if module == "android" else 60) if timeout is None else timeout
+        if module not in (MODULES.keys() | TEST_MODULES) or not 0 < timeout <= 600:
             raise ValueError("unsupported job")
         self.module = module
         self.timeout = timeout
@@ -53,15 +57,23 @@ class Job:
         self._target = None
         self._tree = None
 
-    def start(self, source, sdk=None):
+    def start(self, source=None, sdk=None, crypto=None):
         if self.status != "idle":
             raise RuntimeError("job already used")
-        try:
-            path = preflight(self.module, source)
-        except (ValueError, OSError):
-            self.status = "invalid_input"
-            return
         args = []
+        if self.module in TEST_MODULES:
+            try:
+                args = [json.dumps(checked_options(self.module, crypto))]
+                path = "bundled"
+            except (ValueError, TypeError, OSError):
+                self.status = "runtime_missing"
+                return
+        else:
+            try:
+                path = preflight(self.module, source)
+            except (ValueError, TypeError, OSError):
+                self.status = "invalid_input"
+                return
         if self.module == "android":
             try:
                 if sdk is None:
@@ -78,10 +90,10 @@ class Job:
             self._process = subprocess.Popen(
                 [sys.executable, "-I", "-B", str(WORKER), self.module, str(path), str(self._output), *args],
                 shell=False, cwd=str(work), env=worker_env(work),
-                stdin=subprocess.PIPE if self.module == "android" else subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                stdin=subprocess.PIPE if self.module in TREE_MODULES else subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 **({"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {"start_new_session": True}),
             )
-            if self.module == "android":
+            if self.module in TREE_MODULES:
                 self._tree = ProcessTree(self._process)
                 # The worker waits at the gate until the tree is contained.
                 self._process.stdin.write(b"start\n")

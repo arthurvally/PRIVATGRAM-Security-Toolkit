@@ -130,6 +130,9 @@ def validate(data, module):
             raise ValueError("invalid ports")
         if sum(data["event_counts"].values()) > 10000:
             raise ValueError("event limit")
+    elif module in {"crypto", "pqc"}:
+        from .crypto_tests import validate_classical, validate_pqc
+        (validate_classical if module == "crypto" else validate_pqc)(data)
     else:
         raise ValueError("unsupported module")
     return data

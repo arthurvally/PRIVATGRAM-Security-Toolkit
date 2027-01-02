@@ -10,17 +10,32 @@ sys.path.insert(0, str(ROOT))
 
 
 def main(argv):
-    if not argv or argv[0] not in {"desktop", "behavior", "android"} or len(argv) != (6 if argv[0] == "android" else 3):
+    lengths = {"desktop": 3, "behavior": 3, "android": 6, "crypto": 4, "pqc": 4}
+    if not argv or lengths.get(argv[0]) != len(argv):
         return 2
     module, source, output = argv[:3]
-    source, output = Path(source), Path(output)
+    output = Path(output)
+    test_module = module in {"crypto", "pqc"}
+    source = source if test_module else Path(source)
     try:
         from inspector.android import ScanError
         from inspector.cli import write_reports
         from visual_toolkit.reports import read_regular
-        if not source.is_absolute() or not output.is_absolute():
+        if not output.is_absolute() or (not test_module and not source.is_absolute()):
             return 2
-        if module == "desktop":
+        if test_module:
+            if source != "bundled" or sys.stdin.buffer.readline(16) != b"start\n":
+                return 2
+            from visual_toolkit.crypto_tests import checked_options, classical, pqc, html_report
+            options = checked_options(module, json.loads(argv[3]))
+            # Trusted compiler/launcher internal tools on macOS; never inherit
+            # user PATH, NODE_OPTIONS or JAVA_TOOL_OPTIONS.
+            if sys.platform == "darwin":
+                import os
+                os.environ["PATH"] = "/usr/bin:/bin"
+            report = classical(options, output.parent) if module == "crypto" else pqc(options)
+            renderer = html_report
+        elif module == "desktop":
             from inspector.desktop import inspect_desktop
             from inspector.desktop_cli import desktop_html
             report = inspect_desktop(source)
@@ -40,7 +55,7 @@ def main(argv):
             renderer = render_html
         write_reports(output, report, renderer=renderer)
         return 0
-    except (OSError, ValueError, RecursionError, ScanError):
+    except (OSError, ValueError, RuntimeError, TypeError, KeyError, ImportError, RecursionError, ScanError):
         return 2  # no input paths, raw event data or exception text in logs
 
 

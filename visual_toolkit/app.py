@@ -6,7 +6,7 @@ import uuid
 from PySide6.QtCore import Qt, QSettings, QTimer
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
-    QApplication, QComboBox, QFileDialog, QFrame, QHBoxLayout, QLabel, QLineEdit,
+    QApplication, QCheckBox, QComboBox, QFileDialog, QFrame, QHBoxLayout, QLabel, QLineEdit,
     QMainWindow, QPlainTextEdit, QProgressBar, QPushButton, QScrollArea, QSizePolicy,
     QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget, QHeaderView,
 )
@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 from .i18n import LANGUAGES, normalized_locale, text
 from .jobs import ACTIVE, Job
 from .android_sdk import SDK
+from .crypto_tests import SUITES, checked_options
 from .reports import load_demo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,6 +91,10 @@ class MainWindow(QMainWindow):
         self.job = None
         self.status = {"desktop": "idle", "behavior": "idle", "android": "idle"}
         self.sdk_paths = {}
+        self.runtime_paths = {}
+        self.test_backends = set()
+        self.test_suite = "all"
+        self.status.update({"crypto": "idle", "pqc": "idle"})
         self.history = []
         self.history_notice = False
         self.selected_report = None
@@ -212,12 +217,12 @@ class MainWindow(QMainWindow):
             self.overview(layout)
         elif self.page in {"desktop", "behavior", "android"}:
             self.analysis_page(layout, self.page)
-        elif self.page in MODULE_TITLES:
-            self.pending_page(layout, self.page)
+        elif self.page in {"crypto", "pqc"}:
+            self.test_page(layout, self.page)
         elif self.page == "reports":
             self.reports_page(layout)
         else:
-            for key in ("choose_locale", "local_only", "no_network", "no_sandbox", "other_modules"):
+            for key in ("choose_locale", "local_only", "no_network", "no_sandbox", "test_limit"):
                 layout.addWidget(label(self.t(key), "warning" if key == "no_sandbox" else "muted"))
         layout.addStretch(1)
         self.scroll.setWidget(container)
@@ -233,7 +238,7 @@ class MainWindow(QMainWindow):
             panel, box = card()
             box.addWidget(label(MODULE_TITLES[page], "subheading"))
             box.addWidget(label(self.t(page + "_desc"), "muted"))
-            box.addWidget(button(self.t("connected") if page in {"desktop", "behavior", "android"} else self.t("unconnected"),
+            box.addWidget(button(self.t("connected"),
                                  lambda checked=False, target=page: self.navigate(target)))
             layout.addWidget(panel)
 
@@ -294,16 +299,87 @@ class MainWindow(QMainWindow):
         demo_box.addLayout(row)
         layout.addWidget(demos)
 
-    def pending_page(self, layout, module):
+    def test_page(self, layout, module):
+        layout.addWidget(label(self.t(module + "_desc"), "muted"))
         panel, box = card()
-        box.addWidget(label(self.t(module + "_desc"), "muted"))
-        box.addWidget(label(self.t("unconnected"), "subheading"))
-        box.addWidget(label(self.t("other_modules"), "warning"))
-        detail_key = {"crypto": "core_crypto", "pqc": "pqc_limit"}[module]
-        box.addWidget(label(self.t(detail_key)))
+        busy = bool(self.job and self.job.status in ACTIVE)
+        box.addWidget(label(self.t("test_public_only"), "warning"))
         if module == "crypto":
-            box.addWidget(label("292 " + self.t("test_cases"), "muted"))
+            suites = QComboBox()
+            suites.setObjectName("classicalSuite")
+            for key in ("all", *SUITES):
+                suites.addItem(self.t("suite_" + key), key)
+            suites.setCurrentIndex(suites.findData(self.test_suite))
+            suites.currentIndexChanged.connect(lambda _i: self.set_test_suite(suites.currentData()))
+            suites.setEnabled(not busy)
+            box.addWidget(suites)
+            box.addWidget(label("Python · " + self.t("test_required"), "muted"))
+        else:
+            box.addWidget(label(self.t("pqc_coverage")))
+            box.addWidget(label(self.t("pqc_node_required"), "warning"))
+            box.addWidget(label(self.t("pqc_limit"), "muted"))
+        for key in (("node", "java", "swift") if module == "crypto" else ("node",)):
+            row = QHBoxLayout()
+            available = key != "swift" or sys.platform == "darwin"
+            if module == "crypto":
+                check = QCheckBox({"node": "Node.js", "java": "Java", "swift": "Swift"}[key])
+                check.setObjectName("include_" + key)
+                check.setChecked(key in self.test_backends)
+                check.setEnabled(not busy and available)
+                check.toggled.connect(lambda checked, name=key: self.toggle_backend(name, checked))
+                row.addWidget(check)
+            pick = button(self.t("runtime_" + key), lambda checked=False, name=key: self.choose_runtime(name))
+            pick.setObjectName("runtime_" + key)
+            pick.setEnabled(not busy and available)
+            row.addWidget(pick)
+            row.addWidget(label(str(self.runtime_paths[key]) if key in self.runtime_paths else self.t("not_selected"), "muted"), 1)
+            box.addLayout(row)
+            if not available:
+                box.addWidget(label(self.t("swift_mac_only"), "muted"))
+        box.addWidget(label(self.t("runtime_trust"), "warning"))
+        row = QHBoxLayout()
+        start = button(self.t("start"), lambda: self.start_job(module), True)
+        start.setObjectName("runAnalysis")
+        start.setEnabled(not busy and self.test_options(module) is not None)
+        row.addWidget(start)
+        stop = button(self.t("cancel"), self.cancel_job)
+        stop.setObjectName("cancelAnalysis")
+        stop.setEnabled(bool(busy and self.job.module == module and self.job.status == "running"))
+        row.addWidget(stop)
+        box.addLayout(row)
+        box.addWidget(label(self.t(self.status[module]), "muted"))
         layout.addWidget(panel)
+        if self.selected_report and self.selected_report.module == module:
+            self.report_view(layout, self.selected_report)
+        layout.addWidget(label(self.t("test_limit"), "warning"))
+
+    def set_test_suite(self, key):
+        self.test_suite = key
+
+    def toggle_backend(self, key, checked):
+        if checked:
+            self.test_backends.add(key)
+        else:
+            self.test_backends.discard(key)
+        QTimer.singleShot(0, self.refresh)
+
+    def choose_runtime(self, key):
+        if self.job and self.job.status in ACTIVE:
+            return
+        path, _ = QFileDialog.getOpenFileName(self, self.t("runtime_" + key))
+        if path:
+            self.runtime_paths[key] = Path(path)
+            if self.page == "crypto":
+                self.test_backends.add(key)
+            QTimer.singleShot(0, self.refresh)
+
+    def test_options(self, module):
+        try:
+            keys = self.test_backends if module == "crypto" else {"node"}
+            return checked_options(module, {"suite": self.test_suite if module == "crypto" else "all",
+                                            "runtimes": {k: self.runtime_paths[k] for k in keys}})
+        except (ValueError, KeyError, OSError):
+            return None
 
     def checked_sdk(self):
         try:
@@ -329,11 +405,17 @@ class MainWindow(QMainWindow):
             QTimer.singleShot(0, self.refresh)
 
     def start_job(self, module):
-        if module not in self.inputs or (self.job and self.job.status in ACTIVE):
+        if self.job and self.job.status in ACTIVE:
+            return
+        is_test = module in {"crypto", "pqc"}
+        if not is_test and module not in self.inputs:
             return
         self.selected_report = None
         self.job = Job(module)
-        self.job.start(self.inputs[module], self.checked_sdk() if module == "android" else None)
+        if is_test:
+            self.job.start(crypto=self.test_options(module))
+        else:
+            self.job.start(self.inputs[module], self.checked_sdk() if module == "android" else None)
         self.status[module] = self.job.status
         if self.job.status == "running":
             self.timer.start()
@@ -466,6 +548,8 @@ class MainWindow(QMainWindow):
                 self.fill(table, rows[:MAX_ROWS])
                 box.addWidget(table)
             box.addWidget(label(self.t("android_limit"), "warning"))
+        elif report.module in {"crypto", "pqc"}:
+            self.test_results(box, report.module, data)
         else:
             box.addWidget(label(self.t("events") + ": " + str(sum(data["event_counts"].values()))))
             box.addWidget(label(self.t("report_hints") + ": " + str(data["telemetry_hints"].get("dns_label_hint", 0))))
@@ -486,6 +570,64 @@ class MainWindow(QMainWindow):
         box.addWidget(raw)
         box.addWidget(button(self.t("export"), lambda: self.export(report), True))
         layout.addWidget(panel)
+
+    def test_results(self, box, module, data):
+        total = data.get("execution_count", data.get("total"))
+        box.addWidget(label(self.t("test_summary") + f" · {data['passed']} / {total}", "subheading"))
+        box.addWidget(label(self.t("test_pass") if data["failed"] == 0 else self.t("test_mismatch"),
+                            "muted" if data["failed"] == 0 else "warning"))
+        progress = QProgressBar()
+        progress.setRange(0, total)
+        progress.setValue(data["passed"])
+        progress.setFormat(f"{data['passed']} / {total}")
+        box.addWidget(progress)
+        box.addWidget(label(self.t("test_failed") + f": {data['failed']}"))
+        for runtime, version in data["versions"].items():
+            box.addWidget(label(runtime + " · " + " · ".join(version.values()), "muted"))
+        if module == "crypto":
+            box.addWidget(label(self.t("test_cases") + f": {data['case_count']} · " +
+                                self.t("test_disagreements") + f": {data['disagreements']}"))
+            headers = [self.t(k) for k in ("test_suite", "identifier", "test_algorithm", "test_operation")] + data["backends"]
+            rows = []
+            for suite in data["suites"]:
+                for i, case in enumerate(suite["cases"]):
+                    outcomes = [suite["reports"][b]["results"][i]["pass"] for b in data["backends"]]
+                    rows.append(((self.t("suite_" + suite["id"]), case["id"], case["algorithm"], case["operation"],
+                                  *(self.t("test_case_pass" if x else "test_case_fail") for x in outcomes)), not all(outcomes)))
+        else:
+            box.addWidget(label(self.t("pqc_coverage"), "muted"))
+            box.addWidget(label("NIST ACVP · " + data["vectors"]["sourceRevision"], "muted"))
+            headers = [self.t(k) for k in ("test_group", "identifier", "test_algorithm", "test_operation", "test_result")]
+            rows = []
+            for v in data["vectors"]["results"]:
+                ok = v["status"] == "pass"
+                group = "NIST ACVP" if "tcId" in v else "Node.js"
+                identity = f"tg {v['tgId']} / tc {v['tcId']}" if "tcId" in v else "—"
+                rows.append(((group, identity, v["parameterSet"], v["operation"], self.t("test_case_pass" if ok else "test_case_fail")), not ok))
+            for v in data["interop"]["results"]:
+                rows.append((("Python / Node.js", "—", v["algorithm"], v["operation"],
+                              self.t("test_case_pass" if v["pass"] else "test_case_fail")), not v["pass"]))
+        table = self.table(headers)
+        table.setObjectName("classicalResults" if module == "crypto" else "pqcResults")
+        table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        table.resizeColumnsToContents()
+        table.setHorizontalScrollMode(QTableWidget.ScrollMode.ScrollPerPixel)
+        table.setMinimumHeight(280)
+        filter_failed = QCheckBox(self.t("test_only_failed"))
+        filter_failed.setObjectName("onlyFailed")
+        box.addWidget(filter_failed)
+        def refill():
+            selected = [row for row, failed in rows if failed or not filter_failed.isChecked()]
+            self.fill(table, selected[:MAX_ROWS])
+            if table.rowCount():
+                table.resizeColumnsToContents()
+            count.setText(f"{min(MAX_ROWS, len(selected))} / {len(selected)}")
+        count = label("", "muted")
+        box.addWidget(count)
+        filter_failed.toggled.connect(lambda _checked: refill())
+        refill()
+        box.addWidget(table)
+        box.addWidget(label(self.t("test_limit"), "warning"))
 
     @staticmethod
     def table(headers):

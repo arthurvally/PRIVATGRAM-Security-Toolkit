@@ -58,6 +58,50 @@ class VisualUISmoke(unittest.TestCase):
             window.close()
             self.app.processEvents()
 
+    def test_classical_and_pqc_native_pages(self):
+        import shutil
+        from PySide6.QtWidgets import QPushButton, QCheckBox, QComboBox
+        node = shutil.which("node")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            window = MainWindow(QSettings(str(root / "settings.ini"), QSettings.Format.IniFormat))
+            window.show()
+            window.navigate("crypto")
+            self.app.processEvents()
+            suite = window.findChild(QComboBox, "classicalSuite")
+            suite.setCurrentIndex(suite.findData("baseline"))
+            window.findChild(QPushButton, "runAnalysis").click()
+            def await_native():
+                deadline = time.monotonic() + 60
+                while window.job.status in ACTIVE and time.monotonic() < deadline:
+                    self.app.processEvents()
+                    time.sleep(.02)
+                if window.job.status in ACTIVE:
+                    window.cancel_job()
+                    raise AssertionError("test worker timeout")
+                self.assertEqual(window.job.status, "completed")
+            await_native()
+            self.assertEqual(window.findChild(QTableWidget, "classicalResults").rowCount(), 12)
+            window.findChild(QCheckBox, "onlyFailed").setChecked(True)
+            self.assertEqual(window.findChild(QTableWidget, "classicalResults").rowCount(), 0)
+            window.navigate("pqc")
+            self.app.processEvents()
+            self.assertFalse(window.findChild(QPushButton, "runAnalysis").isEnabled())
+            if node:
+                window.runtime_paths["node"] = Path(node)
+                window.refresh()
+                window.findChild(QPushButton, "runAnalysis").click()
+                await_native()
+                self.assertEqual(window.findChild(QTableWidget, "pqcResults").rowCount(), 22)
+                report = window.selected_report
+                for lang in ("ru", "de", "zh-Hans", "uz-Latn", "fr", "en"):
+                    window.language.setCurrentIndex(window.language.findData(lang))
+                    self.app.processEvents()
+                    self.assertIs(window.selected_report, report)
+                    self.assertEqual(window.findChild(QTableWidget, "pqcResults").rowCount(), 22)
+            window.close()
+            self.app.processEvents()
+
     def test_six_languages_and_report_preservation(self):
         with tempfile.TemporaryDirectory() as directory:
             settings = QSettings(str(Path(directory) / "settings.ini"), QSettings.Format.IniFormat)

@@ -870,5 +870,237 @@
     "zh-Hans": "密码学标识符",
     "uz-Latn": "Kriptografik identifikatorlar",
     "fr": "Identifiants cryptographiques"
+  },
+  "test_public_only": {
+    "en": "Bundled public test vectors only. Never enter production keys or secrets.",
+    "ru": "Только встроенные публичные тестовые векторы. Не вводите рабочие ключи и секреты.",
+    "de": "Nur mitgelieferte öffentliche Testvektoren. Keine produktiven Schlüssel oder Geheimnisse eingeben.",
+    "zh-Hans": "仅使用内置公开测试向量。切勿输入生产密钥或机密。",
+    "uz-Latn": "Faqat biriktirilgan ochiq test vektorlari. Ishchi kalitlar yoki sirlarni kiritmang.",
+    "fr": "Vecteurs publics intégrés uniquement. Ne jamais saisir de clés ou de secrets de production."
+  },
+  "suite_all": {
+    "en": "All suites · 292 cases",
+    "ru": "Все наборы · 292 теста",
+    "de": "Alle Suiten · 292 Fälle",
+    "zh-Hans": "全部套件 · 292 用例",
+    "uz-Latn": "Barcha to‘plamlar · 292 test",
+    "fr": "Toutes les suites · 292 cas"
+  },
+  "suite_baseline": {
+    "en": "Baseline · 12",
+    "ru": "Базовые · 12",
+    "de": "Basis · 12",
+    "zh-Hans": "基础 · 12",
+    "uz-Latn": "Asosiy · 12",
+    "fr": "Base · 12"
+  },
+  "suite_edge": {
+    "en": "Edge cases · 132",
+    "ru": "Граничные случаи · 132",
+    "de": "Randfälle · 132",
+    "zh-Hans": "边界用例 · 132",
+    "uz-Latn": "Chegaraviy holatlar · 132",
+    "fr": "Cas limites · 132"
+  },
+  "suite_wycheproof_aes": {
+    "en": "Wycheproof AES-GCM · 66",
+    "ru": "Wycheproof AES-GCM · 66",
+    "de": "Wycheproof AES-GCM · 66",
+    "zh-Hans": "Wycheproof AES-GCM · 66",
+    "uz-Latn": "Wycheproof AES-GCM · 66",
+    "fr": "Wycheproof AES-GCM · 66"
+  },
+  "suite_wycheproof_hkdf": {
+    "en": "Wycheproof HKDF · 82",
+    "ru": "Wycheproof HKDF · 82",
+    "de": "Wycheproof HKDF · 82",
+    "zh-Hans": "Wycheproof HKDF · 82",
+    "uz-Latn": "Wycheproof HKDF · 82",
+    "fr": "Wycheproof HKDF · 82"
+  },
+  "test_required": {
+    "en": "included",
+    "ru": "включён",
+    "de": "enthalten",
+    "zh-Hans": "已包含",
+    "uz-Latn": "kiritilgan",
+    "fr": "inclus"
+  },
+  "runtime_node": {
+    "en": "Select node",
+    "ru": "Выбрать node",
+    "de": "node auswählen",
+    "zh-Hans": "选择 node",
+    "uz-Latn": "node tanlash",
+    "fr": "Choisir node"
+  },
+  "runtime_java": {
+    "en": "Select java",
+    "ru": "Выбрать java",
+    "de": "java auswählen",
+    "zh-Hans": "选择 java",
+    "uz-Latn": "java tanlash",
+    "fr": "Choisir java"
+  },
+  "runtime_swift": {
+    "en": "Select swiftc",
+    "ru": "Выбрать swiftc",
+    "de": "swiftc auswählen",
+    "zh-Hans": "选择 swiftc",
+    "uz-Latn": "swiftc tanlash",
+    "fr": "Choisir swiftc"
+  },
+  "runtime_trust": {
+    "en": "Select trusted installed runtimes only. No automatic download or authenticity check.",
+    "ru": "Выбирайте только доверенные установленные среды. Нет автоматической загрузки или проверки подлинности.",
+    "de": "Nur vertrauenswürdige installierte Laufzeiten wählen. Kein automatischer Download oder Echtheitsnachweis.",
+    "zh-Hans": "仅选择可信的已安装运行时。不自动下载或验证真实性。",
+    "uz-Latn": "Faqat ishonchli o‘rnatilgan muhitlarni tanlang. Avtomatik yuklash yoki haqiqiylik tekshiruvi yo‘q.",
+    "fr": "Choisir uniquement des environnements installés fiables. Ni téléchargement automatique ni preuve d’authenticité."
+  },
+  "runtime_missing": {
+    "en": "Select compatible trusted runtimes.",
+    "ru": "Выберите совместимые доверенные среды.",
+    "de": "Kompatible vertrauenswürdige Laufzeiten wählen.",
+    "zh-Hans": "请选择兼容的可信运行时。",
+    "uz-Latn": "Mos ishonchli muhitlarni tanlang.",
+    "fr": "Choisir des environnements fiables et compatibles."
+  },
+  "swift_mac_only": {
+    "en": "Swift/CryptoKit is available on macOS only; platform validation pending.",
+    "ru": "Swift/CryptoKit доступен только на macOS; проверка платформы предстоит.",
+    "de": "Swift/CryptoKit nur auf macOS; Plattformprüfung ausstehend.",
+    "zh-Hans": "Swift/CryptoKit 仅支持 macOS；平台验证待完成。",
+    "uz-Latn": "Swift/CryptoKit faqat macOSda; platforma tekshiruvi kutilmoqda.",
+    "fr": "Swift/CryptoKit uniquement sur macOS ; validation de la plateforme en attente."
+  },
+  "pqc_node_required": {
+    "en": "Python 3.12 with pinned cryptography, plus Node.js 24.8+ (24.x). Select Node.js to run.",
+    "ru": "Python 3.12 с закреплённой cryptography и Node.js 24.8+ (24.x). Выберите Node.js для запуска.",
+    "de": "Python 3.12 mit festgelegtem cryptography und Node.js 24.8+ (24.x). Node.js zum Start wählen.",
+    "zh-Hans": "需要 Python 3.12（固定 cryptography 版本）和 Node.js 24.8+（24.x）。选择 Node.js 运行。",
+    "uz-Latn": "Python 3.12 va belgilangan cryptography, Node.js 24.8+ (24.x). Ishga tushirish uchun Node.jsni tanlang.",
+    "fr": "Python 3.12 avec cryptography épinglé et Node.js 24.8+ (24.x). Choisir Node.js pour lancer."
+  },
+  "pqc_coverage": {
+    "en": "10 selected NIST ACVP vectors + 7 generated Node.js checks + 5 Python/Node.js interoperability checks.",
+    "ru": "10 выбранных векторов NIST ACVP + 7 генерируемых проверок Node.js + 5 проверок совместимости Python/Node.js.",
+    "de": "10 ausgewählte NIST-ACVP-Vektoren + 7 generierte Node.js-Tests + 5 Python/Node.js-Interoperabilitätstests.",
+    "zh-Hans": "10 个选定 NIST ACVP 向量 + 7 个生成的 Node.js 检查 + 5 个 Python/Node.js 互操作性检查。",
+    "uz-Latn": "10 tanlangan NIST ACVP vektori + 7 Node.js generativ testi + 5 Python/Node.js moslik testi.",
+    "fr": "10 vecteurs NIST ACVP sélectionnés + 7 contrôles générés Node.js + 5 contrôles d’interopérabilité Python/Node.js."
+  },
+  "test_limit": {
+    "en": "Selected tests only; no security certification, application safety verdict or proof of independent implementations.",
+    "ru": "Только выбранные тесты; это не сертификат безопасности, не оценка защищённости приложения и не доказательство независимости реализаций.",
+    "de": "Nur ausgewählte Tests; keine Sicherheitszertifizierung, App-Sicherheitsbewertung oder Nachweis unabhängiger Implementierungen.",
+    "zh-Hans": "仅为选定测试；不是安全认证、应用安全结论或独立实现证明。",
+    "uz-Latn": "Faqat tanlangan testlar; xavfsizlik sertifikati, ilova xavfsizligi xulosasi yoki mustaqil implementatsiyalar isboti emas.",
+    "fr": "Tests sélectionnés uniquement ; ni certification de sécurité, ni verdict sur une application, ni preuve d’implémentations indépendantes."
+  },
+  "test_summary": {
+    "en": "Passed executions",
+    "ru": "Успешные выполнения",
+    "de": "Bestandene Ausführungen",
+    "zh-Hans": "通过的执行次数",
+    "uz-Latn": "Muvaffaqiyatli bajarilishlar",
+    "fr": "Exécutions réussies"
+  },
+  "test_pass": {
+    "en": "All selected checks passed.",
+    "ru": "Все выбранные проверки пройдены.",
+    "de": "Alle gewählten Prüfungen bestanden.",
+    "zh-Hans": "全部选定检查通过。",
+    "uz-Latn": "Tanlangan barcha tekshiruvlar o‘tdi.",
+    "fr": "Tous les contrôles sélectionnés ont réussi."
+  },
+  "test_mismatch": {
+    "en": "One or more checks did not match expected results.",
+    "ru": "Одна или несколько проверок не совпали с ожидаемым результатом.",
+    "de": "Mindestens eine Prüfung wich vom erwarteten Ergebnis ab.",
+    "zh-Hans": "一项或多项检查与预期结果不符。",
+    "uz-Latn": "Bir yoki bir necha tekshiruv kutilgan natijaga mos kelmadi.",
+    "fr": "Un ou plusieurs contrôles diffèrent du résultat attendu."
+  },
+  "test_failed": {
+    "en": "Mismatches",
+    "ru": "Несовпадения",
+    "de": "Abweichungen",
+    "zh-Hans": "不匹配",
+    "uz-Latn": "Nomuvofiqliklar",
+    "fr": "Écarts"
+  },
+  "test_disagreements": {
+    "en": "Cross-runner disagreements",
+    "ru": "Расхождения между средами",
+    "de": "Abweichungen zwischen Runnern",
+    "zh-Hans": "运行器间差异",
+    "uz-Latn": "Muhitlararo tafovutlar",
+    "fr": "Divergences entre exécuteurs"
+  },
+  "test_suite": {
+    "en": "Suite",
+    "ru": "Набор",
+    "de": "Suite",
+    "zh-Hans": "套件",
+    "uz-Latn": "To‘plam",
+    "fr": "Suite"
+  },
+  "test_algorithm": {
+    "en": "Algorithm",
+    "ru": "Алгоритм",
+    "de": "Algorithmus",
+    "zh-Hans": "算法",
+    "uz-Latn": "Algoritm",
+    "fr": "Algorithme"
+  },
+  "test_operation": {
+    "en": "Operation",
+    "ru": "Операция",
+    "de": "Operation",
+    "zh-Hans": "操作",
+    "uz-Latn": "Amal",
+    "fr": "Opération"
+  },
+  "test_group": {
+    "en": "Source",
+    "ru": "Источник",
+    "de": "Quelle",
+    "zh-Hans": "来源",
+    "uz-Latn": "Manba",
+    "fr": "Source"
+  },
+  "test_result": {
+    "en": "Result",
+    "ru": "Результат",
+    "de": "Ergebnis",
+    "zh-Hans": "结果",
+    "uz-Latn": "Natija",
+    "fr": "Résultat"
+  },
+  "test_only_failed": {
+    "en": "Show mismatches only",
+    "ru": "Показывать только несовпадения",
+    "de": "Nur Abweichungen anzeigen",
+    "zh-Hans": "仅显示不匹配项",
+    "uz-Latn": "Faqat nomuvofiqliklarni ko‘rsatish",
+    "fr": "Afficher uniquement les écarts"
+  },
+  "test_case_pass": {
+    "en": "PASS",
+    "ru": "ПРОЙДЕН",
+    "de": "BESTANDEN",
+    "zh-Hans": "通过",
+    "uz-Latn": "O‘TDI",
+    "fr": "RÉUSSI"
+  },
+  "test_case_fail": {
+    "en": "MISMATCH",
+    "ru": "НЕ СОВПАЛ",
+    "de": "ABWEICHUNG",
+    "zh-Hans": "不匹配",
+    "uz-Latn": "MOS EMAS",
+    "fr": "ÉCART"
   }
 }

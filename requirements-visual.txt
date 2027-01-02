@@ -1,3 +1,4 @@
-# Optional GUI-only dependency; core CLI installation remains unchanged.
+# GUI and the existing pinned Python cryptography backend.
+-r requirements.txt
 PySide6-Essentials==6.12.1
 shiboken6==6.12.1

@@ -3,11 +3,12 @@
 **Not a release.** This feature branch adds a native Qt Widgets interface using
 PySide6 Essentials, without replacing the existing Python/Node/Java/Swift
 verification or changing VERSION, existing CI, stable v0.9.0, or publication
-gates. This is a first vertical slice, not the complete approved v0.10.0 scope.
+gates. All five module pages now connect to existing cores; packaging, platform acceptance and release gates remain pending.
 
 ## Run from a trusted checkout
 
 Python 3.12 and the separately version-pinned GUI dependencies are required.
+The GUI requirements also install the existing pinned Python cryptography backend.
 Create a virtual environment and install them from the public package registry:
 
 ```sh
@@ -84,8 +85,51 @@ and [apksigner](https://developer.android.com/tools/apksigner) for setup.
 The preview checks Linux only; native Windows Job Object containment and macOS
 must still receive real-platform acceptance tests before release.
 
-Classical Crypto and PQC test pages are **not connected** in this preview.
-Their existing independent CLI tools remain usable.
+## Classical and post-quantum interoperability
+
+Both test pages use the repository's existing algorithms and fixtures. No
+production keys, private messages, user-provided fixtures or arbitrary
+commands are accepted by these pages. They are diagnostic test tools, not
+cryptographic libraries or security certification.
+
+**Classical Crypto Tests:** select all 292 cases or one of four bundled suites:
+12 baseline, 132 edge cases, 66 imported Wycheproof AES-GCM and 82 imported
+Wycheproof HKDF-SHA256. Python (the current GUI interpreter with the pinned
+cryptography dependency) always runs. Optionally choose explicit trusted
+`node`, `java`, or (macOS only) `swiftc` executables, `.exe` where
+applicable, and enable those comparison backends. Use a supported Node
+runtime, Java 17+ and macOS Swift/CryptoKit. No automatic discovery, download
+or authentication of runtime installations. Linux verifies Python, Node and
+Java; the Swift option is implemented but still needs native macOS acceptance.
+
+The GUI checks the pinned SHA-256 of each bundled classical suite and the PQC manifest before running.
+The UI reports distinct test cases, executions across backends, passed and
+mismatched executions, and disagreement count. It preserves core per-suite
+reports and public-case metadata and SHA-256; it does not include raw test
+inputs, keys or output bytes. Failed known-answer/negative tests remain
+visible, including when backends agree on a mismatch. A backend execution or
+unsupported-provider error is an unsuccessful job, not a passing report.
+
+**Post-Quantum Tests:** select a trusted Node.js 24.8 or newer within 24.x.
+The GUI validates the bundled ACVP source manifest and uses the existing
+Node.js vector/generated runner and Python/Node interoperability runner.
+The 22 checks are:
+
+- 10 selected NIST ACVP vectors (6 ML-KEM decapsulation + 4 ML-DSA-44 /
+  SLH-DSA-SHA2-128f signature verification, including negative cases).
+- 7 generated Node.js roundtrip, implicit rejection or negative signature
+  checks, covering ML-KEM-512/768/1024, ML-DSA-44/65/87, SLH-DSA-SHA2-128f.
+- 5 bidirectional Python/Node interoperability checks (ML-KEM-768/1024,
+  ML-DSA-44/65/87).
+
+The reports display actual runtime/provider versions and source revision,
+per-case results, summaries, and a filter for mismatches. JSON and HTML export
+is explicit. Generated ephemeral secrets stay in the original process pipes;
+only test identities and results are exported. Independent implementations,
+full NIST coverage, hybrid protocols, SLH-DSA cross-runtime, mobile PQC and
+application security are not established. See [PQC_TESTING.md](PQC_TESTING.md).
+The existing CLI defaults remain unchanged; the two native/interop gateways
+accept an optional explicit executable for the GUI.
 Mobile Android/iOS companions remain independent and unchanged.
 
 ## Security boundaries
@@ -101,7 +145,10 @@ private POSIX process group or a Windows Job Object with kill-on-close, with
 a startup gate to avoid launching SDK children before containment. The Windows
 code fails closed if assignment is unavailable. Each SDK invocation reuses
 the bounded output/deadline implementation, and the whole APK worker has a
-240-second deadline. This is not protection from hostile SDK executables or
+240-second deadline. Crypto test workers use the same startup gate and tree
+containment with a 480-second overall deadline; runtime-specific existing
+timeouts apply. Some trusted native/interop helpers use captured process
+output, so this is not a resource sandbox. This is not protection from hostile SDK executables or
 processes that escape an ordinary POSIX group. Use only trusted installations
 and a disposable isolated environment for untrusted input.
 
@@ -127,11 +174,14 @@ checks imports, and runs the tests headlessly on Linux. Android adapter tests us
 synthetic SDK output and test cancellation of a child process. The same
 targeted Linux job also generates and signs a disposable synthetic APK with
 genuine SDK tools and checks the real signature, permissions, DEX prefix,
-export, and unsigned-file rejection. No emulator or external APK is needed. This is not a
+export, and unsigned-file rejection. No emulator or external APK is needed. Classical and PQC checks use actual
+Python/Node/Java backends in the same single Linux job; additional regression
+tests cover the original CLI and NIST fixture manifest, failed-result
+reporting, cancellation and language switching. This is not a
 replacement for full current CI, real Windows/macOS GUI stability, accessibility,
 package and release gates.
 
-Next milestones: actual Classical and PQC jobs; richer persistent report catalog; package/clean-machine
+Next milestones: richer persistent report catalog; native platform verification, package/clean-machine
 smoke on all three OSes; licenses, dependency audit and release-candidate review.
 No version bump, tag, merge or publication until the approved release criteria
 are met.
