@@ -1,0 +1,22 @@
+PRIVATGRAM Visual Security Toolkit v0.10.0 development candidate
+NOT A RELEASE. Unsigned Windows preview / ad-hoc signed macOS preview.
+No publisher signature or Apple notarization. Testing in a disposable trusted
+environment only; do not distribute as an approved stable release. Never bypass
+operating-system security protections. Python and Qt are bundled as discrete
+files; Node.js, JDK, Android SDK and Swift are not bundled.
+
+The project is MIT licensed; included third-party components retain their
+own licenses. See package-notices and installed wheel license metadata.
+Qt for Python / Shiboken / Qt are available under LGPLv3/GPLv3 or commercial
+terms. No restriction on reverse engineering for debugging modifications to
+LGPL components is imposed by this preview. Corresponding upstream sources:
+https://code.qt.io/cgit/pyside/pyside-setup.git/
+https://download.qt.io/archive/qt/6.12/6.12.1/
+https://doc.qt.io/qtforpython-6/licenses.html
+https://doc.qt.io/qtforpython-6/overviews/qtdoc-lgpl.html
+Python source and license: https://www.python.org/downloads/source/
+cryptography source/license: https://github.com/pyca/cryptography
+PyInstaller source/license: https://github.com/pyinstaller/pyinstaller
+Project source: https://github.com/arthurvally/PRIVATGRAM-Security-Toolkit/tree/visual-toolkit-v0.10.0
+Review exact corresponding source delivery, bundled notices, redistributability,
+dependency audit and platform signing before public release.

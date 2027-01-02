@@ -12,7 +12,9 @@ import re
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+from .bundle import root, external_runtime
+
+ROOT = root()
 SUITES = {
     "baseline": ("fixtures/v1.json", 12, "45ab6a5a2f25cbec2a7ae0e46fa038da0155c0893e2f6da1db10756128315e36"),
     "edge": ("fixtures/edge-cases.json", 132, "c31c2c5ce5b092c1bbc8c7714dfe7de02cbc503cc34c03b90ffccefd412da849"),
@@ -65,7 +67,8 @@ def run_tool(command, timeout=120, allow_mismatch=False):
     """Fixed trusted commands only; keep raw stdout/stderr out of logs."""
     from inspector.android import bounded_process
     # bounded_process uses the same minimal worker environment; no shell.
-    code, output = bounded_process([str(arg) for arg in command], Path.cwd(), dict(os.environ), timeout=timeout)
+    with external_runtime():
+        code, output = bounded_process([str(arg) for arg in command], Path.cwd(), dict(os.environ), timeout=timeout)
     if code not in ((0, 1) if allow_mismatch else (0,)):
         raise ValueError("runtime execution failed")
     return code, output
@@ -116,7 +119,8 @@ def classical(options, work):
                 code, output = run_tool([runtimes[name], ROOT / "verify.mjs", snapshot, "--json"], allow_mismatch=True)
                 reports[name] = check_report(json.loads(output), ids, code)
             else:
-                result = run_backend(cases, name, executable=runtimes[name])
+                with external_runtime():
+                    result = run_backend(cases, name, executable=runtimes[name])
                 reports[name] = check_report(result, ids, int(result["failed"] > 0))
         groups.append({"id": key, "sha256": hashlib.sha256(raw).hexdigest(),
                        "cases": [{k: c[k] for k in ("id", "algorithm", "operation")} for c in cases],
@@ -153,7 +157,7 @@ def pqc(options):
     code, output = run_tool([node, ROOT / "tools/pqc_vectors.mjs"], allow_mismatch=True)
     vectors = json.loads(output)
     buffer = io.StringIO()
-    with redirect_stdout(buffer):
+    with external_runtime(), redirect_stdout(buffer):
         interop_code = pqc_interop.main(node=node)
     interop = json.loads(buffer.getvalue())
     report = {"schema": "pst-visual-pqc-v1", "source_cases": source_cases,

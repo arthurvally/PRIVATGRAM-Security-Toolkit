@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import os
 from inspector.android import ScanError, bounded_process
+from .bundle import external_runtime
 
 
 def _file(value, name, executable=False):
@@ -63,4 +64,5 @@ class SDK:
             env["PATH"] = str(Path(root) / "System32")
         command = self.command(tool, args)
         command[1:1] = [f"-Duser.home={work}", f"-Djava.io.tmpdir={work}"]
-        return bounded_process(command, work, env)
+        with external_runtime():
+            return bounded_process(command, work, env)

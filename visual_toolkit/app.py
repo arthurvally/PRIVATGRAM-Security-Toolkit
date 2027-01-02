@@ -4,7 +4,7 @@ import sys
 import uuid
 
 from PySide6.QtCore import Qt, QSettings, QTimer
-from PySide6.QtGui import QPixmap
+from PySide6.QtGui import QPixmap, QIcon
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QFileDialog, QFrame, QHBoxLayout, QLabel, QLineEdit,
     QMainWindow, QPlainTextEdit, QProgressBar, QPushButton, QScrollArea, QSizePolicy,
@@ -15,9 +15,10 @@ from .i18n import LANGUAGES, normalized_locale, text
 from .jobs import ACTIVE, Job
 from .android_sdk import SDK
 from .crypto_tests import SUITES, checked_options
+from .bundle import root
 from .reports import load_demo
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = root()
 MODULE_TITLES = {"desktop": "Desktop Inspector", "android": "Android Inspector",
                  "crypto": "Classical Crypto Tests", "behavior": "Behavioral Inspector",
                  "pqc": "Post-Quantum Tests"}
@@ -99,6 +100,7 @@ class MainWindow(QMainWindow):
         self.history_notice = False
         self.selected_report = None
         self.setWindowTitle("PRIVATGRAM · Visual Security Toolkit")
+        self.setWindowIcon(QIcon(str(ROOT / "docs" / "assets" / "pst-logo.png")))
         self.resize(1240, 820)
         self.setMinimumSize(850, 590)
         self.setStyleSheet(STYLE)

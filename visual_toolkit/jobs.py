@@ -12,6 +12,7 @@ from .reports import Report
 from .android_sdk import SDK
 from .process_tree import ProcessTree
 from .crypto_tests import checked_options
+from .bundle import worker_command
 
 MODULES = {"desktop": 64 * 1024 * 1024, "behavior": 2_000_000, "android": 256 * 1024 * 1024}
 TEST_MODULES = {"crypto", "pqc"}
@@ -88,16 +89,16 @@ class Job:
             work = Path(self._tmp.name).absolute()
             self._output = work / "report"
             self._process = subprocess.Popen(
-                [sys.executable, "-I", "-B", str(WORKER), self.module, str(path), str(self._output), *args],
+                worker_command(WORKER, self.module, str(path), str(self._output), *args),
                 shell=False, cwd=str(work), env=worker_env(work),
-                stdin=subprocess.PIPE if self.module in TREE_MODULES else subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 **({"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {"start_new_session": True}),
             )
             if self.module in TREE_MODULES:
                 self._tree = ProcessTree(self._process)
                 # The worker waits at the gate until the tree is contained.
-                self._process.stdin.write(b"start\n")
-                self._process.stdin.close()
+                with (work / "start.gate").open("xb") as gate:
+                    gate.write(b"start\n")
             self._deadline = time.monotonic() + self.timeout
             self.status = "running"
         except (OSError, ValueError):

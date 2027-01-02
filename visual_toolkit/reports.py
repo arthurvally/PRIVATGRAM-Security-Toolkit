@@ -195,7 +195,8 @@ class _Pre(HTMLParser):
 
 def load_demo(key, root=None):
     module, filename = DEMO_FILES[key]
-    root = Path(root) if root is not None else Path(__file__).resolve().parents[1]
+    from .bundle import root as bundle_root
+    root = Path(root) if root is not None else bundle_root()
     raw = read_regular(root / "docs" / "assets" / "examples" / filename, MAX_HTML)
     parser = _Pre()
     parser.feed(raw.decode("utf-8"))

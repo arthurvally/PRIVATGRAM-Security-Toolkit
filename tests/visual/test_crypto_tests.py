@@ -56,6 +56,12 @@ class CryptoAdapterTests(unittest.TestCase):
             report.export(target)
             self.assertEqual(json.loads((target / "report.json").read_bytes()), data)
 
+    @unittest.skipUnless(sys.platform == "darwin" and shutil.which("swiftc"), "Swift/CryptoKit requires macOS")
+    def test_classical_swift(self):
+        data = run_tests("crypto", runtimes={"swift": shutil.which("swiftc")}, seconds=180).data
+        self.assertEqual((data["execution_count"], data["passed"], data["failed"], data["disagreements"]),
+                         (584, 584, 0, 0))
+
     @unittest.skipUnless(NODE, "Node.js 24 required")
     def test_real_pqc(self):
         # CI installs Node.js 24; a mismatched local runtime is not a successful report.

@@ -5,8 +5,9 @@ import sys
 
 # The supervisor runs this exact script using -I; only the checkout itself is
 # supplied as a module path. The user-selected input directory is not imported.
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+if not getattr(sys, "frozen", False):
+    ROOT = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(ROOT))
 
 
 def main(argv):
@@ -21,10 +22,11 @@ def main(argv):
         from inspector.android import ScanError
         from inspector.cli import write_reports
         from visual_toolkit.reports import read_regular
+        from visual_toolkit.bundle import await_gate
         if not output.is_absolute() or (not test_module and not source.is_absolute()):
             return 2
         if test_module:
-            if source != "bundled" or sys.stdin.buffer.readline(16) != b"start\n":
+            if source != "bundled" or not await_gate(output):
                 return 2
             from visual_toolkit.crypto_tests import checked_options, classical, pqc, html_report
             options = checked_options(module, json.loads(argv[3]))
@@ -41,7 +43,7 @@ def main(argv):
             report = inspect_desktop(source)
             renderer = desktop_html
         elif module == "android":
-            if sys.stdin.buffer.readline(16) != b"start\n":
+            if not await_gate(output):
                 return 2
             from inspector.android import inspect
             from inspector.cli import html_text

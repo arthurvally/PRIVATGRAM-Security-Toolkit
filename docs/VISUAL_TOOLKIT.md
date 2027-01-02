@@ -29,8 +29,10 @@ Qt libraries have their own licensing terms; review the relevant LGPL/GPL or
 commercial obligations and packaging before redistribution. See
 [Qt for Python](https://doc.qt.io/qtforpython-6/) and
 [PySide6 Essentials](https://pypi.org/project/PySide6-Essentials/6.12.1/).
-This preview does not yet ship installers or claim tested Windows/macOS
-packages. The Linux preview smoke test is separate from the full CI.
+The feature branch now has a native candidate packaging workflow. It must
+pass on its actual target OS before claiming a package works. See
+[packaging/README.md](../packaging/README.md).
+The Linux preview smoke test is separate from the full CI.
 
 ## Implemented preview features
 
@@ -82,8 +84,9 @@ guarantee tool compatibility. It runs the fixed Java entry points with explicit
 arguments, not the shell/batch launchers. SDK tool selection is session-only.
 No automatic SDK download or discovery. See [APK Analyzer](https://developer.android.com/tools/apkanalyzer)
 and [apksigner](https://developer.android.com/tools/apksigner) for setup.
-The preview checks Linux only; native Windows Job Object containment and macOS
-must still receive real-platform acceptance tests before release.
+Native Windows Job Object and macOS acceptance checks are included in the
+targeted candidate workflow; confirm its actual run results. Interactive
+native desktop, platform signing and release gates remain separate.
 
 ## Classical and post-quantum interoperability
 
@@ -100,7 +103,7 @@ cryptography dependency) always runs. Optionally choose explicit trusted
 applicable, and enable those comparison backends. Use a supported Node
 runtime, Java 17+ and macOS Swift/CryptoKit. No automatic discovery, download
 or authentication of runtime installations. Linux verifies Python, Node and
-Java; the Swift option is implemented but still needs native macOS acceptance.
+Java; the macOS candidate workflow explicitly checks Swift/CryptoKit as well.
 
 The GUI checks the pinned SHA-256 of each bundled classical suite and the PQC manifest before running.
 The UI reports distinct test cases, executions across backends, passed and
@@ -142,7 +145,7 @@ points and nonregular files. Behavioral input is read as a bounded regular-file
 snapshot, then passed to the same core analyzer. Existing desktop snapshot
 rules remain intact. Desktop and behavioral cancellation terminates their worker. Android uses a
 private POSIX process group or a Windows Job Object with kill-on-close, with
-a startup gate to avoid launching SDK children before containment. The Windows
+a private startup flag to avoid launching SDK children before containment (works without a GUI console). The Windows
 code fails closed if assignment is unavailable. Each SDK invocation reuses
 the bounded output/deadline implementation, and the whole APK worker has a
 240-second deadline. Crypto test workers use the same startup gate and tree
@@ -181,7 +184,10 @@ reporting, cancellation and language switching. This is not a
 replacement for full current CI, real Windows/macOS GUI stability, accessibility,
 package and release gates.
 
-Next milestones: richer persistent report catalog; native platform verification, package/clean-machine
-smoke on all three OSes; licenses, dependency audit and release-candidate review.
+Next milestones: review actual native candidate test results, interactive
+desktop/DPI/accessibility and clean-machine acceptance; richer persistent
+report catalog; corresponding-source/license and dependency audit; signing,
+notarization and release-candidate review. Linux installer packaging and
+macOS Intel/Windows ARM64 packages are not part of this candidate.
 No version bump, tag, merge or publication until the approved release criteria
 are met.
