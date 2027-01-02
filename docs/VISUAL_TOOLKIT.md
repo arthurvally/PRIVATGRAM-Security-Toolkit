@@ -18,6 +18,11 @@ python -m pip install -r requirements-visual.txt
 python -m visual_toolkit
 ```
 
+On Ubuntu/Debian, Qt also needs system graphics libraries. On a minimal
+Ubuntu runner install `libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1`
+and `fonts-noto-cjk` for Simplified Chinese glyphs. Interactive desktop sessions
+may also need the appropriate Qt platform plugin dependencies for X11/Wayland.
+
 GUI dependencies are optional; existing CLI users do not need to install them.
 Qt libraries have their own licensing terms; review the relevant LGPL/GPL or
 commercial obligations and packaging before redistribution. See
