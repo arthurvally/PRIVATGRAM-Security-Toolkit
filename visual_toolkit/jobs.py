@@ -1,6 +1,4 @@
-"""One supervised subprocess per explicit local analysis. No shell or SDK child
-processes are used by these two modules. A worker is not an OS sandbox.
-"""
+"""One supervised private worker per explicit local analysis; not an OS sandbox."""
 from pathlib import Path
 import os
 import stat
@@ -10,8 +8,10 @@ import tempfile
 import time
 
 from .reports import Report
+from .android_sdk import SDK
+from .process_tree import ProcessTree
 
-MODULES = {"desktop": 64 * 1024 * 1024, "behavior": 2_000_000}
+MODULES = {"desktop": 64 * 1024 * 1024, "behavior": 2_000_000, "android": 256 * 1024 * 1024}
 ACTIVE = {"running", "stopping"}
 WORKER = Path(__file__).resolve().with_name("worker.py")
 
@@ -40,7 +40,8 @@ def worker_env(folder):
 
 
 class Job:
-    def __init__(self, module, *, timeout=60):
+    def __init__(self, module, *, timeout=None):
+        timeout = (240 if module == "android" else 60) if timeout is None else timeout
         if module not in MODULES or not 0 < timeout <= 600:
             raise ValueError("unsupported job")
         self.module = module
@@ -50,8 +51,9 @@ class Job:
         self._process = None
         self._tmp = None
         self._target = None
+        self._tree = None
 
-    def start(self, source):
+    def start(self, source, sdk=None):
         if self.status != "idle":
             raise RuntimeError("job already used")
         try:
@@ -59,23 +61,49 @@ class Job:
         except (ValueError, OSError):
             self.status = "invalid_input"
             return
+        args = []
+        if self.module == "android":
+            try:
+                if sdk is None:
+                    raise ValueError("SDK not selected")
+                sdk = SDK.checked(sdk.java, sdk.analyzer, sdk.signer)
+                args = [str(sdk.java), str(sdk.analyzer), str(sdk.signer)]
+            except (OSError, ValueError, AttributeError):
+                self.status = "sdk_missing"
+                return
         try:
             self._tmp = tempfile.TemporaryDirectory(prefix="pst-visual-")
             work = Path(self._tmp.name).absolute()
             self._output = work / "report"
             self._process = subprocess.Popen(
-                [sys.executable, "-I", "-B", str(WORKER), self.module, str(path), str(self._output)],
+                [sys.executable, "-I", "-B", str(WORKER), self.module, str(path), str(self._output), *args],
                 shell=False, cwd=str(work), env=worker_env(work),
-                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                stdin=subprocess.PIPE if self.module == "android" else subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 **({"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {"start_new_session": True}),
             )
+            if self.module == "android":
+                self._tree = ProcessTree(self._process)
+                # The worker waits at the gate until the tree is contained.
+                self._process.stdin.write(b"start\n")
+                self._process.stdin.close()
             self._deadline = time.monotonic() + self.timeout
             self.status = "running"
         except (OSError, ValueError):
             self.status = "unavailable"
+            if self._process is not None:
+                if self._tree:
+                    self._tree.kill()
+                else:
+                    self._process.kill()
+                self._process.wait()
+                if self._process.stdin:
+                    self._process.stdin.close()
             self._cleanup()
 
     def _cleanup(self):
+        if self._tree is not None:
+            self._tree.close()
+            self._tree = None
         if self._tmp is not None:
             try:
                 self._tmp.cleanup()
@@ -93,7 +121,10 @@ class Job:
         self._target = target
         self.status = "stopping"
         try:
-            self._process.kill()  # only our Python worker; no spawned children
+            if self._tree:
+                self._tree.kill()
+            else:
+                self._process.kill()
         except ProcessLookupError:
             pass
         except OSError:

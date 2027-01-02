@@ -1,4 +1,4 @@
-"""Private subprocess entry point for the two connected local modules."""
+"""Private subprocess entry point for connected local modules."""
 from pathlib import Path
 import json
 import sys
@@ -10,9 +10,9 @@ sys.path.insert(0, str(ROOT))
 
 
 def main(argv):
-    if len(argv) != 3 or argv[0] not in {"desktop", "behavior"}:
+    if not argv or argv[0] not in {"desktop", "behavior", "android"} or len(argv) != (6 if argv[0] == "android" else 3):
         return 2
-    module, source, output = argv
+    module, source, output = argv[:3]
     source, output = Path(source), Path(output)
     try:
         from inspector.android import ScanError
@@ -25,6 +25,15 @@ def main(argv):
             from inspector.desktop_cli import desktop_html
             report = inspect_desktop(source)
             renderer = desktop_html
+        elif module == "android":
+            if sys.stdin.buffer.readline(16) != b"start\n":
+                return 2
+            from inspector.android import inspect
+            from inspector.cli import html_text
+            from visual_toolkit.android_sdk import SDK
+            sdk = SDK.checked(*argv[3:])
+            report = inspect(source, sdk.analyzer, sdk.signer, runner=sdk.run)
+            renderer = html_text
         else:
             from behavioral_inspector import MAX_BYTES, analyze, render_html
             report = analyze(json.loads(read_regular(source, MAX_BYTES)))

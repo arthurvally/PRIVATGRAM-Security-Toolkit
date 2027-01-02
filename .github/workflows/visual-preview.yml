@@ -18,7 +18,7 @@ concurrency:
 jobs:
   linux-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
@@ -38,3 +38,13 @@ jobs:
       - run: python -m unittest discover -s tests/visual -v
       - run: python -m unittest discover -s tests -p test_desktop_inspector.py -v
       - run: python -m unittest -v test_behavioral_inspector
+      - run: python -m unittest discover -s tests -p test_inspector.py -v
+      - run: python -m unittest discover -s tests -p test_crypto_inventory.py -v
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+      - run: sdkmanager "build-tools;35.0.0" "platforms;android-35"
+      - name: Real SDK smoke (disposable signed APK; no emulator)
+        run: python tests/visual/sdk_smoke.py

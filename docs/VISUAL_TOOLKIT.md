@@ -50,7 +50,7 @@ packages. The Linux preview smoke test is separate from the full CI.
 - Cancellation, deadline, invalid-input, failed-worker and invalid-report
   states; a running job never shows a fake progress percentage. Worker
   output is validated before display; stale selection is cleared on a new run.
-- Four fixed public synthetic report examples from the existing README
+- Four fixed public synthetic desktop/behavioral report examples from the existing README
   documentation. Original JSON is displayed as plain text, never interpreted
   as HTML; the HTML renderer is not executed by the GUI. Evidence rows are
   limited to 1,000 per view and large JSON is available by export. The session
@@ -59,8 +59,33 @@ packages. The Linux preview smoke test is separate from the full CI.
 - Explicit export of JSON and HTML to a new, uniquely named subdirectory.
   Input and existing report directories are never overwritten.
 
-Android Inspector, Classical Crypto and PQC pages are **not connected**
-in this preview. Their existing independent CLI tools remain usable.
+Android Inspector is connected to the existing static APK inspector. It
+accepts a standalone/base APK up to 256 MiB, verifies the signature with
+the selected SDK (not the publisher identity), shows the package, min/target
+SDK, signer fingerprints, declared permissions, limited DEX SDK prefix
+indicators, review observations and static cryptographic identifiers.
+You can export the original JSON/HTML. It does not establish actual permission
+use, data collection, tracking, malware absence, or cryptographic security.
+
+On the Android page, select the APK and three files from an explicitly trusted
+installed SDK/JDK (JDK 17 and Android SDK Build Tools 35.0.0 are the preview
+test configuration):
+
+- `<JDK>/bin/java` (Windows: `java.exe`)
+- `<SDK>/cmdline-tools/<version>/bin/apkanalyzer` (Windows: `apkanalyzer.bat`)
+- `<SDK>/build-tools/<version>/apksigner` (Windows: `apksigner.bat`)
+
+The UI checks the expected file layout, including `apkanalyzer-classpath.jar`
+and `apksigner.jar`, but cannot authenticate the chosen installation or
+guarantee tool compatibility. It runs the fixed Java entry points with explicit
+arguments, not the shell/batch launchers. SDK tool selection is session-only.
+No automatic SDK download or discovery. See [APK Analyzer](https://developer.android.com/tools/apkanalyzer)
+and [apksigner](https://developer.android.com/tools/apksigner) for setup.
+The preview checks Linux only; native Windows Job Object containment and macOS
+must still receive real-platform acceptance tests before release.
+
+Classical Crypto and PQC test pages are **not connected** in this preview.
+Their existing independent CLI tools remain usable.
 Mobile Android/iOS companions remain independent and unchanged.
 
 ## Security boundaries
@@ -71,9 +96,14 @@ temporary working/output directories, minimal environment, ignored stdout/
 stderr, bounded files and timeout. The input types decline symlinks, reparse
 points and nonregular files. Behavioral input is read as a bounded regular-file
 snapshot, then passed to the same core analyzer. Existing desktop snapshot
-rules remain intact. Cancellation terminates only the worker; these two
-modules do not create SDK child processes. The future Android adapter requires
-a separately tested process-tree/SDK termination design.
+rules remain intact. Desktop and behavioral cancellation terminates their worker. Android uses a
+private POSIX process group or a Windows Job Object with kill-on-close, with
+a startup gate to avoid launching SDK children before containment. The Windows
+code fails closed if assignment is unavailable. Each SDK invocation reuses
+the bounded output/deadline implementation, and the whole APK worker has a
+240-second deadline. This is not protection from hostile SDK executables or
+processes that escape an ordinary POSIX group. Use only trusted installations
+and a disposable isolated environment for untrusted input.
 
 **A worker process is not an OS sandbox.** Analyze only authorized files in
 a disposable, unprivileged, offline environment when inputs are untrusted.
@@ -93,12 +123,15 @@ python -m unittest -v test_behavioral_inspector
 
 GUI smoke needs Qt; if not installed the optional UI test is explicitly
 skipped. The branch-only visual-preview CI installs pinned Qt dependencies,
-checks imports, and runs the tests headlessly on Linux. This is not a
+checks imports, and runs the tests headlessly on Linux. Android adapter tests use explicitly
+synthetic SDK output and test cancellation of a child process. The same
+targeted Linux job also generates and signs a disposable synthetic APK with
+genuine SDK tools and checks the real signature, permissions, DEX prefix,
+export, and unsigned-file rejection. No emulator or external APK is needed. This is not a
 replacement for full current CI, real Windows/macOS GUI stability, accessibility,
 package and release gates.
 
-Next milestones: safe Android SDK preflight and process tree handling; actual
-Classical and PQC jobs; richer persistent report catalog; package/clean-machine
+Next milestones: actual Classical and PQC jobs; richer persistent report catalog; package/clean-machine
 smoke on all three OSes; licenses, dependency audit and release-candidate review.
 No version bump, tag, merge or publication until the approved release criteria
 are met.

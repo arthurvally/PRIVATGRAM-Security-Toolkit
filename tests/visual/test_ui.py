@@ -20,6 +20,44 @@ class VisualUISmoke(unittest.TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
 
+    @unittest.skipUnless(os.name == "posix", "synthetic POSIX SDK fixture")
+    def test_android_page_and_native_worker(self):
+        from test_android import make_fixture
+        from PySide6.QtWidgets import QPushButton
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            window = MainWindow(QSettings(str(root / "settings.ini"), QSettings.Format.IniFormat))
+            window.show()
+            window.navigate("android")
+            self.app.processEvents()
+            self.assertFalse(window.findChild(QPushButton, "runAnalysis").isEnabled())
+            apk, sdk = make_fixture(root)
+            window.inputs["android"] = apk
+            window.sdk_paths = {"java": sdk.java, "analyzer": sdk.analyzer, "signer": sdk.signer}
+            window.refresh()
+            start = window.findChild(QPushButton, "runAnalysis")
+            self.assertTrue(start.isEnabled())
+            start.click()
+            deadline = time.monotonic() + 8
+            while window.job.status in ACTIVE and time.monotonic() < deadline:
+                self.app.processEvents()
+                time.sleep(.02)
+            if window.job.status in ACTIVE:
+                window.cancel_job()
+                raise AssertionError("Android worker did not finish")
+            self.assertEqual(window.job.status, "completed")
+            self.assertEqual(window.findChild(QTableWidget, "apkPermissions").rowCount(), 3)
+            self.assertEqual(window.findChild(QTableWidget, "apkIndicators").rowCount(), 2)
+            self.assertEqual(window.findChild(QTableWidget, "apkObservations").rowCount(), 6)
+            report = window.selected_report
+            for lang in ("ru", "de", "zh-Hans", "uz-Latn", "fr", "en"):
+                window.language.setCurrentIndex(window.language.findData(lang))
+                self.app.processEvents()
+                self.assertIs(window.selected_report, report)
+                self.assertEqual(window.findChild(QTableWidget, "apkPermissions").rowCount(), 3)
+            window.close()
+            self.app.processEvents()
+
     def test_six_languages_and_report_preservation(self):
         with tempfile.TemporaryDirectory() as directory:
             settings = QSettings(str(Path(directory) / "settings.ini"), QSettings.Format.IniFormat)

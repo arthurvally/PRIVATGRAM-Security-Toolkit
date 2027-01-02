@@ -78,6 +78,38 @@ def validate(data, module):
                     and len(item[k]) <= 1024 for k in ("identifier", "kind", "family"))
                     or not _count(item.get("file_offset"))):
                 raise ValueError("invalid finding")
+    elif module == "android":
+        def text_field(value, limit=1024):
+            return isinstance(value, str) and len(value) <= limit
+        def rows(items, fields, limit):
+            return (isinstance(items, list) and len(items) <= limit and
+                    all(isinstance(item, dict) and all(text_field(item.get(k)) for k in fields) for item in items))
+        manifest, archive, signature, crypto = (data.get(k) for k in ("manifest", "archive", "signature", "crypto_inventory"))
+        if (data.get("schema") != "pst-android-inspection-v2" or data.get("mode") != "static_local"
+                or not isinstance(data.get("sha256"), str) or not re.fullmatch(r"[a-f0-9]{64}", data["sha256"])
+                or type(data.get("size_bytes")) is not int or not 0 < data["size_bytes"] <= 256 * 1024 * 1024
+                or not all(isinstance(x, dict) for x in (manifest, archive, signature, crypto))):
+            raise ValueError("unsupported Android report")
+        if (not text_field(manifest.get("package"), 256)
+                or signature.get("status") != "verified" or signature.get("publisher_identity") != "not_verified"
+                or not isinstance(signature.get("signer_sha256"), list) or not 0 < len(signature["signer_sha256"]) <= 2048
+                or not all(isinstance(x, str) and re.fullmatch(r"[a-f0-9]{64}", x) for x in signature["signer_sha256"])
+                or not rows(manifest.get("permissions"), ("name", "kind"), 2048)
+                or not rows(data.get("sdk_indicators"), ("prefix", "label", "basis"), 2048)
+                or not rows(data.get("observations"), ("rule_id", "evidence_kind", "message"), 4096)
+                or not rows(crypto.get("findings"), ("identifier", "kind", "entry", "family", "review"), MAX_FINDINGS)
+                or not text_field(crypto.get("coverage")) or not text_field(crypto.get("pqc_status"))
+                or not text_field(data.get("sdk_coverage"))
+                or not all(type(archive.get(k)) is int and archive[k] >= 0 for k in ("entries", "dex_files", "expanded_bytes"))):
+            raise ValueError("invalid Android fields")
+        for key in ("min_sdk", "target_sdk", "version_code"):
+            if manifest.get(key) is not None and (type(manifest[key]) is not int or not 0 <= manifest[key] <= 9999999999):
+                raise ValueError("invalid Android version field")
+        if manifest.get("version_name") is not None and not text_field(manifest["version_name"], 128):
+            raise ValueError("invalid version name")
+        if any(p.get("max_sdk") is not None and p["max_sdk"] != "unknown" and
+               (type(p["max_sdk"]) is not int or not 0 <= p["max_sdk"] <= 99999) for p in manifest["permissions"]):
+            raise ValueError("invalid permission SDK cap")
     elif module == "behavior":
         if type(data.get("schema_version")) is not int or data["schema_version"] != 2:
             raise ValueError("unsupported behavioral report")

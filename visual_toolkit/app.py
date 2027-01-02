@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
 
 from .i18n import LANGUAGES, normalized_locale, text
 from .jobs import ACTIVE, Job
+from .android_sdk import SDK
 from .reports import load_demo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,7 +88,8 @@ class MainWindow(QMainWindow):
         self.page = "overview"
         self.inputs = {}
         self.job = None
-        self.status = {"desktop": "idle", "behavior": "idle"}
+        self.status = {"desktop": "idle", "behavior": "idle", "android": "idle"}
+        self.sdk_paths = {}
         self.history = []
         self.history_notice = False
         self.selected_report = None
@@ -208,7 +210,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(label(self.page_title(self.page), "heading"))
         if self.page == "overview":
             self.overview(layout)
-        elif self.page in {"desktop", "behavior"}:
+        elif self.page in {"desktop", "behavior", "android"}:
             self.analysis_page(layout, self.page)
         elif self.page in MODULE_TITLES:
             self.pending_page(layout, self.page)
@@ -231,7 +233,7 @@ class MainWindow(QMainWindow):
             panel, box = card()
             box.addWidget(label(MODULE_TITLES[page], "subheading"))
             box.addWidget(label(self.t(page + "_desc"), "muted"))
-            box.addWidget(button(self.t("connected") if page in {"desktop", "behavior"} else self.t("unconnected"),
+            box.addWidget(button(self.t("connected") if page in {"desktop", "behavior", "android"} else self.t("unconnected"),
                                  lambda checked=False, target=page: self.navigate(target)))
             layout.addWidget(panel)
 
@@ -249,10 +251,21 @@ class MainWindow(QMainWindow):
         box.addLayout(row)
         busy = self.job is not None and self.job.status in ACTIVE
         choose.setEnabled(not busy)
+        if module == "android":
+            box.addWidget(label(self.t("sdk_trust"), "warning"))
+            for key in ("java", "analyzer", "signer"):
+                sdk_row = QHBoxLayout()
+                sdk_button = button(self.t("sdk_" + key), lambda checked=False, k=key: self.choose_sdk(k))
+                sdk_button.setObjectName("sdk_" + key)
+                sdk_button.setEnabled(not busy)
+                sdk_row.addWidget(sdk_button)
+                sdk_row.addWidget(label(str(self.sdk_paths[key]) if key in self.sdk_paths else self.t("not_selected"), "muted"), 1)
+                box.addLayout(sdk_row)
+            box.addWidget(label(self.t("sdk_ready" if self.checked_sdk() is not None else "sdk_missing"), "muted"))
         row = QHBoxLayout()
         start = button(self.t("start"), lambda: self.start_job(module), True)
         start.setObjectName("runAnalysis")
-        start.setEnabled(module in self.inputs and not busy)
+        start.setEnabled(module in self.inputs and not busy and (module != "android" or self.checked_sdk() is not None))
         row.addWidget(start)
         stop = button(self.t("cancel"), self.cancel_job)
         stop.setObjectName("cancelAnalysis")
@@ -262,6 +275,14 @@ class MainWindow(QMainWindow):
         box.addWidget(label(self.t(self.status[module]), "muted"))
         layout.addWidget(panel)
 
+        if module != "android":
+            self.demo_buttons(layout, module, busy)
+        report = self.selected_report
+        if report is not None and report.module == module:
+            self.report_view(layout, report)
+        layout.addWidget(label(self.t(module + "_limit"), "warning"))
+
+    def demo_buttons(self, layout, module, busy):
         demos, demo_box = card()
         demo_box.addWidget(label(self.t("raw_reports"), "subheading"))
         row = QHBoxLayout()
@@ -272,26 +293,36 @@ class MainWindow(QMainWindow):
             row.addWidget(demo_control)
         demo_box.addLayout(row)
         layout.addWidget(demos)
-        report = self.selected_report
-        if report is not None and report.module == module:
-            self.report_view(layout, report)
-        layout.addWidget(label(self.t(module + "_limit"), "warning"))
 
     def pending_page(self, layout, module):
         panel, box = card()
         box.addWidget(label(self.t(module + "_desc"), "muted"))
         box.addWidget(label(self.t("unconnected"), "subheading"))
         box.addWidget(label(self.t("other_modules"), "warning"))
-        detail_key = {"android": "apk_limit", "crypto": "core_crypto", "pqc": "pqc_limit"}[module]
+        detail_key = {"crypto": "core_crypto", "pqc": "pqc_limit"}[module]
         box.addWidget(label(self.t(detail_key)))
         if module == "crypto":
             box.addWidget(label("292 " + self.t("test_cases"), "muted"))
         layout.addWidget(panel)
 
+    def checked_sdk(self):
+        try:
+            return SDK.checked(*(self.sdk_paths[k] for k in ("java", "analyzer", "signer")))
+        except (KeyError, ValueError, OSError):
+            return None
+
+    def choose_sdk(self, key):
+        if self.job and self.job.status in ACTIVE:
+            return
+        path, _ = QFileDialog.getOpenFileName(self, self.t("sdk_" + key))
+        if path:
+            self.sdk_paths[key] = Path(path)
+            QTimer.singleShot(0, self.refresh)
+
     def choose_file(self, module):
         if self.job is not None and self.job.status in ACTIVE:
             return
-        path, _ = QFileDialog.getOpenFileName(self, self.t("file"))
+        path, _ = QFileDialog.getOpenFileName(self, self.t("file"), "", "APK (*.apk)" if module == "android" else "")
         if path:
             self.inputs[module] = Path(path)
             self.status[module] = "ready"
@@ -302,7 +333,7 @@ class MainWindow(QMainWindow):
             return
         self.selected_report = None
         self.job = Job(module)
-        self.job.start(self.inputs[module])
+        self.job.start(self.inputs[module], self.checked_sdk() if module == "android" else None)
         self.status[module] = self.job.status
         if self.job.status == "running":
             self.timer.start()
@@ -413,6 +444,28 @@ class MainWindow(QMainWindow):
             refill()
             box.addWidget(table)
             box.addWidget(label(self.t("desktop_limit"), "warning"))
+        elif report.module == "android":
+            manifest, crypto = data["manifest"], data["crypto_inventory"]
+            box.addWidget(label(self.t("apk_package") + ": " + manifest["package"]))
+            box.addWidget(label(self.t("apk_sdk") + ": " + str(manifest.get("min_sdk")) + " / " + str(manifest.get("target_sdk"))))
+            box.addWidget(label("SHA-256: " + data["sha256"], "muted"))
+            box.addWidget(label(self.t("apk_signature"), "warning"))
+            groups = [
+                ("apk_signers", ("value",), [(x,) for x in data["signature"]["signer_sha256"]], "apkSigners"),
+                ("apk_permissions", ("identifier", "type", "apk_max_sdk"), [(p["name"], p["kind"], p.get("max_sdk")) for p in manifest["permissions"]], "apkPermissions"),
+                ("apk_indicators", ("identifier", "type"), [(s["label"], s["prefix"]) for s in data["sdk_indicators"]], "apkIndicators"),
+                ("apk_observations", ("identifier", "type", "value"), [(o["rule_id"], o["evidence_kind"], o["message"]) for o in data["observations"]], "apkObservations"),
+                ("apk_crypto", ("identifier", "type", "category"), [(f["identifier"], f["kind"], f["family"]) for f in crypto["findings"]], "apkCrypto"),
+            ]
+            box.addWidget(label(self.t("coverage") + " " + data["sdk_coverage"] + " / " + crypto["coverage"], "muted"))
+            box.addWidget(label("PQC: " + crypto["pqc_status"], "muted"))
+            for title, headers, rows, name in groups:
+                box.addWidget(label(self.t(title) + f" · {min(MAX_ROWS, len(rows))} / {len(rows)}", "subheading"))
+                table = self.table([self.t(key) for key in headers])
+                table.setObjectName(name)
+                self.fill(table, rows[:MAX_ROWS])
+                box.addWidget(table)
+            box.addWidget(label(self.t("android_limit"), "warning"))
         else:
             box.addWidget(label(self.t("events") + ": " + str(sum(data["event_counts"].values()))))
             box.addWidget(label(self.t("report_hints") + ": " + str(data["telemetry_hints"].get("dns_label_hint", 0))))

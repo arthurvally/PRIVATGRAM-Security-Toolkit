@@ -734,5 +734,141 @@
     "zh-Hans": "DNS 标签提示",
     "uz-Latn": "DNS nom ishoralari",
     "fr": "Indices lexicaux DNS"
+  },
+  "android_file_limit": {
+    "en": "Choose a standalone/base APK (up to 256 MiB).",
+    "ru": "Выберите самостоятельный/base APK (до 256 МиБ).",
+    "de": "Eigenständige Basis-APK wählen (bis 256 MiB).",
+    "zh-Hans": "选择独立/基础 APK（最多 256 MiB）。",
+    "uz-Latn": "Mustaqil/asosiy APKni tanlang (256 MiB gacha).",
+    "fr": "Choisir un APK autonome/de base (jusqu’à 256 Mio)."
+  },
+  "sdk_trust": {
+    "en": "Select tools only from a trusted installed SDK and compatible JDK. Layout check only; no downloads or authenticity check.",
+    "ru": "Выбирайте инструменты только из доверенного установленного SDK и совместимого JDK. Проверяется структура, не подлинность; загрузок нет.",
+    "de": "Nur Werkzeuge aus einem vertrauenswürdigen installierten SDK und kompatiblen JDK wählen. Nur Layoutprüfung, kein Download oder Echtheitsnachweis.",
+    "zh-Hans": "仅选择可信的已安装 SDK 和兼容 JDK 工具。仅检查目录结构，不下载或验证真实性。",
+    "uz-Latn": "Faqat ishonchli o‘rnatilgan SDK va mos JDK vositalarini tanlang. Faqat tuzilma tekshiriladi, yuklash va haqiqiylik tekshiruvi yo‘q.",
+    "fr": "Sélectionner uniquement les outils d’un SDK installé fiable et d’un JDK compatible. Vérification de structure, sans téléchargement ni preuve d’authenticité."
+  },
+  "sdk_java": {
+    "en": "Select java",
+    "ru": "Выбрать java",
+    "de": "java auswählen",
+    "zh-Hans": "选择 java",
+    "uz-Latn": "java tanlash",
+    "fr": "Choisir java"
+  },
+  "sdk_analyzer": {
+    "en": "Select apkanalyzer",
+    "ru": "Выбрать apkanalyzer",
+    "de": "apkanalyzer auswählen",
+    "zh-Hans": "选择 apkanalyzer",
+    "uz-Latn": "apkanalyzer tanlash",
+    "fr": "Choisir apkanalyzer"
+  },
+  "sdk_signer": {
+    "en": "Select apksigner",
+    "ru": "Выбрать apksigner",
+    "de": "apksigner auswählen",
+    "zh-Hans": "选择 apksigner",
+    "uz-Latn": "apksigner tanlash",
+    "fr": "Choisir apksigner"
+  },
+  "sdk_ready": {
+    "en": "SDK layout found; compatibility checked during analysis.",
+    "ru": "Структура SDK найдена; совместимость проверяется при анализе.",
+    "de": "SDK-Struktur gefunden; Kompatibilität wird bei der Analyse geprüft.",
+    "zh-Hans": "已找到 SDK 结构；分析时检查兼容性。",
+    "uz-Latn": "SDK tuzilmasi topildi; moslik tahlil vaqtida tekshiriladi.",
+    "fr": "Structure SDK trouvée ; compatibilité vérifiée pendant l’analyse."
+  },
+  "sdk_missing": {
+    "en": "Select all three tools; expected SDK files are required.",
+    "ru": "Выберите все три инструмента; необходимы соответствующие файлы SDK.",
+    "de": "Alle drei Werkzeuge wählen; erwartete SDK-Dateien erforderlich.",
+    "zh-Hans": "请选择全部三个工具；需要预期 SDK 文件。",
+    "uz-Latn": "Uchala vositani tanlang; kerakli SDK fayllari talab qilinadi.",
+    "fr": "Choisir les trois outils ; les fichiers SDK attendus sont requis."
+  },
+  "android_limit": {
+    "en": "Static evidence only. Declarations and identifiers do not prove runtime behavior, tracking, safety or post-quantum protection.",
+    "ru": "Только статические свидетельства. Декларации и идентификаторы не доказывают поведение при запуске, слежение, безопасность или постквантовую защиту.",
+    "de": "Nur statische Befunde. Deklarationen und Bezeichner belegen weder Laufzeitverhalten, Tracking, Sicherheit noch Post-Quanten-Schutz.",
+    "zh-Hans": "仅静态证据。声明和标识符不能证明运行时行为、跟踪、安全性或后量子保护。",
+    "uz-Latn": "Faqat statik dalillar. Deklaratsiya va identifikatorlar ish vaqtidagi xatti-harakat, kuzatuv, xavfsizlik yoki postkvant himoyasini isbotlamaydi.",
+    "fr": "Indices statiques uniquement. Déclarations et identifiants ne prouvent ni comportement à l’exécution, ni pistage, ni sécurité, ni protection post-quantique."
+  },
+  "apk_package": {
+    "en": "Package",
+    "ru": "Пакет",
+    "de": "Paket",
+    "zh-Hans": "软件包",
+    "uz-Latn": "Paket",
+    "fr": "Paquet"
+  },
+  "apk_sdk": {
+    "en": "Min / target SDK",
+    "ru": "Минимальный / целевой SDK",
+    "de": "Min. / Ziel-SDK",
+    "zh-Hans": "最低 / 目标 SDK",
+    "uz-Latn": "Minimal / maqsadli SDK",
+    "fr": "SDK min. / cible"
+  },
+  "apk_signature": {
+    "en": "APK signature verified by SDK; publisher identity not verified.",
+    "ru": "Подпись APK проверена SDK; личность издателя не подтверждена.",
+    "de": "APK-Signatur per SDK geprüft; Herausgeberidentität nicht bestätigt.",
+    "zh-Hans": "SDK 已验证 APK 签名；未验证发布者身份。",
+    "uz-Latn": "APK imzosi SDK orqali tekshirildi; noshir shaxsi tasdiqlanmagan.",
+    "fr": "Signature APK vérifiée par le SDK ; identité de l’éditeur non vérifiée."
+  },
+  "apk_signers": {
+    "en": "Signer SHA-256 fingerprints",
+    "ru": "Отпечатки SHA-256 подписантов",
+    "de": "SHA-256-Fingerabdrücke der Signierer",
+    "zh-Hans": "签名者 SHA-256 指纹",
+    "uz-Latn": "Imzolovchi SHA-256 izlari",
+    "fr": "Empreintes SHA-256 des signataires"
+  },
+  "apk_permissions": {
+    "en": "Declared permissions",
+    "ru": "Объявленные разрешения",
+    "de": "Deklarierte Berechtigungen",
+    "zh-Hans": "声明的权限",
+    "uz-Latn": "E’lon qilingan ruxsatlar",
+    "fr": "Autorisations déclarées"
+  },
+  "apk_max_sdk": {
+    "en": "Max SDK",
+    "ru": "Макс. SDK",
+    "de": "Max. SDK",
+    "zh-Hans": "最高 SDK",
+    "uz-Latn": "Maks. SDK",
+    "fr": "SDK max."
+  },
+  "apk_indicators": {
+    "en": "SDK prefix indicators",
+    "ru": "Индикаторы префиксов SDK",
+    "de": "SDK-Präfixindikatoren",
+    "zh-Hans": "SDK 前缀指标",
+    "uz-Latn": "SDK prefiks indikatorlari",
+    "fr": "Indices de préfixes SDK"
+  },
+  "apk_observations": {
+    "en": "Review observations",
+    "ru": "Наблюдения для проверки",
+    "de": "Prüfhinweise",
+    "zh-Hans": "待审查的观察结果",
+    "uz-Latn": "Ko‘rib chiqish kuzatuvlari",
+    "fr": "Observations à examiner"
+  },
+  "apk_crypto": {
+    "en": "Cryptographic identifiers",
+    "ru": "Криптографические идентификаторы",
+    "de": "Kryptografische Bezeichner",
+    "zh-Hans": "密码学标识符",
+    "uz-Latn": "Kriptografik identifikatorlar",
+    "fr": "Identifiants cryptographiques"
   }
 }
