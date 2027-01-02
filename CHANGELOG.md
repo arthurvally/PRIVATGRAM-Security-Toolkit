@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0 — Behavioral Security Inspector
+
+- Add offline aggregation of caller-supplied normalized events, including
+  destination ports, DNS-label hints, resource and process activity counts.
+- Report schema v2 with JSON and escaped standalone HTML output; bounded input
+  and validation, with raw identifiers and payloads omitted from reports.
+- Require behavioral regression tests on Linux, macOS and Windows before
+  publication; retain prior release gates and remove duplicate CI runs.
+- No live monitoring, payload capture, verified tracking verdict or security
+  certification. The Android APK remains the cryptographic companion.
+
+See [release notes](release-notes/v0.9.0.md).
+
 ## 0.8.0 — Desktop App Inspector
 
 - Offline, bounded inspection of local PE32/PE32+ (Windows), ELF32/64
