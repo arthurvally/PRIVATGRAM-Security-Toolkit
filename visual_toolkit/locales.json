@@ -1,0 +1,738 @@
+{
+  "workspace": {
+    "en": "Workspace",
+    "ru": "Рабочая область",
+    "de": "Arbeitsbereich",
+    "zh-Hans": "工作区",
+    "uz-Latn": "Ish maydoni",
+    "fr": "Espace de travail"
+  },
+  "overview": {
+    "en": "Overview",
+    "ru": "Обзор",
+    "de": "Übersicht",
+    "zh-Hans": "概览",
+    "uz-Latn": "Umumiy ko‘rinish",
+    "fr": "Vue d’ensemble"
+  },
+  "reports": {
+    "en": "Reports",
+    "ru": "Отчёты",
+    "de": "Berichte",
+    "zh-Hans": "报告",
+    "uz-Latn": "Hisobotlar",
+    "fr": "Rapports"
+  },
+  "setup": {
+    "en": "Environment & limits",
+    "ru": "Среда и ограничения",
+    "de": "Umgebung und Grenzen",
+    "zh-Hans": "环境与限制",
+    "uz-Latn": "Muhit va cheklovlar",
+    "fr": "Environnement et limites"
+  },
+  "language": {
+    "en": "Interface language",
+    "ru": "Язык интерфейса",
+    "de": "Sprache der Oberfläche",
+    "zh-Hans": "界面语言",
+    "uz-Latn": "Interfeys tili",
+    "fr": "Langue de l’interface"
+  },
+  "prototype": {
+    "en": "PROTOTYPE · v0.10.0",
+    "ru": "ПРОТОТИП · v0.10.0",
+    "de": "PROTOTYP · v0.10.0",
+    "zh-Hans": "原型 · v0.10.0",
+    "uz-Latn": "PROTOTIP · v0.10.0",
+    "fr": "PROTOTYPE · v0.10.0"
+  },
+  "subtitle": {
+    "en": "Local analysis and reproducible security checks.",
+    "ru": "Локальный анализ и воспроизводимые проверки безопасности.",
+    "de": "Lokale Analyse und reproduzierbare Sicherheitsprüfungen.",
+    "zh-Hans": "本地分析与可复现的安全检查。",
+    "uz-Latn": "Mahalliy tahlil va takrorlanadigan xavfsizlik tekshiruvlari.",
+    "fr": "Analyse locale et contrôles de sécurité reproductibles."
+  },
+  "evidence": {
+    "en": "Review evidence, not promises",
+    "ru": "Изучите доказательства, а не обещания",
+    "de": "Belege prüfen, nicht Versprechen",
+    "zh-Hans": "查看证据，而非承诺",
+    "uz-Latn": "Va’dalarni emas, dalillarni tekshiring",
+    "fr": "Examinez les preuves, pas les promesses"
+  },
+  "desktop_desc": {
+    "en": "Static PE, ELF and Mach-O analysis: the file is not executed.",
+    "ru": "Статический анализ PE, ELF и Mach-O: файл не запускается.",
+    "de": "Statische PE-, ELF- und Mach-O-Analyse: Die Datei wird nicht ausgeführt.",
+    "zh-Hans": "静态分析 PE、ELF 和 Mach-O：不执行文件。",
+    "uz-Latn": "PE, ELF va Mach-O statik tahlili: fayl ishga tushirilmaydi.",
+    "fr": "Analyse statique PE, ELF et Mach-O : le fichier n’est pas exécuté."
+  },
+  "behavior_desc": {
+    "en": "Aggregate supplied events, not device monitoring.",
+    "ru": "Агрегирование уже предоставленных событий, а не наблюдение за устройством.",
+    "de": "Aggregiert bereitgestellte Ereignisse, keine Geräteüberwachung.",
+    "zh-Hans": "汇总已提供的事件，而非监控设备。",
+    "uz-Latn": "Taqdim etilgan hodisalarni jamlash, qurilmani kuzatish emas.",
+    "fr": "Agrégation d’événements fournis, sans surveillance de l’appareil."
+  },
+  "android_desc": {
+    "en": "Local static inventory of a standalone APK.",
+    "ru": "Локальная статическая инвентаризация standalone APK.",
+    "de": "Lokale statische Bestandsaufnahme einer einzelnen APK.",
+    "zh-Hans": "独立 APK 的本地静态清点。",
+    "uz-Latn": "Mustaqil APKning mahalliy statik inventarizatsiyasi.",
+    "fr": "Inventaire statique local d’un APK autonome."
+  },
+  "crypto_desc": {
+    "en": "Public test vectors, no production keys.",
+    "ru": "Публичные тестовые векторы, без производственных ключей.",
+    "de": "Öffentliche Testvektoren, keine Produktionsschlüssel.",
+    "zh-Hans": "公开测试向量，不使用生产密钥。",
+    "uz-Latn": "Ochiq test vektorlari, ishlab chiqarish kalitlarisiz.",
+    "fr": "Vecteurs de test publics, sans clés de production."
+  },
+  "pqc_desc": {
+    "en": "Separate test corpus, not a security certificate.",
+    "ru": "Отдельный корпус тестов, не сертификат защищённости.",
+    "de": "Separater Testkorpus, kein Sicherheitszertifikat.",
+    "zh-Hans": "独立测试语料库，不是安全认证。",
+    "uz-Latn": "Alohida test korpusi, xavfsizlik sertifikati emas.",
+    "fr": "Corpus de tests distinct, pas un certificat de sécurité."
+  },
+  "unconnected": {
+    "en": "Integration not connected",
+    "ru": "Интеграция не подключена",
+    "de": "Integration noch nicht angebunden",
+    "zh-Hans": "尚未接入",
+    "uz-Latn": "Integratsiya ulanmagan",
+    "fr": "Intégration non connectée"
+  },
+  "demo": {
+    "en": "Synthetic sample",
+    "ru": "Синтетический пример",
+    "de": "Synthetisches Beispiel",
+    "zh-Hans": "合成示例",
+    "uz-Latn": "Sintetik namuna",
+    "fr": "Exemple synthétique"
+  },
+  "desktop_limit": {
+    "en": "An indicator does not prove API execution, surveillance, maliciousness or security. Zero indicators do not prove safety.",
+    "ru": "Индикатор — не доказательство выполнения API, слежки, вредоносности или защищённости. Нулевое число индикаторов не доказывает безопасность.",
+    "de": "Ein Indikator beweist weder API-Ausführung, Tracking, Schadwirkung noch Schutz. Null Indikatoren beweisen keine Sicherheit.",
+    "zh-Hans": "指标不能证明 API 执行、监控、恶意性或安全性。零指标不代表安全。",
+    "uz-Latn": "Indikator API bajarilishi, kuzatuv, zararlilik yoki himoyani isbotlamaydi. Nol indikator xavfsizlikni isbotlamaydi.",
+    "fr": "Un indicateur ne prouve ni l’exécution d’une API, ni le suivi, ni la malveillance, ni la sécurité. Zéro indicateur ne prouve pas l’innocuité."
+  },
+  "behavior_limit": {
+    "en": "An event does not prove data transfer or actual contact access. Domain, IP and content are not shown.",
+    "ru": "Наличие события не подтверждает передачу данных или реальный доступ к контактам. Домен, IP и содержимое не выводятся.",
+    "de": "Ein Ereignis beweist keine Datenübertragung oder tatsächlichen Kontaktzugriff. Domain, IP und Inhalt werden nicht angezeigt.",
+    "zh-Hans": "事件不证明数据已传输或实际访问联系人。不显示域名、IP 或内容。",
+    "uz-Latn": "Hodisa ma’lumot uzatilganini yoki kontaktlarga haqiqiy kirilganini isbotlamaydi. Domen, IP va mazmun ko‘rsatilmaydi.",
+    "fr": "Un événement ne prouve ni le transfert de données ni l’accès réel aux contacts. Le domaine, l’IP et le contenu ne sont pas affichés."
+  },
+  "apk_limit": {
+    "en": "The core requires trusted apkanalyzer, apksigner and a compatible JDK. The UI will preflight them, without downloading automatically.",
+    "ru": "Уже существующее ядро требует доверенные apkanalyzer, apksigner и совместимый JDK. Интерфейс будет проверять их до запуска, но не скачивать автоматически.",
+    "de": "Der Kern benötigt vertrauenswürdige apkanalyzer- und apksigner-Tools sowie ein kompatibles JDK. Die Oberfläche prüft sie vorab, ohne automatischen Download.",
+    "zh-Hans": "现有核心需要可信的 apkanalyzer、apksigner 和兼容 JDK。界面将预先检查，但不会自动下载。",
+    "uz-Latn": "Yadro ishonchli apkanalyzer, apksigner va mos JDK talab qiladi. Interfeys ularni oldindan tekshiradi, avtomatik yuklab olmaydi.",
+    "fr": "Le moteur nécessite apkanalyzer, apksigner fiables et un JDK compatible. L’interface les vérifiera avant le lancement, sans téléchargement automatique."
+  },
+  "pqc_limit": {
+    "en": "Mobile PQC, independent certification, hybrid protocols and full NIST corpus are not implemented. Requires Python 3.12 and Node.js 24.8+ within 24.x.",
+    "ru": "Не реализованы мобильный PQC, независимая сертификация, гибридные протоколы и полный корпус NIST. Требуются Python 3.12 и Node.js 24.8+ в ветке 24.x.",
+    "de": "Mobile PQC, unabhängige Zertifizierung, Hybridprotokolle und vollständiger NIST-Korpus sind nicht implementiert. Benötigt Python 3.12 und Node.js 24.8+ in 24.x.",
+    "zh-Hans": "尚未实现移动端 PQC、独立认证、混合协议和完整 NIST 语料库。需要 Python 3.12 和 Node.js 24.x（24.8+）。",
+    "uz-Latn": "Mobil PQC, mustaqil sertifikatlash, gibrid protokollar va to‘liq NIST korpusi mavjud emas. Python 3.12 va Node.js 24.x (24.8+) talab qilinadi.",
+    "fr": "PQC mobile, certification indépendante, protocoles hybrides et corpus NIST complet non implémentés. Python 3.12 et Node.js 24.x (24.8+) requis."
+  },
+  "all_categories": {
+    "en": "All categories",
+    "ru": "Все категории",
+    "de": "Alle Kategorien",
+    "zh-Hans": "所有类别",
+    "uz-Latn": "Barcha toifalar",
+    "fr": "Toutes les catégories"
+  },
+  "identifier": {
+    "en": "Identifier",
+    "ru": "Идентификатор",
+    "de": "Kennung",
+    "zh-Hans": "标识符",
+    "uz-Latn": "Identifikator",
+    "fr": "Identifiant"
+  },
+  "category": {
+    "en": "Category",
+    "ru": "Категория",
+    "de": "Kategorie",
+    "zh-Hans": "类别",
+    "uz-Latn": "Toifa",
+    "fr": "Catégorie"
+  },
+  "type": {
+    "en": "Type",
+    "ru": "Тип",
+    "de": "Typ",
+    "zh-Hans": "类型",
+    "uz-Latn": "Tur",
+    "fr": "Type"
+  },
+  "offset": {
+    "en": "Offset",
+    "ru": "Смещение",
+    "de": "Offset",
+    "zh-Hans": "偏移",
+    "uz-Latn": "Siljish",
+    "fr": "Décalage"
+  },
+  "format": {
+    "en": "Format",
+    "ru": "Формат",
+    "de": "Format",
+    "zh-Hans": "格式",
+    "uz-Latn": "Format",
+    "fr": "Format"
+  },
+  "sha": {
+    "en": "SHA-256 of the exact test file",
+    "ru": "SHA-256 точного тестового файла",
+    "de": "SHA-256 der exakten Testdatei",
+    "zh-Hans": "精确测试文件的 SHA-256",
+    "uz-Latn": "Aniq test faylining SHA-256 qiymati",
+    "fr": "SHA-256 du fichier de test exact"
+  },
+  "size": {
+    "en": "Size:",
+    "ru": "Размер:",
+    "de": "Größe:",
+    "zh-Hans": "大小：",
+    "uz-Latn": "Hajm:",
+    "fr": "Taille :"
+  },
+  "coverage": {
+    "en": "Coverage:",
+    "ru": "Покрытие:",
+    "de": "Abdeckung:",
+    "zh-Hans": "覆盖范围：",
+    "uz-Latn": "Qamrov:",
+    "fr": "Couverture :"
+  },
+  "signature": {
+    "en": "Signature not verified:",
+    "ru": "Подпись не проверена:",
+    "de": "Signatur nicht verifiziert:",
+    "zh-Hans": "签名未验证：",
+    "uz-Latn": "Imzo tekshirilmagan:",
+    "fr": "Signature non vérifiée :"
+  },
+  "evidence_rows": {
+    "en": "Detected indicators",
+    "ru": "Найденные индикаторы",
+    "de": "Ermittelte Indikatoren",
+    "zh-Hans": "发现的指标",
+    "uz-Latn": "Aniqlangan indikatorlar",
+    "fr": "Indicateurs relevés"
+  },
+  "search": {
+    "en": "Find identifier",
+    "ru": "Найти идентификатор",
+    "de": "Kennung suchen",
+    "zh-Hans": "查找标识符",
+    "uz-Latn": "Identifikatorni topish",
+    "fr": "Rechercher un identifiant"
+  },
+  "source_json": {
+    "en": "Original JSON",
+    "ru": "Исходный JSON",
+    "de": "Original-JSON",
+    "zh-Hans": "原始 JSON",
+    "uz-Latn": "Asl JSON",
+    "fr": "JSON original"
+  },
+  "event_report": {
+    "en": "Event report",
+    "ru": "Отчёт о событиях",
+    "de": "Ereignisbericht",
+    "zh-Hans": "事件报告",
+    "uz-Latn": "Hodisalar hisoboti",
+    "fr": "Rapport d’événements"
+  },
+  "events": {
+    "en": "Events",
+    "ru": "События",
+    "de": "Ereignisse",
+    "zh-Hans": "事件",
+    "uz-Latn": "Hodisalar",
+    "fr": "Événements"
+  },
+  "ports": {
+    "en": "Destination ports",
+    "ru": "Порты назначения",
+    "de": "Zielports",
+    "zh-Hans": "目标端口",
+    "uz-Latn": "Manzil portlari",
+    "fr": "Ports de destination"
+  },
+  "resource": {
+    "en": "Resource",
+    "ru": "Ресурс",
+    "de": "Ressource",
+    "zh-Hans": "资源",
+    "uz-Latn": "Resurs",
+    "fr": "Ressource"
+  },
+  "process": {
+    "en": "Process",
+    "ru": "Процесс",
+    "de": "Prozess",
+    "zh-Hans": "进程",
+    "uz-Latn": "Jarayon",
+    "fr": "Processus"
+  },
+  "connection": {
+    "en": "Connection",
+    "ru": "Соединение",
+    "de": "Verbindung",
+    "zh-Hans": "连接",
+    "uz-Latn": "Ulanish",
+    "fr": "Connexion"
+  },
+  "aggregation": {
+    "en": "Aggregation details",
+    "ru": "Детали агрегации",
+    "de": "Aggregationsdetails",
+    "zh-Hans": "汇总详情",
+    "uz-Latn": "Jamlash tafsilotlari",
+    "fr": "Détails de l’agrégation"
+  },
+  "privacy": {
+    "en": "Privacy by default",
+    "ru": "Приватность по умолчанию",
+    "de": "Datenschutz als Standard",
+    "zh-Hans": "默认保护隐私",
+    "uz-Latn": "Sukut bo‘yicha maxfiylik",
+    "fr": "Confidentialité par défaut"
+  },
+  "limits": {
+    "en": "Analysis limits",
+    "ru": "Границы анализа",
+    "de": "Analysegrenzen",
+    "zh-Hans": "分析限制",
+    "uz-Latn": "Tahlil chegaralari",
+    "fr": "Limites de l’analyse"
+  },
+  "no_sandbox": {
+    "en": "Offline mode is not a sandbox. Inspect untrusted APKs in an isolated environment with a trusted SDK.",
+    "ru": "Офлайн-режим не означает песочницу. Недоверенные APK анализируются в отдельной изолированной среде с доверенным SDK.",
+    "de": "Offline-Modus ist keine Sandbox. Nicht vertrauenswürdige APKs nur isoliert mit vertrauenswürdigem SDK prüfen.",
+    "zh-Hans": "离线模式不等同于沙箱。不可信 APK 应在隔离环境中使用可信 SDK 检查。",
+    "uz-Latn": "Oflayn rejim sandbox emas. Ishonchsiz APKlarni ishonchli SDK bilan alohida izolyatsiyalangan muhitda tahlil qiling.",
+    "fr": "Le mode hors ligne n’est pas un bac à sable. Examiner les APK non fiables dans un environnement isolé avec un SDK fiable."
+  },
+  "no_matches": {
+    "en": "No filter matches",
+    "ru": "Нет совпадений по фильтру",
+    "de": "Keine Filtertreffer",
+    "zh-Hans": "没有匹配结果",
+    "uz-Latn": "Filtrga mos natija yo‘q",
+    "fr": "Aucun résultat pour ce filtre"
+  },
+  "raw_reports": {
+    "en": "Demo reports",
+    "ru": "Демонстрационные отчёты",
+    "de": "Demoberichte",
+    "zh-Hans": "演示报告",
+    "uz-Latn": "Demo hisobotlar",
+    "fr": "Rapports de démonstration"
+  },
+  "view_report": {
+    "en": "View report",
+    "ru": "Просмотреть отчёт",
+    "de": "Bericht anzeigen",
+    "zh-Hans": "查看报告",
+    "uz-Latn": "Hisobotni ko‘rish",
+    "fr": "Voir le rapport"
+  },
+  "original_json": {
+    "en": "Original JSON",
+    "ru": "Исходный JSON",
+    "de": "Original-JSON",
+    "zh-Hans": "原始 JSON",
+    "uz-Latn": "Asl JSON",
+    "fr": "JSON original"
+  },
+  "not_checked": {
+    "en": "Not checked",
+    "ru": "Не проверено",
+    "de": "Nicht geprüft",
+    "zh-Hans": "未检查",
+    "uz-Latn": "Tekshirilmagan",
+    "fr": "Non vérifié"
+  },
+  "tool_requirements": {
+    "en": "Module requirements",
+    "ru": "Требования модулей",
+    "de": "Modulanforderungen",
+    "zh-Hans": "模块要求",
+    "uz-Latn": "Modul talablari",
+    "fr": "Prérequis des modules"
+  },
+  "core_crypto": {
+    "en": "AES-256-GCM and HKDF-SHA-256 checks using public fixtures.",
+    "ru": "Проверки AES-256-GCM и HKDF-SHA-256 по публичному корпусу.",
+    "de": "AES-256-GCM- und HKDF-SHA-256-Prüfungen mit öffentlichen Testvektoren.",
+    "zh-Hans": "基于公开测试向量的 AES-256-GCM 和 HKDF-SHA-256 检查。",
+    "uz-Latn": "Ochiq test vektorlari bilan AES-256-GCM va HKDF-SHA-256 tekshiruvlari.",
+    "fr": "Tests AES-256-GCM et HKDF-SHA-256 sur des vecteurs publics."
+  },
+  "core_apk": {
+    "en": "APK signature, manifest, permissions and DEX indicators.",
+    "ru": "Подпись, манифест, разрешения и DEX-индикаторы APK.",
+    "de": "APK-Signatur, Manifest, Berechtigungen und DEX-Indikatoren.",
+    "zh-Hans": "APK 签名、清单、权限和 DEX 指标。",
+    "uz-Latn": "APK imzosi, manifest, ruxsatlar va DEX indikatorlari.",
+    "fr": "Signature APK, manifeste, autorisations et indicateurs DEX."
+  },
+  "core_pqc": {
+    "en": "Selected NIST ACVP and cross-runtime PQC checks.",
+    "ru": "Выбранные NIST ACVP и межплатформенные проверки PQC.",
+    "de": "Ausgewählte NIST-ACVP- und Laufzeitübergreifende PQC-Tests.",
+    "zh-Hans": "选定的 NIST ACVP 与跨运行时后量子密码测试。",
+    "uz-Latn": "Tanlangan NIST ACVP va turli muhitlardagi PQC tekshiruvlari.",
+    "fr": "Tests PQC NIST ACVP sélectionnés et interopérabilité entre environnements."
+  },
+  "test_cases": {
+    "en": "test cases per runner",
+    "ru": "тестовых случая на раннер",
+    "de": "Testfälle pro Runner",
+    "zh-Hans": "每个运行器的测试用例",
+    "uz-Latn": "har bir ishga tushirgich uchun test",
+    "fr": "cas de test par exécuteur"
+  },
+  "dev": {
+    "en": "Development preview · v0.10.0",
+    "ru": "Версия в разработке · v0.10.0",
+    "de": "Entwicklungsvorschau · v0.10.0",
+    "zh-Hans": "开发预览版 · v0.10.0",
+    "uz-Latn": "Ishlanma versiyasi · v0.10.0",
+    "fr": "Version de développement · v0.10.0"
+  },
+  "file": {
+    "en": "Choose local file",
+    "ru": "Выбрать локальный файл",
+    "de": "Lokale Datei wählen",
+    "zh-Hans": "选择本地文件",
+    "uz-Latn": "Mahalliy faylni tanlash",
+    "fr": "Choisir un fichier local"
+  },
+  "not_selected": {
+    "en": "No file selected",
+    "ru": "Файл не выбран",
+    "de": "Keine Datei ausgewählt",
+    "zh-Hans": "未选择文件",
+    "uz-Latn": "Fayl tanlanmagan",
+    "fr": "Aucun fichier sélectionné"
+  },
+  "start": {
+    "en": "Run analysis",
+    "ru": "Начать анализ",
+    "de": "Analyse starten",
+    "zh-Hans": "运行分析",
+    "uz-Latn": "Tahlilni boshlash",
+    "fr": "Lancer l’analyse"
+  },
+  "cancel": {
+    "en": "Cancel analysis",
+    "ru": "Отменить анализ",
+    "de": "Analyse abbrechen",
+    "zh-Hans": "取消分析",
+    "uz-Latn": "Tahlilni bekor qilish",
+    "fr": "Annuler l’analyse"
+  },
+  "ready": {
+    "en": "Ready to analyze",
+    "ru": "Готово к анализу",
+    "de": "Bereit zur Analyse",
+    "zh-Hans": "准备分析",
+    "uz-Latn": "Tahlilga tayyor",
+    "fr": "Prêt pour l’analyse"
+  },
+  "idle": {
+    "en": "Select a file or open a public demo.",
+    "ru": "Выберите файл или откройте публичный пример.",
+    "de": "Datei wählen oder öffentliches Beispiel öffnen.",
+    "zh-Hans": "选择文件或打开公开示例。",
+    "uz-Latn": "Fayl yoki ochiq namunani tanlang.",
+    "fr": "Choisissez un fichier ou ouvrez un exemple public."
+  },
+  "running": {
+    "en": "Analysis running…",
+    "ru": "Анализ выполняется…",
+    "de": "Analyse läuft…",
+    "zh-Hans": "正在分析…",
+    "uz-Latn": "Tahlil bajarilmoqda…",
+    "fr": "Analyse en cours…"
+  },
+  "stopping": {
+    "en": "Stopping worker…",
+    "ru": "Остановка рабочего процесса…",
+    "de": "Arbeitsprozess wird beendet…",
+    "zh-Hans": "正在停止工作进程…",
+    "uz-Latn": "Ishchi jarayon to‘xtatilmoqda…",
+    "fr": "Arrêt du processus de travail…"
+  },
+  "completed": {
+    "en": "Analysis completed; not a safety verdict.",
+    "ru": "Анализ завершён; это не заключение о безопасности.",
+    "de": "Analyse abgeschlossen; kein Sicherheitsurteil.",
+    "zh-Hans": "分析已完成；并非安全结论。",
+    "uz-Latn": "Tahlil tugadi; bu xavfsizlik xulosasi emas.",
+    "fr": "Analyse terminée ; pas un verdict de sécurité."
+  },
+  "cancelled": {
+    "en": "Analysis cancelled. No report created.",
+    "ru": "Анализ отменён. Отчёт не создан.",
+    "de": "Analyse abgebrochen. Kein Bericht erstellt.",
+    "zh-Hans": "分析已取消。未创建报告。",
+    "uz-Latn": "Tahlil bekor qilindi. Hisobot yaratilmagan.",
+    "fr": "Analyse annulée. Aucun rapport créé."
+  },
+  "timeout": {
+    "en": "Worker timed out. No report created.",
+    "ru": "Превышено время ожидания. Отчёт не создан.",
+    "de": "Zeitlimit überschritten. Kein Bericht erstellt.",
+    "zh-Hans": "工作进程超时。未创建报告。",
+    "uz-Latn": "Vaqt chegarasi oshdi. Hisobot yaratilmagan.",
+    "fr": "Délai dépassé. Aucun rapport créé."
+  },
+  "invalid_input": {
+    "en": "Invalid, changed, linked, oversized or unreadable input.",
+    "ru": "Некорректный, изменённый, слишком большой или недоступный файл либо ссылка.",
+    "de": "Ungültige, geänderte, verlinkte, zu große oder unlesbare Eingabe.",
+    "zh-Hans": "输入无效、已修改、为链接、过大或不可读。",
+    "uz-Latn": "Noto‘g‘ri, o‘zgargan, havola, juda katta yoki o‘qilmaydigan fayl.",
+    "fr": "Entrée invalide, modifiée, liée, trop volumineuse ou illisible."
+  },
+  "failed": {
+    "en": "Analysis failed. No successful report.",
+    "ru": "Анализ не выполнен. Успешного отчёта нет.",
+    "de": "Analyse fehlgeschlagen. Kein erfolgreicher Bericht.",
+    "zh-Hans": "分析失败。没有成功报告。",
+    "uz-Latn": "Tahlil bajarilmadi. Muvaffaqiyatli hisobot yo‘q.",
+    "fr": "Échec de l’analyse. Aucun rapport valide."
+  },
+  "invalid_report": {
+    "en": "Report failed validation. Not displayed.",
+    "ru": "Отчёт не прошёл проверку. Не отображается.",
+    "de": "Berichtsvalidierung fehlgeschlagen. Keine Anzeige.",
+    "zh-Hans": "报告验证失败。不显示。",
+    "uz-Latn": "Hisobot tekshiruvdan o‘tmadi. Ko‘rsatilmaydi.",
+    "fr": "Le rapport n’a pas passé la validation. Non affiché."
+  },
+  "unavailable": {
+    "en": "Worker unavailable.",
+    "ru": "Рабочий процесс недоступен.",
+    "de": "Arbeitsprozess nicht verfügbar.",
+    "zh-Hans": "工作进程不可用。",
+    "uz-Latn": "Ishchi jarayon mavjud emas.",
+    "fr": "Processus de travail indisponible."
+  },
+  "export": {
+    "en": "Export JSON and HTML",
+    "ru": "Экспорт JSON и HTML",
+    "de": "JSON und HTML exportieren",
+    "zh-Hans": "导出 JSON 和 HTML",
+    "uz-Latn": "JSON va HTML eksporti",
+    "fr": "Exporter JSON et HTML"
+  },
+  "export_done": {
+    "en": "Original report saved in a new directory.",
+    "ru": "Исходный отчёт сохранён в новом каталоге.",
+    "de": "Originalbericht in neuem Ordner gespeichert.",
+    "zh-Hans": "原始报告已保存至新目录。",
+    "uz-Latn": "Asl hisobot yangi papkaga saqlandi.",
+    "fr": "Rapport original enregistré dans un nouveau dossier."
+  },
+  "export_failed": {
+    "en": "Export failed; existing report directories are not overwritten.",
+    "ru": "Экспорт не выполнен; существующие каталоги не перезаписываются.",
+    "de": "Export fehlgeschlagen; bestehende Berichtsordner werden nicht überschrieben.",
+    "zh-Hans": "导出失败；不会覆盖现有报告目录。",
+    "uz-Latn": "Eksport bajarilmadi; mavjud hisobot papkalari ustiga yozilmaydi.",
+    "fr": "Échec de l’export ; les dossiers existants ne sont pas écrasés."
+  },
+  "choose_dir": {
+    "en": "Choose export parent folder",
+    "ru": "Выберите папку для экспорта",
+    "de": "Übergeordneten Exportordner wählen",
+    "zh-Hans": "选择导出父目录",
+    "uz-Latn": "Eksport papkasini tanlang",
+    "fr": "Choisir le dossier parent d’export"
+  },
+  "local": {
+    "en": "Local analysis",
+    "ru": "Локальный анализ",
+    "de": "Lokale Analyse",
+    "zh-Hans": "本地分析",
+    "uz-Latn": "Mahalliy tahlil",
+    "fr": "Analyse locale"
+  },
+  "demo_error": {
+    "en": "The bundled demo is unavailable or invalid.",
+    "ru": "Встроенный пример недоступен или некорректен.",
+    "de": "Das mitgelieferte Beispiel fehlt oder ist ungültig.",
+    "zh-Hans": "内置示例不可用或无效。",
+    "uz-Latn": "Ichki namuna mavjud emas yoki noto‘g‘ri.",
+    "fr": "L’exemple intégré est indisponible ou invalide."
+  },
+  "report_empty": {
+    "en": "No reports in this session. Open a demo or run an analysis.",
+    "ru": "В этом сеансе нет отчётов. Откройте пример или запустите анализ.",
+    "de": "Keine Berichte in dieser Sitzung. Beispiel öffnen oder Analyse starten.",
+    "zh-Hans": "此会话中没有报告。打开示例或运行分析。",
+    "uz-Latn": "Seansda hisobot yo‘q. Namunani oching yoki tahlilni boshlang.",
+    "fr": "Aucun rapport dans cette session. Ouvrez un exemple ou lancez une analyse."
+  },
+  "session_reports": {
+    "en": "Session reports (not persisted automatically)",
+    "ru": "Отчёты сеанса (не сохраняются автоматически)",
+    "de": "Sitzungsberichte (nicht automatisch gespeichert)",
+    "zh-Hans": "会话报告（不自动保存）",
+    "uz-Latn": "Seans hisobotlari (avtomatik saqlanmaydi)",
+    "fr": "Rapports de session (non enregistrés automatiquement)"
+  },
+  "local_only": {
+    "en": "Analyze only local files you are authorized to inspect. The worker is not a sandbox.",
+    "ru": "Анализируйте только разрешённые локальные файлы. Рабочий процесс не является песочницей.",
+    "de": "Nur autorisierte lokale Dateien analysieren. Der Arbeitsprozess ist keine Sandbox.",
+    "zh-Hans": "仅分析获授权的本地文件。工作进程不是沙箱。",
+    "uz-Latn": "Faqat ruxsat etilgan mahalliy fayllarni tahlil qiling. Ishchi jarayon sandbox emas.",
+    "fr": "Analysez uniquement des fichiers locaux autorisés. Le processus n’est pas un bac à sable."
+  },
+  "connected": {
+    "en": "Connected core",
+    "ru": "Ядро подключено",
+    "de": "Kern angebunden",
+    "zh-Hans": "核心已接入",
+    "uz-Latn": "Yadro ulangan",
+    "fr": "Moteur connecté"
+  },
+  "other_modules": {
+    "en": "Other modules remain separate CLI tools; no results are simulated.",
+    "ru": "Остальные модули пока работают через CLI; результаты не симулируются.",
+    "de": "Andere Module bleiben CLI-Werkzeuge; keine simulierten Ergebnisse.",
+    "zh-Hans": "其他模块仍是独立命令行工具；不模拟结果。",
+    "uz-Latn": "Qolgan modullar CLI vositalari bo‘lib qoladi; natijalar simulyatsiya qilinmaydi.",
+    "fr": "Les autres modules restent des outils CLI ; aucun résultat n’est simulé."
+  },
+  "no_network": {
+    "en": "No automatic uploads, telemetry or network scanning.",
+    "ru": "Нет автоматической отправки файлов, телеметрии или сетевого сканирования.",
+    "de": "Keine automatischen Uploads, Telemetrie oder Netzwerkscans.",
+    "zh-Hans": "不自动上传、收集遥测或扫描网络。",
+    "uz-Latn": "Avtomatik yuklash, telemetriya yoki tarmoq skaneri yo‘q.",
+    "fr": "Aucun envoi automatique, télémétrie ni analyse réseau."
+  },
+  "choose_locale": {
+    "en": "Change the interface language at any time. The selection is saved locally.",
+    "ru": "Язык интерфейса можно менять в любой момент. Выбор сохраняется локально.",
+    "de": "Die Sprache kann jederzeit geändert werden. Die Auswahl wird lokal gespeichert.",
+    "zh-Hans": "可随时更改界面语言。选择保存在本地。",
+    "uz-Latn": "Interfeys tilini istalgan vaqtda almashtirish mumkin. Tanlov mahalliy saqlanadi.",
+    "fr": "Changez la langue à tout moment. Le choix est enregistré localement."
+  },
+  "job_busy": {
+    "en": "A job is already running. Wait or cancel it.",
+    "ru": "Задание уже выполняется. Дождитесь или отмените его.",
+    "de": "Ein Auftrag läuft bereits. Warten oder abbrechen.",
+    "zh-Hans": "任务正在进行。请等待或取消。",
+    "uz-Latn": "Vazifa bajarilmoqda. Kuting yoki bekor qiling.",
+    "fr": "Une tâche est en cours. Patientez ou annulez-la."
+  },
+  "cleanup": {
+    "en": "Private temporary files may need manual cleanup.",
+    "ru": "Временные приватные файлы могут потребовать ручной очистки.",
+    "de": "Private temporäre Dateien müssen ggf. manuell bereinigt werden.",
+    "zh-Hans": "可能需要手动清理私有临时文件。",
+    "uz-Latn": "Maxfiy vaqtinchalik fayllarni qo‘lda tozalash kerak bo‘lishi mumkin.",
+    "fr": "Les fichiers temporaires privés peuvent nécessiter un nettoyage manuel."
+  },
+  "open_demo": {
+    "en": "Open demo",
+    "ru": "Открыть пример",
+    "de": "Beispiel öffnen",
+    "zh-Hans": "打开示例",
+    "uz-Latn": "Namunani ochish",
+    "fr": "Ouvrir un exemple"
+  },
+  "behavior_file_limit": {
+    "en": "Normalized JSON, up to 2 MB and 10,000 events.",
+    "ru": "Нормализованный JSON, до 2 МБ и 10 000 событий.",
+    "de": "Normalisiertes JSON, bis 2 MB und 10.000 Ereignisse.",
+    "zh-Hans": "规范化 JSON，最多 2 MB 和 10,000 个事件。",
+    "uz-Latn": "Normallashtirilgan JSON, 2 MB va 10 000 hodisagacha.",
+    "fr": "JSON normalisé, jusqu’à 2 Mo et 10 000 événements."
+  },
+  "desktop_file_limit": {
+    "en": "Regular PE, ELF or Mach-O file, up to 64 MiB.",
+    "ru": "Обычный PE, ELF или Mach-O файл до 64 МиБ.",
+    "de": "Reguläre PE-, ELF- oder Mach-O-Datei bis 64 MiB.",
+    "zh-Hans": "常规 PE、ELF 或 Mach-O 文件，最大 64 MiB。",
+    "uz-Latn": "Oddiy PE, ELF yoki Mach-O fayli, 64 MiBgacha.",
+    "fr": "Fichier régulier PE, ELF ou Mach-O, jusqu’à 64 Mio."
+  },
+  "group": {
+    "en": "Group",
+    "ru": "Группа",
+    "de": "Gruppe",
+    "zh-Hans": "分组",
+    "uz-Latn": "Guruh",
+    "fr": "Groupe"
+  },
+  "count": {
+    "en": "Count",
+    "ru": "Количество",
+    "de": "Anzahl",
+    "zh-Hans": "数量",
+    "uz-Latn": "Soni",
+    "fr": "Nombre"
+  },
+  "value": {
+    "en": "Value",
+    "ru": "Значение",
+    "de": "Wert",
+    "zh-Hans": "值",
+    "uz-Latn": "Qiymat",
+    "fr": "Valeur"
+  },
+  "raw_limited": {
+    "en": "Large raw JSON: export to view the complete file.",
+    "ru": "Большой JSON: экспортируйте для полного просмотра.",
+    "de": "Großes JSON: für vollständige Ansicht exportieren.",
+    "zh-Hans": "JSON 较大：请导出以查看完整文件。",
+    "uz-Latn": "Katta JSON: to‘liq ko‘rish uchun eksport qiling.",
+    "fr": "JSON volumineux : exportez pour tout consulter."
+  },
+  "report_limit": {
+    "en": "Session report limit reached; oldest in-memory report removed.",
+    "ru": "Достигнут предел отчётов сеанса; самый старый отчёт удалён из памяти.",
+    "de": "Sitzungslimit erreicht; ältester Bericht aus dem Speicher entfernt.",
+    "zh-Hans": "已达会话报告上限；最旧报告已从内存移除。",
+    "uz-Latn": "Seans chegarasiga yetildi; eng eski hisobot xotiradan olib tashlandi.",
+    "fr": "Limite de session atteinte ; le plus ancien rapport en mémoire a été retiré."
+  },
+  "report_hints": {
+    "en": "DNS label hints",
+    "ru": "Лексические DNS-подсказки",
+    "de": "DNS-Namenshinweise",
+    "zh-Hans": "DNS 标签提示",
+    "uz-Latn": "DNS nom ishoralari",
+    "fr": "Indices lexicaux DNS"
+  }
+}

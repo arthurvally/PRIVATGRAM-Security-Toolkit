@@ -1,0 +1,39 @@
+"""Private subprocess entry point for the two connected local modules."""
+from pathlib import Path
+import json
+import sys
+
+# The supervisor runs this exact script using -I; only the checkout itself is
+# supplied as a module path. The user-selected input directory is not imported.
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def main(argv):
+    if len(argv) != 3 or argv[0] not in {"desktop", "behavior"}:
+        return 2
+    module, source, output = argv
+    source, output = Path(source), Path(output)
+    try:
+        from inspector.android import ScanError
+        from inspector.cli import write_reports
+        from visual_toolkit.reports import read_regular
+        if not source.is_absolute() or not output.is_absolute():
+            return 2
+        if module == "desktop":
+            from inspector.desktop import inspect_desktop
+            from inspector.desktop_cli import desktop_html
+            report = inspect_desktop(source)
+            renderer = desktop_html
+        else:
+            from behavioral_inspector import MAX_BYTES, analyze, render_html
+            report = analyze(json.loads(read_regular(source, MAX_BYTES)))
+            renderer = render_html
+        write_reports(output, report, renderer=renderer)
+        return 0
+    except (OSError, ValueError, RecursionError, ScanError):
+        return 2  # no input paths, raw event data or exception text in logs
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

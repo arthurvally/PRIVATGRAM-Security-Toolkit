@@ -1,0 +1,3 @@
+# Optional GUI-only dependency; core CLI installation remains unchanged.
+PySide6-Essentials==6.12.1
+shiboken6==6.12.1
